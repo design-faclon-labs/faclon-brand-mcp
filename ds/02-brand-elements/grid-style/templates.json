@@ -151,7 +151,7 @@
       "id": "grid-style/insight-notched-cards",
       "name": "Insight · three notched cards",
       "theme": "light",
-      "layout": "Exact reference: two-line title with a highlighted phrase, three notched cards over a faint frame, the first on a dark glow, pixel texture bottom right, logo top right.",
+      "layout": "Exact reference: two-line title with a highlighted phrase, three notched cards over a faint frame, the first on a dark glow, logo top right.",
       "thumbnail": "thumbnails/insight-notched-cards.png",
       "thumbnail_size": [
         768,
@@ -294,7 +294,7 @@
       "id": "grid-style/timeline-chevrons",
       "name": "Timeline · chevrons",
       "theme": "light",
-      "layout": "White with a frame and a group of brand pixels: one row of chevrons, the last in brand blue.",
+      "layout": "White with a frame: one row of chevrons, the last in brand blue.",
       "thumbnail": "thumbnails/timeline-chevrons.png"
     },
     {
@@ -308,7 +308,7 @@
       "id": "grid-style/timeline-weeks",
       "name": "Timeline · weeks",
       "theme": "light",
-      "layout": "White with a frame and a group of brand pixels: five milestones on one rail.",
+      "layout": "White with a frame: five milestones on one rail.",
       "thumbnail": "thumbnails/timeline-weeks.png"
     }
   ],
@@ -373,7 +373,7 @@
       "html": "html/section.html"
     },
     "content": {
-      "use": "Every content slide: the frame, pixels, logo and title; content goes in the body",
+      "use": "Every content slide: the frame, logo and title; content goes in the body. px-content--impact adds the pixels, for a slide made to make an impact",
       "html": "html/content.html"
     },
     "content-cards": {
