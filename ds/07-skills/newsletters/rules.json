@@ -121,7 +121,7 @@
     },
     "step_down": {
       "heading_h2": "heading/h3",
-      "note": "If a long heading stays as the user wrote it, the heading may step down one size to stay uncluttered; never below the minimum."
+      "note": "If a long heading stays as the user wrote it, the heading may step down one size to stay uncluttered."
     },
     "max_heading_chars": 60,
     "font_note": "Per the two-typefaces rule there is no third fallback: headings are TASA Orbiter falling back to Inter, body is Inter. Email clients that don't load web fonts will show their default font; this is accepted (brand team, 2026-10-14).",
@@ -168,17 +168,8 @@
         ]
       },
       {
-        "id": "text-roles",
-        "text": "Set text with Role/* styles in the Newsletter mode: Desktop sizes at 600px, Mobile sizes at 400px.",
-        "basis": [
-          "rule:type.text-roles",
-          "profile:typography.text_roles_mode",
-          "profile:typography.breakpoint_modes"
-        ]
-      },
-      {
         "id": "fonts",
-        "text": "Headings TASA Orbiter falling back to Inter; body Inter. No other fallback.",
+        "text": "TASA Orbiter and Inter only; TASA Orbiter falls back to Inter. No other fallback.",
         "basis": [
           "profile:typography.font_stack",
           "rule:type.two-families-only"
@@ -209,13 +200,7 @@
       "How the requested content is grouped into sections, and in what order."
     ]
   },
-  "overrides": [
-    {
-      "rule": "type.min-size",
-      "value": 12,
-      "reason": "Email clients render small text poorly."
-    }
-  ],
+  "overrides": [],
   "logo": {
     "position": "top-center",
     "format": "png",

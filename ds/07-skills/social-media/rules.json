@@ -7,9 +7,6 @@
   "typography": {
     "breakpoint_mode": "desktop",
     "text_roles_mode": "Document",
-    "min_size": 10,
-    "max_size": 72,
-    "max_style": "display/xl",
     "note": "Sizes are at the 540 px design size; double them at 1080.",
     "styles": {
       "heading_h1_bold": {
@@ -203,14 +200,6 @@
         ]
       },
       {
-        "id": "type",
-        "text": "Text uses the style set for its element (heading Heading/H1 Bold, body Body/LG, big numbers Display/XL Regular), between 10px and 72px.",
-        "basis": [
-          "profile:typography.styles",
-          "rule:type.styles-only"
-        ]
-      },
-      {
         "id": "logo",
         "text": "The full Faclon Labs logo on every post and slide, top-right by default (top-left when the design needs it), about 132 px wide: blue on light, white on dark and brand.",
         "basis": [
@@ -252,9 +241,7 @@
       "html"
     ]
   },
-  "severity": {
-    "min_size": "error"
-  },
+  "severity": {},
   "icons": {
     "source": "Lucide; see get_brand_guidelines(section: \"iconography\")",
     "beside_text": 24,

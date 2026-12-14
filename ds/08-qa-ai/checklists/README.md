@@ -18,6 +18,6 @@ Images, unique A4 and case studies have no skill yet, so no checklist.
 - [ ] `check_design` verdict is pass.
 - [ ] The format's checklist is done.
 - [ ] Assets are real files from the asset library, on their allowed backgrounds.
-- [ ] Nothing overflows; no text below the format minimum.
+- [ ] Nothing overflows.
 - [ ] One HTML file, named `<topic>_<outcometype>_faclon_<YYYY-MM-DD>.html`.
 - [ ] Delivered in the chat with a note of anything flagged.

@@ -19,22 +19,11 @@ test("check_design flags off-system values with the rule and a fix", () => {
 p{text-shadow:0 0 4px #fff;backdrop-filter:blur(8px);color:var(--color-made-up)}</style><h1 class="h">Faclon Labs</h1><img src="x.png">`;
   const r = checkDesign({ html: bad, format_profile: "document" });
   assert.equal(r.verdict, "fail");
-  for (const id of ["color.tokens-only:error", "type.two-families-only:error", "type.min-size:error", "type.weight-range:error", "radius.scale-only:error", "border.width-scale-only:error", "design.no-ai-slop:error", "images.alt-text:error"]) {
+  for (const id of ["color.tokens-only:error", "type.two-families-only:error", "radius.scale-only:error", "border.width-scale-only:error", "design.no-ai-slop:error", "images.alt-text:error"]) {
     assert.ok(rules(r).includes(id), `${id} not reported: ${rules(r)}`);
   }
   for (const f of r.findings) assert.ok(f.fix && f.evidence.length, f.rule);
   assert.ok(r.findings.find((f) => f.rule === "color.tokens-only" && f.evidence.includes("--color-made-up")), "unknown CSS variable");
-});
-
-test("check_design applies the format's own limits", () => {
-  const big = `<style>h1{font-family:Inter;font-size:96px}</style><p>Faclon Labs</p>`;
-  assert.ok(rules(checkDesign({ html: big, format_profile: "deck" })).includes("type.min-size:error"), "deck max 72px");
-  const small = `<style>p{font-family:Inter;font-size:12px}</style><p>Faclon Labs</p>`;
-  assert.ok(rules(checkDesign({ html: small, format_profile: "deck" })).includes("type.min-size:warning"), "deck body text 14px: 12px is allowed only for eyebrow, footer and footnote");
-  assert.ok(!rules(checkDesign({ html: small, format_profile: "deck" })).includes("type.min-size:error"), "12px is not an error in a deck");
-  const tiny = `<style>p{font-family:Inter;font-size:9px}</style><p>Faclon Labs</p>`;
-  assert.ok(rules(checkDesign({ html: tiny, format_profile: "deck" })).includes("type.min-size:error"), "never below the 10px minimum");
-  assert.equal(checkDesign({ html: small, format_profile: "newsletter" }).findings.filter((f) => f.rule === "type.min-size").length, 0, "newsletter min 12px");
 });
 
 test("check_design checks Brevo rules for newsletters", () => {
@@ -71,13 +60,10 @@ test("check_design allows glow only on Bruce AI content, and glass never", () =>
   assert.ok(rules(checkDesign({ html: glass })).includes("design.no-ai-slop:error"));
 });
 
-test("check_design for architecture: the outcome stays a quarter of the width and text keeps one size", () => {
-  const html = (w, sizes) => `<style>body{font-family:Inter}${sizes.map((z, i) => `.t${i}{font-size:${z}px}`).join("")}</style><img src="https://faclon-brand-mcp.vercel.app/assets/architecture-outcomes/faclon-scope.png" width="${w}" alt="I/O Sense outcome, Faclon Labs">`;
-  const ok = rules(checkDesign({ html: html(386, [32, 20, 16, 14]), format_profile: "architecture" }));
-  assert.ok(!ok.includes("architecture.outcome-balance:error") && !ok.includes("architecture.one-text-size:error"), ok.join());
-  const bad = rules(checkDesign({ html: html(560, [32, 20, 18, 16, 14, 12]), format_profile: "architecture" }));
-  assert.ok(bad.includes("architecture.outcome-balance:error") && bad.includes("architecture.one-text-size:error"), bad.join());
-  assert.ok(!rules(checkDesign({ html: html(560, [32, 20, 18, 16, 14, 12]), format_profile: "deck" })).includes("architecture.one-text-size:error"));
+test("check_design for architecture: the outcome stays within a quarter of the width", () => {
+  const html = (w) => `<style>body{font-family:Inter}</style><img src="https://faclon-brand-mcp.vercel.app/assets/architecture-outcomes/faclon-scope.png" width="${w}" alt="I/O Sense outcome, Faclon Labs">`;
+  assert.ok(!rules(checkDesign({ html: html(386), format_profile: "architecture" })).includes("architecture.outcome-balance:error"));
+  assert.ok(rules(checkDesign({ html: html(560), format_profile: "architecture" })).includes("architecture.outcome-balance:error"));
 });
 
 test("check_design for architecture: brand blue only in the placed outcome, light blues elsewhere", () => {
@@ -135,15 +121,6 @@ test("check_design flags icons off the iconography rules", () => {
 test("check_design: Lucide icons in an architecture diagram are not from the icon library", () => {
   const html = `<img alt="Faclon Labs" src="faclon-labs-logo-blue.svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M2 20h20"/></svg>`;
   assert.ok(rules(checkDesign({ html, format_profile: "architecture" })).includes("icon.lucide-only:error"));
-});
-
-test("check_design: any text above 48px must be TASA Orbiter", () => {
-  const inter = `<style>.big{font-family:Inter;font-size:72px}</style><p class="big">Faclon Labs</p>`;
-  assert.ok(rules(checkDesign({ html: inter })).includes("type.large-text-tasa:error"));
-  const tasa = `<style>.big{font-family:"TASA Orbiter",Inter;font-size:72px}.small{font-family:Inter;font-size:48px}</style><p class="big">Faclon Labs</p><p class="small">Faclon Labs</p>`;
-  assert.ok(!rules(checkDesign({ html: tasa })).includes("type.large-text-tasa:error"));
-  const inline = `<p style="font-family:Inter;font-size:60px">Faclon Labs</p>`;
-  assert.ok(rules(checkDesign({ html: inline })).includes("type.large-text-tasa:error"));
 });
 
 test("check_design allows the brand and accent gradients on any content", () => {

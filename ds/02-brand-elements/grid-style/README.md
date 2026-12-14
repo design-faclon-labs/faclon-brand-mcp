@@ -44,8 +44,6 @@ Every exact replica cover, the dashboard and the closing has a ready slide in th
 - The pictures and the screen are the reference's samples. Use the user's own; if a sample is still in the piece, say so in the delivery note, and never present it as a customer's plant or live data.
 - Placeholders such as "Your tag line", "www.your-link.com" and "00 % Your metric" are not facts. Fill them with the user's words; ask if the user gave none.
 
-The ready slides use headline sizes above the deck maximum, as the references do, so check_design reports type.min-size on most of them: it is expected.
-
 Some references put text over a pale part of a picture or glow, below 4.5:1: the footer on cover-operating-system, the supporting line on cover-green-glow, the headline on cover-plant-skyline and the dashboard title. They are kept as the references are. With the user's own words there, tell the user it may be hard to read and offer another cover.
 
 ## Every page, with restraint
@@ -91,10 +89,9 @@ The ready slides of the exact replicas carry their own sample pictures (above). 
 
 ## Text
 
-- Headings in TASA Orbiter, body text in Inter. No other fonts.
+- TASA Orbiter and Inter only. No other fonts.
 - Choose the size and line height that suit the layout. The fixed text styles and roles are a starting point, not a requirement, in this system.
-- Weights stay 400, 500, 600 or 700. Text above 48px is TASA Orbiter.
-- The format's minimum and maximum text size still apply, and text has at least 4.5:1 contrast with what is behind it, including over a backdrop.
+- Text has at least 4.5:1 contrast with what is behind it, including over a backdrop.
 - Highlights on dark: var(--color-accent). On brand blue: var(--color-accent-2). On light: brand/500.
 
 ## Eyebrows and tags

@@ -31,7 +31,7 @@ These come from the design system and apply whatever the layout:
 - **One message:** each chart or stat says one thing, named in a short eyebrow title in caps (Role/Label, text/eyebrow).
 - **Labels where they are:** label a series at the end of its line, inside its bar or beside its stage, name and value together ("Base · $100M"). Use a separate key only when direct labels do not fit.
 - **Colour:** tokens only, never sampled from a reference. One series is brand. Several series follow meaning: the main series in text/heading or brand, best or positive in green, worst or negative in red.
-- **Type:** big numbers in TASA Orbiter, labels, axes and captions in Inter, nothing below the format's minimum size.
+- **Type:** TASA Orbiter and Inter only.
 - **Theme:** draw each form in the theme of the surface it sits on with that theme's tokens; every form here works on light and on dark.
 - **No AI slop:** no 3D charts, shadows, glows or gradient fills or lines; axes are one solid baseline with light dashed gridlines (border/primary) and labels in text/tertiary.
 - **HTML:** inline SVG with colours as CSS variables from get_tokens, lines 2px (border-width/md), text as live text; never an image of a chart.

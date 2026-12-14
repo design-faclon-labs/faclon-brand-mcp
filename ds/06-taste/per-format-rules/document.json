@@ -18,13 +18,6 @@
       ]
     },
     {
-      "id": "min-size",
-      "text": "Never set text below 10px.",
-      "basis": [
-        "rule:type.min-size"
-      ]
-    },
-    {
       "id": "page-breaks",
       "text": "Never cut a UI card, a table row, an image with its caption, or a heading from its first paragraph across a page break; if it does not fit, move it whole to the next page. Paragraphs and lists may continue on the next page.",
       "basis": [
@@ -71,17 +64,9 @@
     },
     {
       "id": "two-fonts",
-      "text": "Never use a font other than TASA Orbiter (headings) and Inter (body).",
+      "text": "Never use a font other than TASA Orbiter and Inter.",
       "basis": [
         "rule:type.two-families-only"
-      ]
-    },
-    {
-      "id": "sizes-in-scale",
-      "text": "Never use in-between font sizes: text comes from Role/* or the defined text styles.",
-      "basis": [
-        "rule:type.styles-only",
-        "rule:type.text-roles"
       ]
     },
     {
@@ -198,7 +183,7 @@
     },
     {
       "id": "too-much-content",
-      "text": "If the content is too much for the space, do not squeeze it below the minimum size or cut it: tell the user, and offer options (split across slides or pages, a different layout, a table or chart).",
+      "text": "If the content is too much for the space, do not squeeze or cut it: tell the user, and offer options (split across slides or pages, a different layout, a table or chart).",
       "basis": [
         "decision:no-overflow",
         "decision:content-fidelity"

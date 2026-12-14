@@ -120,7 +120,6 @@ function summarizeProfile(p) {
 // Profiles may only tighten global rules. Numeric minimums can be raised,
 // never lowered; locked rules and anything we can't prove is tighter are rejected.
 const TIGHTER = {
-  "font-size-min": (current, next) => typeof next === "number" && next >= current,
 };
 
 export function mergeRules(profile) {

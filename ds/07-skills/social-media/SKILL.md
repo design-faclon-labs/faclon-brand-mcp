@@ -50,7 +50,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
   - Closing slide: the cover's theme and colours.
 - **Spacing (desktop values at 540px; double at 1080):** gap/inline 8 between adjacent items, gap/stack 12 inside a card, gap/grid 24 between cards, padding/container 16 inside every card and box, padding/section 56 between sections.
 - **UI cards:** supporting text, stats and items sit in cards and boxes with the container default: container/primary, 1px border/container, radius/3xl (12px), padding/container; on brand slides container/inverse with text/inverse, as in the templates. The named cards and blocks (Stat tile, Quote card, Feature grid, Process flow) are starting points; build new ones on Card base.
-- **Type (at 540px; double at 1080):** heading Heading/H1 Bold (40); cover Display/MD (48); Subtitle Heading/H2 Bold (32) beside a big number, or Subtitle Body/XL (20) under a title; big numbers Display/XL Regular (72), Display/LG (60) in a stat grid; body Body/LG (18); labels Role/Label (12); CTA Role/Button (16); caption Role/Caption (12); footnotes Body/2XS (10). Never below 10px, never above 72px.
+- **Type (at 540px; double at 1080):** heading Heading/H1 Bold (40); cover Display/MD (48); Subtitle Heading/H2 Bold (32) beside a big number, or Subtitle Body/XL (20) under a title; big numbers Display/XL Regular (72), Display/LG (60) in a stat grid; body Body/LG (18); labels Role/Label (12); CTA Role/Button (16); caption Role/Caption (12); footnotes Body/2XS (10).
 
 ## Rules that matter most
 
