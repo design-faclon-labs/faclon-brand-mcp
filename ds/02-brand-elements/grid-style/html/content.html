@@ -1,10 +1,14 @@
 <!-- Faclon pixel and line: content slide. Every slide that is not a ready cover, section, dashboard or closing slide carries the px-frame block below, exactly as it is.
      Put the user's content inside px-content__body in its content form. Pixel squares show only with px-content--impact: add it on a slide made to make an impact, such as one big statement or number, never on an ordinary one. For a dark slide add px-content--dark, for a brand slide px-content--brand (and the white logo).
+     Remove the subtitle line when the user gave none.
      The page needs the token CSS from get_tokens(as: "css") and this style block once. -->
 <section class="slide px-content" aria-label="Content">
   <div class="px-frame" aria-hidden="true"><i class="h a"></i><i class="h b"></i><i class="v a"></i><i class="v b"></i><b class="n1"></b><b class="n2"></b><b class="n3"></b><b class="n4"></b><s class="p1"></s><s class="p2"></s><s class="p3"></s></div>
   <img class="px-content__logo" src="%ASSETS_URL%/logos/faclon-labs-logo-blue.svg" alt="Faclon Labs">
-  <h2 class="px-content__title" data-slot="title">The user's slide title</h2>
+  <header class="px-content__head">
+    <h2 class="px-content__title" data-slot="title">The user's slide title</h2>
+    <p class="px-content__sub" data-slot="subtitle">The user's line under the title.</p>
+  </header>
   <div class="px-content__body" data-slot="body"></div>
 </section>
 <style>
@@ -31,6 +35,8 @@
   .px-content--brand .px-frame i, .px-content--brand .px-frame b { background: var(--color-base-white); opacity: 0.18; }
   .px-content--dark .px-frame s, .px-content--brand .px-frame s { background: var(--color-accent); }
   .px-content__logo { position: absolute; top: 52px; right: 52px; width: 160px; height: auto; }
-  .px-content__title { position: absolute; left: 52px; top: 52px; width: 1500px; font-family: var(--font-heading); font-size: 48px; line-height: 56px; font-weight: 700; }
+  .px-content__head { position: absolute; left: 52px; top: 52px; width: 1560px; }
+  .px-content__title { font-family: var(--font-heading); font-size: 48px; line-height: 56px; font-weight: 700; }
+  .px-content__sub { margin-top: var(--space-4); font-size: 20px; line-height: 28px; }
   .px-content__body { position: absolute; left: 52px; top: 188px; width: 1816px; height: 840px; }
 </style>

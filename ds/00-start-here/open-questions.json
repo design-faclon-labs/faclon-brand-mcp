@@ -664,6 +664,11 @@
       "id": "two-fonts-only-type-rule",
       "decision": "The only type rule is the two typefaces: TASA Orbiter and Inter, falling back to Inter only. The other type rules (which family for headings or body, minimum and maximum sizes, the type scale, weights, text styles and roles, eyebrow style, TASA Orbiter above 48px) are removed, with their checks and per-format limits. Text styles and roles stay as values to use.",
       "decided_on": "2026-12-14"
+    },
+    {
+      "id": "ui-cards-not-notched",
+      "decision": "Cards on any page that is not an exact replica are UI cards (Card base), with no notch; the notched card is for the exact insight replicas only. The section break ready slide follows the page breaker reference geometry. Replaces 'notched cards for cards' in visual-language-everywhere.",
+      "decided_on": "2026-12-14"
     }
   ],
   "figma_updates_needed": [],

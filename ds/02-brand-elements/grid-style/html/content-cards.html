@@ -1,19 +1,31 @@
-<!-- Faclon pixel and line: notched cards. Use for every card or row of cards on a content slide (inside px-content__body).
-     One px-cards row holds peers of one design; add or remove whole cards. Fill only the data-slot elements. The page needs this style block once. -->
+<!-- Faclon pixel and line: UI cards (component Card base, Large). Use for every card or row of cards on a content slide (inside px-content__body).
+     One px-cards row holds peers of one design; add or remove whole cards. px-card--brand makes one card stand out, at most one in a row; on a brand slide all cards look alike.
+     Fill only the data-slot elements; swap the icon for a Lucide icon that fits the card. The page needs this style block once. -->
 <div class="px-cards">
+  <div class="px-card px-card--brand">
+    <span class="px-card__icon" data-slot="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
+    <h3 class="px-card__title" data-slot="card-title">The user's card title</h3>
+    <p class="px-card__text" data-slot="card-text">The user's card text.</p>
+  </div>
   <div class="px-card">
-    <svg class="px-card__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100V92H56L52 100H0Z" vector-effect="non-scaling-stroke"/></svg>
+    <span class="px-card__icon" data-slot="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
     <h3 class="px-card__title" data-slot="card-title">The user's card title</h3>
     <p class="px-card__text" data-slot="card-text">The user's card text.</p>
   </div>
 </div>
 <style>
   .px-cards { display: flex; align-items: stretch; gap: var(--space-24); }
-  .px-card { position: relative; flex: 1; display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-32) var(--space-32) var(--space-56); }
-  .px-card__shape { position: absolute; left: 0; top: 0; width: 100%; height: 100%; fill: var(--color-base-white); stroke: var(--color-border-secondary); stroke-width: 1px; }
-  .px-card__title, .px-card__text { position: relative; margin: 0; }
+  .px-card { position: relative; isolation: isolate; flex: 1; display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-24); background: var(--color-container-primary); border: var(--border-width-default) solid var(--color-border-container); border-radius: var(--radius-3xl); }
+  .px-card__icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--radius-xl); background: var(--color-background-brand); color: var(--color-text-on-brand); }
+  .px-card__icon svg { width: 32px; height: 32px; }
+  .px-card__title, .px-card__text { margin: 0; }
   .px-card__title { font-family: var(--font-heading); font-size: 24px; line-height: 32px; font-weight: 700; }
-  .px-card__text { font-family: var(--font-body); font-size: 18px; line-height: 28px; }
-  .px-content--dark .px-card__shape, .px-content--brand .px-card__shape { fill: var(--color-base-white); fill-opacity: 0.09; stroke: var(--color-base-white); stroke-opacity: 0.18; }
-  .px-content--brand .px-card__shape { stroke-opacity: 0.24; }
+  .px-card__text { font-family: var(--font-body); font-size: 20px; line-height: 32px; }
+  .px-card--brand { background: var(--color-container-brand); border-color: var(--color-container-brand); color: var(--color-text-on-brand); }
+  .px-card--brand .px-card__icon { background: var(--color-container-elevated); color: var(--color-text-link); }
+  .px-content--dark .px-card:not(.px-card--brand), .px-content--brand .px-card { background: transparent; border-color: transparent; }
+  .px-content--dark .px-card:not(.px-card--brand)::before, .px-content--brand .px-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-container-elevated); opacity: 0.09; z-index: -1; }
+  .px-content--dark .px-card:not(.px-card--brand)::after, .px-content--brand .px-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: var(--border-width-default) solid var(--color-border-inverse); opacity: 0.18; pointer-events: none; }
+  .px-content--brand .px-card::after { opacity: 0.24; }
+  .px-content--brand .px-card__icon { background: var(--color-container-elevated); color: var(--color-text-link); }
 </style>

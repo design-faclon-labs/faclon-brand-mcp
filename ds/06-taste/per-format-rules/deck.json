@@ -144,7 +144,7 @@
     },
     {
       "id": "use-reference-slides",
-      "text": "Start every slide from the visual system (section grid-style): its ready slides for the cover, section breaks, dashboard and closing, and its content slide (frame, notched cards; pixel squares only on an impact slide) for everything else. Content templates give layout only. The team and product stack reference slides are fixed and used as they are; the team slide is the leadership team, a project team is designed from the user's content. No slide is plain.",
+      "text": "Start every slide from the visual system (section grid-style): its ready slides for the cover, section breaks, dashboard and closing, and its content slide (frame, UI cards; pixel squares only on an impact slide) for everything else. Content templates give layout only. The team and product stack reference slides are fixed and used as they are; the team slide is the leadership team, a project team is designed from the user's content. No slide is plain.",
       "basis": [
         "profile:reference_slides.slides",
         "decision:visual-language-everywhere"

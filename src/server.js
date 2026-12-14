@@ -54,7 +54,7 @@ export function createServer() {
         'section "assets" is the asset library: real logo, client and partner logo, team headshot and architecture icon files with URLs; filter with asset_category and asset_query; add asset_inline when you cannot fetch the url. section "templates" with a format_profile returns that outcome\'s templates (layout references with thumbnails and layout notes): take layout only, never their content. ' +
         'section "data-viz" is reference layouts for numbers and systems in every format (stat layouts, charts, funnels, cycles, plant drawings): build designs like them, not copies. ' +
         'section "examples" is real work the brand team reviewed: each mistake, their comment and the rule that now prevents it; read it before designing in a format it covers. ' +
-        'section "grid-style" is the Faclon visual system (pixel and line: glow backdrops, thin frame, square pixels, notched cards, exact cover, dashboard, insight and closing replicas and ready slides): read it and follow it for every asset; no page is left plain. Its ready slides are listed there; get one slide\'s HTML with the slide argument. ' +
+        'section "grid-style" is the Faclon visual system (pixel and line: glow backdrops, thin frame, square pixels, UI cards, exact cover, dashboard, insight and closing replicas and ready slides): read it and follow it for every asset; no page is left plain. Its ready slides are listed there; get one slide\'s HTML with the slide argument. ' +
         'Sections marked "not_written" are gaps in the brand file: report them, never fill them in.',
       inputSchema: {
         section: z.enum(SECTIONS).optional().describe('Default "overview".'),
