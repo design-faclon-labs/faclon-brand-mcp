@@ -139,7 +139,7 @@
     {
       "id": "type.heading-family",
       "category": "typography",
-      "rule": "TASA Orbiter is for headings and display type only. Never use it for body text, and never mix the two roles.",
+      "rule": "TASA Orbiter is for headings and display type only, and for any text above 48px (rule type.large-text-tasa). Never use it for body text of 48px or less, and never mix the two roles.",
       "check": {
         "type": "font-family",
         "role": "heading",
@@ -152,7 +152,7 @@
     {
       "id": "type.body-family",
       "category": "typography",
-      "rule": "Inter is for body text, labels, captions and eyebrows only. Never use it for headings (except as TASA Orbiter's fallback).",
+      "rule": "Inter is for body text, labels, captions and eyebrows only, at 48px and below. Never use it for headings, or for any text above 48px (rule type.large-text-tasa), except as TASA Orbiter's fallback.",
       "check": {
         "type": "font-family",
         "role": "body",
@@ -380,9 +380,23 @@
       "source": "Text styles Body/* (0% tracking, Regular); Uploaded token files 2026-10-09 (typography.json: 'Inter Regular, no tracking')"
     },
     {
+      "id": "type.large-text-tasa",
+      "category": "typography",
+      "rule": "Any text above 48px is set in TASA Orbiter, whatever its role (heading, statement, stat, pull quote or body text). Inter is used at 48px and below. This is a general rule for every format.",
+      "check": {
+        "type": "font-family-by-size",
+        "above_px": 48,
+        "value": "TASA Orbiter",
+        "scope": "a CSS rule or inline style that sets both a font size above 48px and a font family"
+      },
+      "severity": "error",
+      "locked": true,
+      "source": "Brand team decision 2026-11-20; Figma text styles Body/72 and Body/60 (all weights) now use TASA Orbiter"
+    },
+    {
       "id": "type.large-body-scale",
       "category": "typography",
-      "rule": "Inter has a large body scale on the same size steps as the TASA Orbiter headings: Body/72, 60, 48, 40, 32 and 24 (desktop), shrinking on mobile like the headings, with -1% letter spacing. Use it for big statements, stats and pull quotes set in the body face; use TASA Orbiter Display/Heading styles for actual headings.",
+      "rule": "The large body scale runs on the same size steps as the TASA Orbiter headings: Body/72, 60, 48, 40, 32 and 24 (desktop), shrinking on mobile like the headings, with -1% letter spacing. Body/72 and Body/60 are set in TASA Orbiter, because any text above 48px is TASA Orbiter (rule type.large-text-tasa); Body/48 and below are Inter. Use the scale for big statements, stats and pull quotes set in the body face; use TASA Orbiter Display/Heading styles for actual headings.",
       "check": {
         "type": "text-style",
         "roles": [
@@ -396,7 +410,7 @@
       },
       "severity": "warning",
       "locked": false,
-      "source": "Text styles Body/72–Body/24 and size/body/* variables; scale requested by brand team 2026-10-09"
+      "source": "Text styles Body/72–Body/24 and size/body/* variables; scale requested by brand team 2026-10-09; Body/72 and Body/60 moved to TASA Orbiter 2026-11-20 (type.large-text-tasa)"
     },
     {
       "id": "type.body-md-mobile",
@@ -754,14 +768,14 @@
     {
       "id": "radius.scale-only",
       "category": "radius",
-      "rule": "Corners come from the radius scale: 2 to 24px in 2px steps (radius/default 2px to radius/9xl 24px). The default is 2px (radius/default); 24px is the largest radius on any surface. Cards come in two sizes: Default (radius/default) and Large (radius/3xl, 12px), Large for cards at least half the content width and for every deck card. There is no 0: square corners mean no radius set.",
+      "rule": "Corners come from the radius scale: 4 to 24px in 2px steps (radius/default 4px to radius/9xl 24px; radius/default and radius/md are both 4px). The default is 4px (radius/default); 24px is the largest radius on any surface. One card radius per piece, never changed by card width: radius/default (4px) by default, radius/3xl (12px) in decks and social, and radius/2xl (10px) only in an A4 document with large cards, chosen once for the whole document. Do not mix card radii inside one piece. There is no 0: square corners mean no radius set.",
       "check": {
         "type": "value-in-set",
         "token": "radius",
         "exclude": [
           "pill"
         ],
-        "default": 2,
+        "default": 4,
         "max": 24
       },
       "severity": "error",
@@ -798,7 +812,7 @@
     {
       "id": "radius.buttons",
       "category": "radius",
-      "rule": "Buttons are squared with softened corners: radius/default (2px). Never pill.",
+      "rule": "Buttons are squared with softened corners: radius/default (4px). Never pill.",
       "check": {
         "type": "component-radius",
         "component": "button",
@@ -863,10 +877,9 @@
     {
       "id": "icon.style",
       "category": "icon",
-      "rule": "Icons follow the iconography section: a 2px stroke at every size; the format's sizes (profile icons: beside text, on its own, and in a UI card the step for the card's width, so the icon grows with the card); square only, never a circle, pill or polygon unless the user asks; the square is a solid fill with the icon centred and 8px on every side, never an outlined or bordered box; the icon at least 4.5:1 against its square or background, using the listed token pairs.",
+      "rule": "Icons follow the iconography section: the stroke weight is set by the design (no fixed width); the format's sizes (profile icons: beside text, on its own, and in a UI card the step for the card's width, so the icon grows with the card); square only, never a circle, pill or polygon unless the user asks; the square is a solid fill with the icon centred and 8px on every side, never an outlined or bordered box; the icon at least 4.5:1 against its square or background, using the listed token pairs.",
       "check": {
         "type": "icon-style",
-        "stroke": 2,
         "container": "square",
         "border": false,
         "padding": 8,
@@ -879,11 +892,12 @@
     {
       "id": "design.no-ai-slop",
       "category": "design",
-      "rule": "No AI slop: nothing may look generic or machine-made. Never use gradients of any kind (backgrounds, text, buttons or borders) or mesh, blob and aurora backgrounds; glows, neon, glassmorphism, backdrop blur or any shadow other than the Elevation tokens; decorative filler that carries no information (abstract blobs, orbs, sparkles, floating shapes, dot grids, squiggles, scattered background icons); AI cliches in imagery or icons (glowing brains, circuit boards, robot hands, holograms, glowing network meshes, a sparkle or rocket to signal AI or a launch); text effects (gradient, outlined, shadowed or glowing text); or a coloured stripe down one side of a card or callout. Avoid template layouts: the same icon, title and text card repeated section after section, or every section centred. Every element carries content or structure; when in doubt, leave it out. For writing, follow the AI-sounding writing list in the voice guideline. Exceptions: the design elements in 02-brand-elements/design-elements, each only on its own background; the two illustration styles in 02-brand-elements/illustration (dot-matrix forms, pixel dissolve); and, on Bruce AI content only, the gradient/bruce-ai style and glow. Glow is allowed only on Bruce AI content (for example a glowing Bruce AI product visual or heading, with the Bruce AI gradient); never on any other content.",
+      "rule": "No AI slop: nothing may look generic or machine-made. Gradients come only from the design system's gradient styles: gradient/brand on backgrounds and cards, and gradient/accent on small accent shapes and bars, in any format; never any other gradient, a gradient on text, or mesh, blob and aurora backgrounds. Never use glows, neon, glassmorphism, backdrop blur or any shadow other than the Elevation tokens; decorative filler that carries no information (abstract blobs, orbs, sparkles, floating shapes, dot grids, dot textures, squiggles, scattered background icons); AI cliches in imagery or icons (glowing brains, circuit boards, robot hands, holograms, glowing network meshes, a sparkle or rocket to signal AI or a launch); text effects (gradient, outlined, shadowed or glowing text); or a coloured stripe down one side of a card or callout. Avoid template layouts: the same icon, title and text card repeated section after section, or every section centred. Every element carries content or structure; when in doubt, leave it out. For writing, follow the AI-sounding writing list in the voice guideline. Exceptions: the design elements in 02-brand-elements/design-elements, each only on its own background; the two illustration styles in 02-brand-elements/illustration (dot-matrix forms, pixel dissolve); on Bruce AI content only, the gradient/bruce-ai style and glow; and, on DeepSense content only, the gradient/deepsense style; and the pixel and line visual system in every format, under its own guideline (grid-style): glow backdrop images, thin complete frames, solid square pixels; a dot texture only where its exact-replica cover, dashboard or closing pages have one. Glow is allowed only on Bruce AI content (for example a glowing Bruce AI product visual or heading, with the Bruce AI gradient); never on any other content, and the DeepSense gradient carries no glow.",
       "check": {
         "type": "pattern-ban",
         "never": [
-          "gradient (background, text, button, border)",
+          "gradient that is not a design system gradient style",
+          "gradient on text",
           "mesh, blob or aurora background",
           "glow or neon",
           "glassmorphism or backdrop blur",
@@ -901,12 +915,15 @@
         "exceptions": [
           "design elements (02-brand-elements/design-elements), each only on its backgrounds: dot-particle form on dark or brand, light streak on brand, dot wave on dark, light or brand",
           "illustration styles (02-brand-elements/illustration): dot-matrix forms on brand, pixel dissolve on light",
-          "gradient/bruce-ai and glow on Bruce AI content only"
+          "gradient/bruce-ai and glow on Bruce AI content only",
+          "gradient/deepsense on DeepSense content only",
+          "gradient/brand on backgrounds and cards and gradient/accent on small accent shapes and bars, in any format",
+          "pixel and line visual system (guidelines:grid-style), in every format: its backdrop images, thin complete frames and solid square pixels, and the exact-replica cover, dashboard and closing pages"
         ]
       },
       "severity": "error",
       "locked": true,
-      "source": "Brand team decision 2026-10-21 (no-ai-slop); exceptions approved by the brand team 2026-10-23 (design-elements, gradients-where-allowed); illustration styles added 2026-10-26; dot-particle form on brand 2026-10-28"
+      "source": "Brand team decision 2026-10-21 (no-ai-slop); exceptions approved by the brand team 2026-10-23 (design-elements, gradients-where-allowed); illustration styles added 2026-10-26; dot-particle form on brand 2026-10-28; gradient/deepsense on DeepSense content approved 2026-11-20; gradient/brand and gradient/accent in any format 2026-12-14 (brand-gradients); grid style trial 2026-12-14 (grid-style-trial), the visual system for every asset 2026-12-14 (pixel-line-visual-system)"
     }
   ]
 }

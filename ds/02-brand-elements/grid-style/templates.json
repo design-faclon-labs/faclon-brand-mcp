@@ -1,0 +1,376 @@
+{
+  "about": "Pixel and line visual system, deck templates. Exact replicas (covers, dashboard, insight, closing) are copied exactly; the others show layout. Never copy their text, numbers, names, logos, photos or screenshots.",
+  "format_profile": "deck",
+  "source": "Figma Design MCP › Decks › Visual system · exact replicas, and Templates · Grid style v4",
+  "updated": "2026-12-14",
+  "templates": [
+    {
+      "id": "grid-style/cover-operating-system",
+      "name": "Cover · dark glow",
+      "theme": "dark",
+      "layout": "Exact reference: tag, three-line headline, supporting text and footer on a blue glow with the frame and accent square.",
+      "thumbnail": "thumbnails/cover-operating-system.png",
+      "thumbnail_size": [
+        768,
+        432
+      ],
+      "exact_replica": true,
+      "slide": "cover-operating-system"
+    },
+    {
+      "id": "grid-style/cover-title-and-photo",
+      "name": "Cover · title and photo",
+      "theme": "dark",
+      "layout": "Exact reference: tag, large one-line title and subtitle, photo in the right column under the glow.",
+      "thumbnail": "thumbnails/cover-title-and-photo.png",
+      "thumbnail_size": [
+        768,
+        432
+      ],
+      "exact_replica": true,
+      "slide": "cover"
+    },
+    {
+      "id": "grid-style/cover-green-glow",
+      "name": "Cover · green glow",
+      "theme": "dark",
+      "layout": "Exact reference: the dark glow cover in green.",
+      "thumbnail": "thumbnails/cover-green-glow.png",
+      "thumbnail_size": [
+        768,
+        432
+      ],
+      "exact_replica": true,
+      "slide": "cover-green-glow"
+    },
+    {
+      "id": "grid-style/cover-pixel-squares",
+      "name": "Cover · scattered squares",
+      "theme": "dark",
+      "layout": "Exact reference: a three-line headline over scattered accent squares.",
+      "thumbnail": "thumbnails/cover-pixel-squares.png",
+      "thumbnail_size": [
+        768,
+        432
+      ],
+      "exact_replica": true,
+      "slide": "cover-pixel-squares"
+    },
+    {
+      "id": "grid-style/cover-plant-photo-black",
+      "name": "Cover · plant photo on black",
+      "theme": "dark",
+      "layout": "Exact reference: two-line headline, side text and an annotated plant photo with a blue overlay.",
+      "thumbnail": "thumbnails/cover-plant-photo-black.png",
+      "thumbnail_size": [
+        768,
+        459
+      ],
+      "exact_replica": true,
+      "slide": "cover-plant-photo-black"
+    },
+    {
+      "id": "grid-style/cover-plant-photo-blue",
+      "name": "Cover · plant photo on brand",
+      "theme": "brand",
+      "layout": "Exact reference: the annotated plant photo on brand blue with a green overlay.",
+      "thumbnail": "thumbnails/cover-plant-photo-blue.png",
+      "thumbnail_size": [
+        768,
+        459
+      ],
+      "exact_replica": true,
+      "slide": "cover-plant-photo-blue"
+    },
+    {
+      "id": "grid-style/cover-world-map",
+      "name": "Cover · world map",
+      "theme": "brand",
+      "layout": "Exact reference: two-line headline, one stat card and a dotted world map.",
+      "thumbnail": "thumbnails/cover-world-map.png",
+      "thumbnail_size": [
+        768,
+        459
+      ],
+      "exact_replica": true,
+      "slide": "cover-world-map"
+    },
+    {
+      "id": "grid-style/cover-plant-skyline",
+      "name": "Cover · plant skyline",
+      "theme": "brand",
+      "layout": "Exact reference: two-line headline and a stat card over a tinted plant skyline.",
+      "thumbnail": "thumbnails/cover-plant-skyline.png",
+      "thumbnail_size": [
+        768,
+        459
+      ],
+      "exact_replica": true,
+      "slide": "cover-plant-skyline"
+    },
+    {
+      "id": "grid-style/cover-plant-photo-plain",
+      "name": "Cover · plant photo, no labels",
+      "theme": "dark",
+      "layout": "Exact reference: the plant photo cover without annotations.",
+      "thumbnail": "thumbnails/cover-plant-photo-plain.png",
+      "thumbnail_size": [
+        768,
+        459
+      ],
+      "exact_replica": true,
+      "slide": "cover-plant-photo-plain"
+    },
+    {
+      "id": "grid-style/dashboard-title-and-screen",
+      "name": "Dashboard · title and large screen",
+      "theme": "dark",
+      "layout": "Exact reference: title top left, supporting line top right, one large screen running off the bottom and right.",
+      "thumbnail": "thumbnails/dashboard-title-and-screen.png",
+      "thumbnail_size": [
+        768,
+        432
+      ],
+      "exact_replica": true,
+      "slide": "product"
+    },
+    {
+      "id": "grid-style/closing-statement-and-photo",
+      "name": "Closing · statement and photo",
+      "theme": "brand",
+      "layout": "Exact reference: tag, two-line statement and supporting text, framed photo on the right.",
+      "thumbnail": "thumbnails/closing-statement-and-photo.png",
+      "thumbnail_size": [
+        768,
+        432
+      ],
+      "exact_replica": true,
+      "slide": "statement"
+    },
+    {
+      "id": "grid-style/insight-notched-cards",
+      "name": "Insight · three notched cards",
+      "theme": "light",
+      "layout": "Exact reference: two-line title with a highlighted phrase, three notched cards over a faint frame, the first on a dark glow, pixel texture bottom right, logo top right.",
+      "thumbnail": "thumbnails/insight-notched-cards.png",
+      "thumbnail_size": [
+        768,
+        432
+      ],
+      "exact_replica": true
+    },
+    {
+      "id": "grid-style/insight-product-stack",
+      "name": "Insight · product stack",
+      "theme": "dark",
+      "layout": "Exact reference: title with a highlighted phrase, an isometric layer stack, its legend table and a framed side panel.",
+      "thumbnail": "thumbnails/insight-product-stack.png",
+      "thumbnail_size": [
+        768,
+        432
+      ],
+      "exact_replica": true
+    },
+    {
+      "id": "grid-style/page-breaker-section-title",
+      "name": "Page breaker · section title",
+      "theme": "dark",
+      "layout": "Dark glow backdrop, frame, a group of accent pixels in the empty right side; one-line section title, a row of proof points.",
+      "thumbnail": "thumbnails/page-breaker-section-title.png"
+    },
+    {
+      "id": "grid-style/concept-chart-with-layer-row",
+      "name": "Concept chart with layer row",
+      "theme": "light",
+      "layout": "White, no decoration: two-line title, a wide chart and a row of layer blocks under it.",
+      "thumbnail": "thumbnails/concept-chart-with-layer-row.png"
+    },
+    {
+      "id": "grid-style/journey-table",
+      "name": "Journey table",
+      "theme": "light",
+      "layout": "White, no decoration: title, subtitle and a four-stage table with a value line and reference logos.",
+      "thumbnail": "thumbnails/journey-table.png"
+    },
+    {
+      "id": "grid-style/two-maps-with-headline-stat",
+      "name": "Two maps with a headline stat",
+      "theme": "light",
+      "layout": "White, no decoration: title with a highlighted count, two map panels, one large stat under them.",
+      "thumbnail": "thumbnails/two-maps-with-headline-stat.png"
+    },
+    {
+      "id": "grid-style/three-phases-growing",
+      "name": "Three phases, growing",
+      "theme": "light",
+      "layout": "White: three notched arrow blocks stepping up in height and strength from left to right.",
+      "thumbnail": "thumbnails/three-phases-growing.png"
+    },
+    {
+      "id": "grid-style/bar-chart-with-summary-card",
+      "name": "Bar chart with summary card",
+      "theme": "light",
+      "layout": "White: stacked bar chart on the left, a summary card on the right.",
+      "thumbnail": "thumbnails/bar-chart-with-summary-card.png"
+    },
+    {
+      "id": "grid-style/three-numbered-steps-with-metrics",
+      "name": "Three numbered steps with metrics",
+      "theme": "light",
+      "layout": "White: three notched cards, the first on a dark glow, each with a large metric.",
+      "thumbnail": "thumbnails/three-numbered-steps-with-metrics.png"
+    },
+    {
+      "id": "grid-style/build-or-buy-comparison-cards",
+      "name": "Build or buy comparison",
+      "theme": "light",
+      "layout": "White: two columns of two notched cards, the featured card in each on a solid dark fill, a summary bar below.",
+      "thumbnail": "thumbnails/build-or-buy-comparison-cards.png"
+    },
+    {
+      "id": "grid-style/statement-with-three-stat-cards",
+      "name": "Statement with three stat cards",
+      "theme": "brand",
+      "layout": "Brand blue: two-line statement with a lime second line, three matching notched stat cards, the last one white.",
+      "thumbnail": "thumbnails/statement-with-three-stat-cards.png"
+    },
+    {
+      "id": "grid-style/product-stack-layers",
+      "name": "Product stack layers",
+      "theme": "dark",
+      "layout": "Near-black: an isometric layer stack, its legend table and a side panel framed in accent.",
+      "thumbnail": "thumbnails/product-stack-layers.png"
+    },
+    {
+      "id": "grid-style/architecture-on-top-of-existing-systems",
+      "name": "Architecture on existing systems",
+      "theme": "light",
+      "layout": "White, no decoration: a layered system diagram read left to right.",
+      "thumbnail": "thumbnails/architecture-on-top-of-existing-systems.png"
+    },
+    {
+      "id": "grid-style/one-foundation-many-uses",
+      "name": "One foundation, many uses",
+      "theme": "light",
+      "layout": "White: a brand bar feeding a row of notched use-case cards, a dark summary bar below.",
+      "thumbnail": "thumbnails/one-foundation-many-uses.png"
+    },
+    {
+      "id": "grid-style/demo-with-title",
+      "name": "Demo with title",
+      "theme": "dark",
+      "layout": "Blue bloom backdrop: a framed product image on the left, a large title on the right.",
+      "thumbnail": "thumbnails/demo-with-title.png"
+    },
+    {
+      "id": "grid-style/steps-statement-and-screenshot",
+      "name": "Title, statement and large screenshot",
+      "theme": "dark",
+      "layout": "Blue bloom backdrop: title top left, a right-aligned statement top right, one large framed screenshot running off the bottom and right.",
+      "thumbnail": "thumbnails/steps-statement-and-screenshot.png"
+    },
+    {
+      "id": "grid-style/steps-points-and-screenshots",
+      "name": "Title, statement with points and two screenshots",
+      "theme": "dark",
+      "layout": "Blue bloom backdrop: title top left, a right-aligned statement with two points top right, one large framed screenshot running off the bottom and right with a phone screenshot over its left side.",
+      "thumbnail": "thumbnails/steps-points-and-screenshots.png"
+    },
+    {
+      "id": "grid-style/team-grid-with-stats-and-map",
+      "name": "Team grid with stats and map",
+      "theme": "light",
+      "layout": "White, no decoration: two rows of people, stat boxes and a dotted world map.",
+      "thumbnail": "thumbnails/team-grid-with-stats-and-map.png"
+    },
+    {
+      "id": "grid-style/about-company-stats-and-client-logos",
+      "name": "About the company",
+      "theme": "light",
+      "layout": "White, no decoration: a stat column beside a grid of client logos.",
+      "thumbnail": "thumbnails/about-company-stats-and-client-logos.png"
+    },
+    {
+      "id": "grid-style/timeline-chevrons",
+      "name": "Timeline · chevrons",
+      "theme": "light",
+      "layout": "White with a frame and a group of brand pixels: one row of chevrons, the last in brand blue.",
+      "thumbnail": "thumbnails/timeline-chevrons.png"
+    },
+    {
+      "id": "grid-style/timeline-months",
+      "name": "Timeline · months",
+      "theme": "light",
+      "layout": "White: two month bands, week columns and task bars.",
+      "thumbnail": "thumbnails/timeline-months.png"
+    },
+    {
+      "id": "grid-style/timeline-weeks",
+      "name": "Timeline · weeks",
+      "theme": "light",
+      "layout": "White with a frame and a group of brand pixels: five milestones on one rail.",
+      "thumbnail": "thumbnails/timeline-weeks.png"
+    }
+  ],
+  "slides": {
+    "cover-operating-system": {
+      "use": "Cover (exact replica)",
+      "html": "html/cover-operating-system.html",
+      "template": "grid-style/cover-operating-system"
+    },
+    "cover": {
+      "use": "Cover (exact replica)",
+      "html": "html/cover.html",
+      "template": "grid-style/cover-title-and-photo"
+    },
+    "cover-green-glow": {
+      "use": "Cover (exact replica)",
+      "html": "html/cover-green-glow.html",
+      "template": "grid-style/cover-green-glow"
+    },
+    "cover-pixel-squares": {
+      "use": "Cover (exact replica)",
+      "html": "html/cover-pixel-squares.html",
+      "template": "grid-style/cover-pixel-squares"
+    },
+    "cover-plant-photo-black": {
+      "use": "Cover (exact replica)",
+      "html": "html/cover-plant-photo-black.html",
+      "template": "grid-style/cover-plant-photo-black"
+    },
+    "cover-plant-photo-blue": {
+      "use": "Cover (exact replica)",
+      "html": "html/cover-plant-photo-blue.html",
+      "template": "grid-style/cover-plant-photo-blue"
+    },
+    "cover-plant-photo-plain": {
+      "use": "Cover (exact replica)",
+      "html": "html/cover-plant-photo-plain.html",
+      "template": "grid-style/cover-plant-photo-plain"
+    },
+    "cover-world-map": {
+      "use": "Cover (exact replica)",
+      "html": "html/cover-world-map.html",
+      "template": "grid-style/cover-world-map"
+    },
+    "cover-plant-skyline": {
+      "use": "Cover (exact replica)",
+      "html": "html/cover-plant-skyline.html",
+      "template": "grid-style/cover-plant-skyline"
+    },
+    "product": {
+      "use": "Dashboard (exact replica)",
+      "html": "html/product.html",
+      "template": "grid-style/dashboard-title-and-screen"
+    },
+    "statement": {
+      "use": "Closing (exact replica)",
+      "html": "html/statement-photo.html",
+      "template": "grid-style/closing-statement-and-photo"
+    },
+    "section": {
+      "use": "Section break",
+      "html": "html/section.html"
+    }
+  }
+}

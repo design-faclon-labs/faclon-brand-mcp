@@ -28,6 +28,12 @@ app.use("/examples", (err, _req, res, _next) => res.status(err.status || 500).js
 app.use("/data-viz", express.static(path.join(ROOT, P.dataViz, "references"), { index: false, dotfiles: "deny", maxAge: "1d", fallthrough: false, extensions: false }));
 app.use("/data-viz", (err, _req, res, _next) => res.status(err.status || 500).json({ error: err.status === 404 ? "Reference not found. Read get_brand_guidelines(section: \"data-viz\")." : "Not allowed." }));
 
+// Pixel and line (grid-style) backdrops, placeholder photo and thumbnails: /grid-style/<images|thumbnails>/<file>.
+for (const dir of ["images", "thumbnails"]) {
+  app.use(`/grid-style/${dir}`, express.static(path.join(ROOT, P.gridStyle, dir), { index: false, dotfiles: "deny", maxAge: "1d", fallthrough: false, extensions: false }));
+}
+app.use("/grid-style", (err, _req, res, _next) => res.status(err.status || 500).json({ error: err.status === 404 ? "File not found. Read get_brand_guidelines(section: \"grid-style\")." : "Not allowed." }));
+
 app.post("/mcp", async (req, res) => {
   const server = createServer();
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });

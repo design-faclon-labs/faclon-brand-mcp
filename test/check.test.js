@@ -30,7 +30,10 @@ test("check_design applies the format's own limits", () => {
   const big = `<style>h1{font-family:Inter;font-size:96px}</style><p>Faclon Labs</p>`;
   assert.ok(rules(checkDesign({ html: big, format_profile: "deck" })).includes("type.min-size:error"), "deck max 72px");
   const small = `<style>p{font-family:Inter;font-size:12px}</style><p>Faclon Labs</p>`;
-  assert.ok(rules(checkDesign({ html: small, format_profile: "deck" })).includes("type.min-size:error"), "deck min 14px");
+  assert.ok(rules(checkDesign({ html: small, format_profile: "deck" })).includes("type.min-size:warning"), "deck body text 14px: 12px is allowed only for eyebrow, footer and footnote");
+  assert.ok(!rules(checkDesign({ html: small, format_profile: "deck" })).includes("type.min-size:error"), "12px is not an error in a deck");
+  const tiny = `<style>p{font-family:Inter;font-size:9px}</style><p>Faclon Labs</p>`;
+  assert.ok(rules(checkDesign({ html: tiny, format_profile: "deck" })).includes("type.min-size:error"), "never below the 10px minimum");
   assert.equal(checkDesign({ html: small, format_profile: "newsletter" }).findings.filter((f) => f.rule === "type.min-size").length, 0, "newsletter min 12px");
 });
 
@@ -46,6 +49,12 @@ test("check_design allows only the gradient tokens, and Bruce AI's only on Bruce
   const bruce = `<style>h1{font-family:Inter;font-size:40px;background:linear-gradient(90deg, #2436FB 0%, #F377F7 100%)}</style><h1>Faclon Labs</h1>`;
   assert.ok(rules(checkDesign({ html: bruce })).includes("design.no-ai-slop:warning"));
   assert.deepEqual(rules(checkDesign({ html: bruce.replace("Faclon Labs", "Faclon Labs Bruce AI") })), []);
+});
+
+test("check_design allows the DeepSense gradient only on DeepSense content", () => {
+  const deep = `<style>h1{font-family:Inter;font-size:40px;background:linear-gradient(142deg, #1655F2 19.96%, #87BEFF 50.25%, #DDEEFD 100%)}</style><h1>Faclon Labs</h1>`;
+  assert.ok(rules(checkDesign({ html: deep })).includes("design.no-ai-slop:warning"));
+  assert.deepEqual(rules(checkDesign({ html: deep.replace("Faclon Labs", "Faclon Labs DeepSense") })), []);
 });
 
 test("voice issues in the user's words are warnings, never errors", () => {
@@ -109,7 +118,7 @@ test("check_design flags icons off the iconography rules", () => {
   const svg = (attrs = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ${attrs}><path d="M2 20h20"/></svg>`;
   const found = (html, format = "social") => checkDesign({ html: `<img alt="Faclon Labs" src="faclon-labs-logo-blue.svg">${html}`, format_profile: format }).findings.filter((f) => f.rule === "icon.style").map((f) => f.message);
   const has = (html, re, format) => assert.ok(found(html, format).some((m) => re.test(m)), `${re} not found in ${JSON.stringify(found(html, format))}`);
-  has(svg('width="24" height="24" stroke-width="1.5"').replace('stroke-width="2" ', ""), /stroke/i);
+  assert.deepEqual(found(svg('width="24" height="24" stroke-width="1.5"').replace('stroke-width="2" ', "")), []);
   has(svg('width="24" height="24"').replace('fill="none"', 'fill="currentColor"'), /Filled/);
   has(svg('width="30" height="30"'), /not icon sizes for Social/);
   has(`<div style="width:40px;height:40px;background:var(--color-container-secondary);border-radius:50%">${svg('width="24" height="24"')}</div>`, /circle/);
@@ -126,4 +135,18 @@ test("check_design flags icons off the iconography rules", () => {
 test("check_design: Lucide icons in an architecture diagram are not from the icon library", () => {
   const html = `<img alt="Faclon Labs" src="faclon-labs-logo-blue.svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M2 20h20"/></svg>`;
   assert.ok(rules(checkDesign({ html, format_profile: "architecture" })).includes("icon.lucide-only:error"));
+});
+
+test("check_design: any text above 48px must be TASA Orbiter", () => {
+  const inter = `<style>.big{font-family:Inter;font-size:72px}</style><p class="big">Faclon Labs</p>`;
+  assert.ok(rules(checkDesign({ html: inter })).includes("type.large-text-tasa:error"));
+  const tasa = `<style>.big{font-family:"TASA Orbiter",Inter;font-size:72px}.small{font-family:Inter;font-size:48px}</style><p class="big">Faclon Labs</p><p class="small">Faclon Labs</p>`;
+  assert.ok(!rules(checkDesign({ html: tasa })).includes("type.large-text-tasa:error"));
+  const inline = `<p style="font-family:Inter;font-size:60px">Faclon Labs</p>`;
+  assert.ok(rules(checkDesign({ html: inline })).includes("type.large-text-tasa:error"));
+});
+
+test("check_design allows the brand and accent gradients on any content", () => {
+  const html = `<style>h1{font-family:Inter;font-size:40px} .a{background:var(--gradient-brand)} .b{background:var(--gradient-accent)}</style><h1>Faclon Labs</h1><div class="a"></div><div class="b"></div>`;
+  assert.ok(!rules(checkDesign({ html })).some((r) => r.startsWith("design.no-ai-slop")));
 });

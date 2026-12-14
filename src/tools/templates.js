@@ -46,3 +46,17 @@ export function getTemplates({ format_profile } = {}) {
   }
   return withUrls(hit.dir, hit.data);
 }
+
+// Pixel and line visual system (section grid-style): its own deck templates and ready slides, served with section
+// "grid-style" only, so the normal templates and rules are untouched.
+export function getGridStyle() {
+  const data = readData(`${P.gridStyle}/templates.json`);
+  const base = `${ASSET_BASE_URL}/grid-style`;
+  const slides = Object.fromEntries(Object.entries(data.slides).map(([key, s]) => {
+    const html = readData(`${P.gridStyle}/${s.html}`, { json: false })
+      .replaceAll("%GRIDSTYLE_URL%", base)
+      .replaceAll("%ASSETS_URL%", `${ASSET_BASE_URL}/assets`);
+    return [key, { ...s, html }];
+  }));
+  return { ...data, templates: data.templates.map((t) => ({ ...t, thumbnail_url: `${base}/${t.thumbnail}` })), slides };
+}

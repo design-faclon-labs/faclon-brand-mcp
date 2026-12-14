@@ -1,0 +1,31 @@
+<!-- Faclon pixel and line: section break.
+     Fill only the data-slot elements with the user's words. The page needs the token CSS from get_tokens(as: "css"). -->
+<section class="slide grid-section" aria-label="Section">
+  <img class="grid-section__backdrop" src="%GRIDSTYLE_URL%/images/background-dark-glow.jpg" alt="Soft blue glow background">
+  <div class="grid-section__frame" aria-hidden="true"><i class="h a"></i><i class="h b"></i><i class="v a"></i><i class="v b"></i><b class="n1"></b><b class="n2"></b><b class="n3"></b><b class="n4"></b></div>
+  <div class="grid-section__pixels" aria-hidden="true"><i></i><i></i><i></i></div>
+  <img class="grid-section__logo" src="%ASSETS_URL%/logos/faclon-labs-logo-white.svg" alt="Faclon Labs">
+  <div class="grid-section__text">
+    <h2 class="grid-section__title" data-slot="title">The user's section title</h2>
+  </div>
+</section>
+<style>
+  .grid-section { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--color-base-black); color: var(--color-base-white); font-family: var(--font-body); }
+  .grid-section * { box-sizing: border-box; margin: 0; }
+  .grid-section__backdrop { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; }
+  .grid-section__logo { position: absolute; top: 52px; right: 52px; width: 253px; height: auto; }
+  .grid-section__frame i { position: absolute; background: var(--color-base-white); opacity: 0.12; }
+  .grid-section__frame .h { left: 0; width: 1920px; height: 1px; }
+  .grid-section__frame .v { top: 0; width: 1px; height: 1080px; }
+  .grid-section__frame .h.a { top: 148px; } .grid-section__frame .h.b { top: 1028px; }
+  .grid-section__frame .v.a { left: 52px; } .grid-section__frame .v.b { left: 1868px; }
+  .grid-section__frame b { position: absolute; width: 8px; height: 8px; background: var(--color-base-white); opacity: 0.12; }
+  .grid-section__frame .n1 { left: 48px; top: 144px; } .grid-section__frame .n2 { left: 1864px; top: 144px; }
+  .grid-section__frame .n3 { left: 48px; top: 1024px; } .grid-section__frame .n4 { left: 1864px; top: 1024px; }
+  .grid-section__pixels i { position: absolute; background: var(--color-accent); }
+  .grid-section__pixels i:nth-child(1) { left: 1244px; top: 704px; width: 72px; height: 72px; }
+  .grid-section__pixels i:nth-child(2) { left: 1560px; top: 296px; width: 40px; height: 40px; opacity: 0.48; }
+  .grid-section__pixels i:nth-child(3) { left: 1696px; top: 424px; width: 24px; height: 24px; opacity: 0.32; }
+  .grid-section__text { position: absolute; left: 154px; top: 560px; width: 1000px; display: flex; flex-direction: column; gap: var(--space-24); }
+  .grid-section__title { font-family: var(--font-heading); font-size: 72px; line-height: 80px; font-weight: 700; }
+</style>

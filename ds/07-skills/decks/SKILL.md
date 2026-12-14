@@ -53,7 +53,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
   - The fixed team slide is the Faclon Labs leadership team. A project team (the people on one proposal) is designed from the user's content instead (content form `people`).
   - On every reference slide, map only four things to the design system: background colour to the theme token, fonts to the nearest text style (14 to 72px), chips to the chip tokens, and the logo to its placement.
 - **Themes:** light (background/primary), dark (background/inverse) and brand (background/brand), each with its fixed text and logo colours. Light is the default for a deck. Dark and brand slides are the opening, the page breakers, the closing and the product stack; use dark elsewhere only when the user asks or the content needs it, and never because a topic mentions AI, automation, digital twins or technology. Other colours only when the user asks, and only design-system tokens.
-- **Surfaces and colour:** neutrals (white, grey) for most surfaces, brand blue selectively for emphasis, no blue tint across the whole deck. Containers use the opacity-based container tokens, so they stay visible when the canvas colour changes. No blobs, glows or decorative gradient backgrounds; gradients only where a rule allows them. No footers unless the user asks for one.
+- **Surfaces and colour:** neutrals (white, grey) for most surfaces, brand blue selectively for emphasis, no blue tint across the whole deck. Containers on light slides use the solid container tokens; UI cards on dark and brand slides are translucent (see UI cards below). No blobs or glows. Gradients come only from the design system: gradient/brand on dark and brand slide backgrounds and cards, gradient/accent on small accent squares and bars. No footers unless the user asks for one.
 - **Product stack:** a fixed approved design. Use the reference slide as it is: never redesign it, redraw it, replace it with an illustration or use another diagram as the stack. A different relationship or technical architecture is a separate diagram, not the product stack.
 - **People:** the approved headshots from the asset library, transparent background with no fill added, never cropped tighter than the torso and never an AI-generated replacement.
 - **Tables and charts:** the table and chart components and the data-viz references, never an approximation from colour names: the approved header treatment, even row spacing, consistent borders, no overflow; the right chart type; supplied numbers and units kept; axes and data labelled; no invented values or unsupported comparisons.
@@ -64,13 +64,15 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 
 ## Rules that matter most
 
-- Text uses one of four text styles, set with the named style for its element (e.g. Display/XL, Display/LG Bold, Body/24), in the Deck text-roles mode. Never below 14px, never above 72px. Use only these names for a typography style, never Title Text, Text Primary or Text Tertiary:
+- Follow the pixel and line visual system (section "grid-style", its "By format" table); it is the look of every Faclon asset.
+
+- Text uses one of four text styles, set with the named style for its element (e.g. Display/XL, Display/LG Bold, Body/24), in the Deck text-roles mode. Body text is never below 14px; footer, eyebrow and footnote text may go below it, but never below 10px. Nothing is above 72px. Use only these names for a typography style, never Title Text, Text Primary or Text Tertiary:
   - **Display:** the cover, page breakers and major statements.
   - **Heading:** titles that organise a slide or a section.
   - **Body:** the main explanatory text.
   - **Caption:** small supporting text, labels and references.
   Subtitle is the supporting line below a Display or Heading, not a fifth style. Footnote (references, sources and additional information) and Footer (repeated information at the bottom of a page) describe usage and use Caption.
-- UI cards default to a 12px corner (Size Large, radius/3xl). The named cards are starting points; build new ones on Card base. Cards in one row share a design; vary the design between sections.
+- UI cards use a 12px corner (radius/3xl) on every card in the deck, whatever the card width. On a dark slide a UI card, named or new, is container/elevated at 9% with a border/inverse border at 18%; on a brand slide it is the same container/elevated at 9% with a border/inverse border at 24%; on a light slide it keeps its solid tones. A highlighted card uses a solid tone (container/brand with text/on-brand, or Inverse, Featured, Positive, Negative). The named cards are starting points; build new ones on Card base. Cards in one row share a design; vary the design between sections.
 - Slides are infographics: each slide's content drawn in its form (step 3), not paragraphs and not a grid of text cards.
 - Size cards to their content and never stretch them to fill a row or the slide. A slide with little content stays minimal: use negative space on purpose, and never raise the type a role, enlarge it or add shapes, icons or decoration just to fill the space. No empty boxes. Every block of text sits in a container with its padding or has the same breathing room on the grid. On covers and hero slides, the title, subtitle and details form one group.
 - Do not force every slide into cards. Use a diagram or connected structure when it says more than separate cards, and avoid card grids and decorative shapes that carry no content.
@@ -80,7 +82,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - Colour follows meaning: problems, risks and pain points in the Negative intent (red container tint, red heading or icon), not only a red chip; objectives and outcomes in brand or Positive.
 - On dark slides, highlight a card with container/brand and text/on-brand, never a dark blue fill (brand/800 to brand/1000).
 - Highlight key words with text/link on light, text/accent on dark and text/accent-on-brand on brand, within the accent budget (about 10-15%).
-- No AI slop: no gradients, glows, glass, decorative filler or AI cliche icons; no template layouts.
+- No AI slop: no gradients outside the design system, no glows, glass, decorative filler or AI cliche icons; no template layouts.
 - Never edit the user's content. If something does not fit, tell the user and offer options (split across slides, a different layout, a chart).
 
 ## Assets
@@ -95,7 +97,8 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - [ ] `check_design` returns "pass" (no errors).
 - [ ] Every slide has one message, and nothing was added that the user did not ask for.
 - [ ] The user's text is unchanged; any suggested change is flagged, not applied.
-- [ ] Every colour, size, space and radius is a token or a named text style; text is between 14px and 72px.
+- [ ] Every colour, size, space and radius is a token or a named text style; body text is at least 14px (footer, eyebrow and footnote may be smaller, never below 10px) and nothing is above 72px.
+- [ ] UI cards on dark and brand slides use the translucent treatment (white at 9% with an 18% border on dark and a 24% border on brand); only a highlighted card is solid.
 - [ ] Nothing crosses the 52px safe area or overflows its card.
 - [ ] Logo on the 52px edge, the right colour for the theme.
 - [ ] Reference slides keep their design; only the four mappings changed.
@@ -110,5 +113,5 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - [ ] Lists of tools, capabilities, steps or outcomes have an icon per item; icons at the deck sizes and card icons at the step for their card's width, in squares with no border, with clear contrast; check_design reports no icon findings.
 - [ ] Architecture slides use the architecture diagram language; product slides are light with a mockup placeholder, listed in the delivery note.
 - [ ] AI slides: the user was asked whether they want them dark.
-- [ ] No gradients or glows (except the Bruce AI gradient and glow on Bruce AI content), AI cliches or repeated template layouts.
+- [ ] Gradients only gradient/brand and gradient/accent (plus Bruce AI's on Bruce AI content and DeepSense's on DeepSense content), no gradient text, no glows (except on Bruce AI content), no AI cliches or repeated template layouts.
 - [ ] One HTML file.

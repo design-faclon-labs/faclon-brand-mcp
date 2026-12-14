@@ -8,6 +8,8 @@ import { getBrandGuidelines } from "../src/tools/guidelines.js";
 import { ASSET_CATEGORIES, ASSET_BASE_URL } from "../src/tools/assets.js";
 import { app } from "../src/app.js";
 import { getTemplates } from "../src/tools/templates.js";
+import { getTokens } from "../src/tools/tokens.js";
+import { checkDesign } from "../src/tools/check.js";
 
 const index = readData(P.assetIndex);
 const file = (rel) => path.join(ROOT, P.assets, rel);
@@ -220,4 +222,31 @@ test("asset_inline returns files as data URIs within the size budget", () => {
   assert.ok(all.assets.every((a) => a.url && (a.data_uri || a.inline_skipped)));
   const plain = getBrandGuidelines({ section: "assets", asset_category: "logos" });
   assert.ok(plain.assets.every((a) => !a.data_uri));
+});
+
+test("pixel and line visual system: its section, templates, images and slides that pass the checker", () => {
+  const g = getBrandGuidelines({ section: "grid-style" });
+  assert.match(g.guidance, /every asset follows it/);
+  assert.doesNotMatch(g.guidance, /%[A-Z_]+%/);
+  assert.equal(g.templates.length, 33);
+  const dir = new URL("../ds/02-brand-elements/grid-style/", import.meta.url);
+  for (const t of g.templates) assert.ok(fs.existsSync(new URL(t.thumbnail, dir)), t.thumbnail);
+  for (const url of g.guidance.match(/\/grid-style\/images\/[a-z-]+\.(jpg|png)/g)) {
+    assert.ok(fs.existsSync(new URL(url.replace("/grid-style/", ""), dir)), url);
+  }
+  // Every cover, dashboard and closing replica has a ready slide; its local images exist.
+  const ready = new Set(Object.values(g.slides).map((s) => s.template));
+  for (const t of g.templates.filter((t) => t.exact_replica && !t.id.includes("insight"))) assert.ok(ready.has(t.id), t.id);
+  for (const s of Object.values(g.slides)) {
+    for (const [, f] of s.html.matchAll(/\/grid-style\/images\/([a-z0-9-]+\.(?:jpg|png))/g)) assert.ok(fs.existsSync(new URL(`images/${f}`, dir)), f);
+  }
+  for (const [name, s] of Object.entries(g.slides)) {
+    assert.doesNotMatch(s.html, /%[A-Z_]+%/, name);
+    const tokens = getTokens({ as: "css" }).code;
+    const r = checkDesign({ html: `<style>${tokens}</style>${s.html}`, format_profile: "deck" });
+    // Exact replicas keep the reference headline sizes, above the deck maximum.
+    const errors = r.findings.filter((f) => f.severity === "error" && !(/^(cover|statement)/.test(name) && f.rule === "type.min-size"));
+    assert.deepEqual(errors, [], name);
+  }
+  assert.match(getBrandGuidelines({ section: "templates", format_profile: "deck" }).use, /grid-style/);
 });

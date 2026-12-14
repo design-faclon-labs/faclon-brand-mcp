@@ -54,6 +54,8 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 
 ## Rules that matter most
 
+- Follow the pixel and line visual system (section "grid-style", its "By format" table); it is the look of every Faclon asset.
+
 - Every post combines colours; never a single colour. Brand blue with the neutrals and an accent highlight, all from tokens.
 - Big numbers in Regular so they stay easy on the eye; Bold only when the user asks.
 - **Bruce AI posts** use the Bruce AI gradient (`--gradient-bruce-ai`), for example on the heading or a highlight. No other post uses it. Bruce AI posts may also use glow (for example on the product visual); no other post does.
@@ -86,7 +88,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - [ ] Design elements used where the background allows them.
 - [ ] Nothing outside the 24px safe area except images; elements on column edges.
 - [ ] Text between 10px and 72px, in the set styles; colours are tokens; the post is not a single colour.
-- [ ] Bruce AI gradient only on Bruce AI content; design elements only on their backgrounds.
+- [ ] Gradients only from the design system: brand and accent on backgrounds, cards and accent shapes, Bruce AI gradient only on Bruce AI content; design elements only on their backgrounds.
 - [ ] The user's text is unchanged; nothing was added.
 - [ ] No glows (except on Bruce AI posts), AI cliches or repeated template layouts.
 - [ ] HTML at 540px, ready for 2x export.

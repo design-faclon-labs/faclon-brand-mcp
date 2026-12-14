@@ -5,7 +5,7 @@ Icons come from Lucide (lucide.dev, open source under the ISC license). Set by t
 ## Drawing
 
 - Lucide only, used as drawn: outline icons on a 24px grid with round caps and joins. Never fill an icon, add a second colour, change its corners or stroke ends, combine two icons or draw a new one.
-- Stroke 2px (border-width/md) at every icon size, as on the buttons, so the icons in one piece match each other and the text.
+- Stroke weight is chosen for the design (no fixed width): Lucide draws at 2 on its 24px grid, which can look bulky at larger sizes, so use a lighter stroke when the icon looks heavy. Keep one stroke weight within a piece so its icons match each other.
 - If Lucide has no icon that names the item, use the nearest clear meaning; if there is none, ask the user. Never a generic placeholder icon.
 - No AI cliche icons: glowing brains, circuits, robot hands, sparkles or rockets for AI.
 
@@ -89,8 +89,8 @@ gap/inline (8px) between an icon or its square and a label beside it; gap/stack 
 
 ## In HTML
 
-Inline the Lucide SVG (`viewBox="0 0 24 24"`, `fill="none"`, `stroke="currentColor"`, `stroke-width="2"`, round caps and joins), set its width and height to the size, and colour it with `color: var(--color-text-…)`. An icon next to text gets `aria-hidden="true"`; an icon on its own gets an `aria-label`.
+Inline the Lucide SVG (`viewBox="0 0 24 24"`, `fill="none"`, `stroke="currentColor"`, a `stroke-width` that suits the design, round caps and joins), set its width and height to the size, and colour it with `color: var(--color-text-…)`. An icon next to text gets `aria-hidden="true"`; an icon on its own gets an `aria-label`.
 
 ## What check_design checks
 
-`check_design` finds every Lucide icon in the HTML (an `<svg>` with `viewBox="0 0 24 24"` and a stroke) and the square around it, and reports as errors: a stroke other than 2px, a filled icon, an icon size or square size that is not one of the format's, a square that is not square, a circle, pill or clipped shape, a border or outline on the square, corners other than radius/md or radius/xl, and an icon under 4.5:1 against its square or background. In an architecture diagram any Lucide icon is an error. It cannot see whether each card's icon is at the step for that card's width, or whether an icon names its item: check those against the skill's checklist.
+`check_design` finds every Lucide icon in the HTML (an `<svg>` with `viewBox="0 0 24 24"` and a stroke) and the square around it, and reports as errors: a filled icon, an icon size or square size that is not one of the format's, a square that is not square, a circle, pill or clipped shape, a border or outline on the square, corners other than radius/md or radius/xl, and an icon under 4.5:1 against its square or background. In an architecture diagram any Lucide icon is an error. It cannot see whether each card's icon is at the step for that card's width, or whether an icon names its item: check those against the skill's checklist.

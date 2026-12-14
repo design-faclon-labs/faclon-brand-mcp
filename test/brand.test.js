@@ -653,14 +653,20 @@ test("social media spec: 540 px design size, tokens and styles only", () => {
 
 test("no-ai-slop names its only exceptions: design elements, illustration styles and the Bruce AI gradient", () => {
   const rule = readData(P.rules).rules.find((r) => r.id === "design.no-ai-slop");
-  assert.equal(rule.check.exceptions.length, 3);
+  assert.equal(rule.check.exceptions.length, 6);
+  assert.match(rule.check.exceptions[5], /pixel and line visual system .* in every format/);
+  assert.match(rule.check.exceptions[4], /gradient\/brand on backgrounds and cards and gradient\/accent/);
   assert.match(rule.rule, /Glow is allowed only on Bruce AI content/);
   assert.match(rule.check.exceptions[2], /glow on Bruce AI content only/);
+  assert.match(rule.check.exceptions[3], /gradient\/deepsense on DeepSense content only/);
 });
 
 test("gradients: only the gradient/* paint styles, served as CSS", () => {
   const g = getTokens({ category: "gradient" }).tokens;
-  assert.deepEqual(Object.keys(g).sort(), ["brand", "bruce-ai"]);
+  assert.deepEqual(Object.keys(g).sort(), ["accent", "brand", "bruce-ai", "deepsense"]);
+  assert.equal(g.accent.figmaStyle, "gradient/accent");
+  assert.equal(g.brand.css, "linear-gradient(124deg, #041438 46.19%, #1655F2 78.85%, #124ED0 90.87%, #1655F2 100%)");
+  assert.equal(g.deepsense.css, "linear-gradient(142deg, #1655F2 19.96%, #87BEFF 50.25%, #DDEEFD 100%)");
   assert.equal(g["bruce-ai"].css, "linear-gradient(90deg, #2436FB 0%, #F377F7 100%)");
   assert.match(getTokens({ category: "gradient", as: "css" }).code, /--gradient-bruce-ai: linear-gradient/);
   const snap = readData(P.snapshot).paintStyles;
@@ -675,5 +681,17 @@ test("every format with rules serves its written skill", () => {
     assert.match(p.skill, new RegExp(`format_profile: "${format}"`), `${format}: skill loads its own rules`);
     assert.doesNotMatch(p.skill, /[–—]/, `${format}: no en or em dashes`);
     assert.match(p.skill, /acts as a senior designer/, `${format}: the skill sets the senior-designer role`);
+  }
+});
+
+test("any text above 48px is TASA Orbiter: rule, and no Inter text style or role above 48px", () => {
+  const rule = readData(P.rules).rules.find((r) => r.id === "type.large-text-tasa");
+  assert.ok(rule && rule.locked && rule.check.above_px === 48 && rule.check.value === "TASA Orbiter");
+  const { styles, roles } = getTokens({ category: "typography" }).tokens;
+  for (const [name, s] of Object.entries(styles)) {
+    if (s.family === "Inter") for (const bp of ["desktop", "mobile"]) assert.ok(!(s[bp] && s[bp].size > 48), `${name} (${bp}) is Inter above 48px`);
+  }
+  for (const [name, r] of Object.entries(roles)) {
+    if (r.family === "Inter") for (const f of Object.values(r.formats)) for (const bp of ["desktop", "mobile"]) assert.ok(!(f[bp] && f[bp].size > 48), `role ${name} is Inter above 48px`);
   }
 });

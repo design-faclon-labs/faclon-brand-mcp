@@ -15,6 +15,19 @@ test("components.json matches the Figma components export", () => {
   assert.deepEqual(file.components.map((c) => c.figma.node).sort(), snapshot.components.map((c) => c.id).sort(), "one entry per Figma component");
 });
 
+test("components export: hiding a component in the Figma library (name starting with _) does not rename it here", () => {
+  const s = structuredClone(snapshot);
+  const hide = (n) => {
+    if (Array.isArray(n)) return n.forEach(hide);
+    if (!n || typeof n !== "object") return;
+    if (n.instanceOf && !n.instanceOf.name.startsWith("_")) n.instanceOf.name = "_" + n.instanceOf.name;
+    Object.values(n).forEach(hide);
+  };
+  for (const c of s.components) { c.name = "_" + c.name; hide(c); }
+  const { data, report } = buildComponents(s, file);
+  assert.deepEqual(data, file, `a hidden name changed components.json\n${formatReport(report)}`);
+});
+
 test("components export: a new component is added with an empty use line, and listed", () => {
   const s = structuredClone(snapshot);
   const added = structuredClone(find(s, "Icon Card"));

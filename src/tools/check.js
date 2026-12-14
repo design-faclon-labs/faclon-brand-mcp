@@ -71,7 +71,10 @@ function readHtml(html) {
     .replace(/\s+/g, " ")
     .trim();
   const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  return { decls, attrColours, text, imgs, html };
+  // One entry per CSS rule or inline style, so a size and a family set together can be read together.
+  const blocks = [...styleBlocks.map((b) => b.replace(/\/\*[\s\S]*?\*\//g, "")).flatMap((b) => [...b.matchAll(/[^{}]+\{([^{}]*)\}/g)].map((m) => m[1])), ...inline]
+    .map((body) => [...body.matchAll(/([a-z-]+)\s*:\s*([^;{}]+)/gi)].map((m) => ({ prop: m[1].toLowerCase(), value: m[2].trim() })));
+  return { decls, blocks, attrColours, text, imgs, html };
 }
 
 // ---------- the checks ----------
@@ -85,6 +88,8 @@ export function checkDesign({ html, format_profile } = {}) {
   const profile = format_profile ? loadProfile(format_profile) : null;
   const rules = mergeRules(profile).rules;
   const minSize = rules.find((r) => r.id === "type.min-size").check.value;
+  const floorSize = mergeRules(null).rules.find((r) => r.id === "type.min-size").check.value; // the system-wide minimum
+  const minExceptions = profile?.typography?.min_size_exceptions; // roles allowed below the format minimum
   const maxSize = profile?.typography?.max_size;
   const A = allowed();
   const doc = readHtml(html);
@@ -166,20 +171,35 @@ export function checkDesign({ html, format_profile } = {}) {
     }
   }
   add("type.two-families-only", "error", "Only TASA Orbiter and Inter may be used.", offFonts, "Set headings in TASA Orbiter and body text in Inter.");
+
+  // Any text above 48px is TASA Orbiter (type.large-text-tasa): checked where one CSS rule or
+  // inline style sets both the size and the family (a family inherited from elsewhere is not seen).
+  const largeNotTasa = [];
+  for (const b of doc.blocks) {
+    const size = b.find((d) => d.prop === "font-size" && !/var\(/.test(d.value));
+    const fam = b.find((d) => d.prop === "font-family");
+    const n = size ? px(size.value) : null;
+    if (n == null || n <= 48 || !fam || /var\(/.test(fam.value)) continue;
+    const first = fam.value.split(",")[0].trim().replace(/^["']|["']$/g, "").toLowerCase();
+    if (first !== "tasa orbiter") largeNotTasa.push(`font-size: ${size.value}; font-family: ${fam.value}`);
+  }
+  add("type.large-text-tasa", "error", "Text above 48px must be set in TASA Orbiter.", largeNotTasa, "Set text above 48px in TASA Orbiter, whatever its role (Inter is for 48px and below).");
   add("type.two-families-only", "warning", "Generic fallback fonts are listed. The brand falls back to Inter only.", genericFonts, "End the font stack with Inter and nothing else.");
 
   // Sizes and weights.
-  const small = [], big = [], offScale = [];
+  const small = [], belowBody = [], big = [], offScale = [];
   for (const d of doc.decls.filter((x) => x.prop === "font-size")) {
     if (/var\(/.test(d.value)) continue;
     const n = px(d.value);
     if (n == null) continue;
-    if (n < minSize) small.push(d.value);
+    if (n < (minExceptions ? floorSize : minSize)) small.push(d.value);
+    else if (n < minSize) belowBody.push(d.value);
     else if (maxSize && n > maxSize) big.push(d.value);
     else if (!A.sizes.has(Math.round(n))) offScale.push(d.value);
   }
-  add("type.min-size", "error", `Text below the ${minSize}px minimum${profile ? ` for ${profile.name}` : ""}.`, small,
+  add("type.min-size", "error", `Text below the ${minExceptions ? floorSize : minSize}px minimum${profile ? ` for ${profile.name}` : ""}.`, small,
     "Use a larger text style. If the content does not fit, tell the user and offer options; never shrink or cut it.");
+  if (minExceptions) add("type.min-size", "warning", `Text below ${minSize}px: ${profile.name} allows it only for ${minExceptions.join(", ")}, never body text.`, belowBody, `Keep body text at ${minSize}px or more; only ${minExceptions.join(", ")} text may be smaller (never below ${floorSize}px).`);
   if (maxSize) add("type.min-size", "error", `Text above the ${maxSize}px maximum for ${profile.name}.`, big, `The largest style is ${profile.typography.max_style ?? "Display/XL"} (${maxSize}px).`);
   add("type.styles-only", "warning", "Font sizes that are not on the type scale.", offScale,
     'Use the size of a named text style or text role (get_tokens(category: "typography")).');
@@ -209,7 +229,7 @@ export function checkDesign({ html, format_profile } = {}) {
       }
     }
   }
-  add("radius.scale-only", "error", "Corner radius not on the radius scale (2 to 24px, or pill).", offRadius, 'Use a radius token from get_tokens(category: "radius").');
+  add("radius.scale-only", "error", "Corner radius not on the radius scale (4 to 24px, or pill).", offRadius, 'Use a radius token from get_tokens(category: "radius").');
   add("border.width-scale-only", "error", "Border width not on the border scale (1 to 6px).", offBorder, 'Use a border-width token from get_tokens(category: "border").');
 
   // No AI slop: effects, shadows, gradients. Glow (text-shadow, drop-shadow or blur
@@ -230,6 +250,10 @@ export function checkDesign({ html, format_profile } = {}) {
   const usesBruce = tokenGradients.includes("bruce-ai") || doc.decls.some((d) => /var\(--gradient-bruce-ai\)/.test(d.value));
   if (usesBruce && !/bruce/i.test(doc.text)) {
     add("design.no-ai-slop", "warning", "The Bruce AI gradient is used, but the content does not mention Bruce AI.", ["--gradient-bruce-ai"], "Use the Bruce AI gradient only on Bruce AI content.");
+  }
+  const usesDeepSense = tokenGradients.includes("deepsense") || doc.decls.some((d) => /var\(--gradient-deepsense\)/.test(d.value));
+  if (usesDeepSense && !/deep\s?sense/i.test(doc.text)) {
+    add("design.no-ai-slop", "warning", "The DeepSense gradient is used, but the content does not mention DeepSense.", ["--gradient-deepsense"], "Use the DeepSense gradient only on DeepSense content.");
   }
 
   // Icons: stroke, size, square, border, corners and contrast (check-icons.js).

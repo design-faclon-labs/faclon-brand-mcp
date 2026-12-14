@@ -5,7 +5,7 @@ Source: Figma file "Design MCP". Values come from its variables and styles.
 - **Typefaces:** TASA Orbiter for headings, Inter for body text.
 - **Colour:** brand blue scale (brand/050–1000, primary brand/500 #1655F2), green and red status scales, one neutral ramp (neutral-light, used by both themes: its light end in the light theme, its dark end in the dark theme), and two accents: accent (#68DD68, on dark surfaces) and accent-2 (#B4FF6B, text/accent-on-brand, highlighted text on brand blue). Use semantic tokens (background/*, container/*, text/*, border/*), which switch between Light and Dark.
 - **Spacing:** 4px steps from 4 to 56, with roles for inline gaps, stacks, grids, container padding and section padding. Roles tighten on mobile.
-- **Radius:** 2 to 24px in 2px steps (radius/default to radius/9xl) and pill. Cards come in two sizes: Default (radius/default, 2px) and Large (radius/3xl, 12px).
+- **Radius:** 4 to 24px in 2px steps (radius/default to radius/9xl; radius/default and radius/md are both 4px) and pill. A piece keeps one card radius, whatever the card width: 4px (radius/default) by default, 12px (radius/3xl) in decks and social, and 10px (radius/2xl) only in an A4 document with large cards, chosen once for the whole document.
 - **Elevation:** flat by default; Low Raised for cards, Mid Raised for modals, popovers and dropdowns.
 - **Responsive:** Desktop and Mobile modes; mobile applies below 768px.
 - **Logos:** Faclon Labs (blue and white) and Bruce AI (light and dark background versions).

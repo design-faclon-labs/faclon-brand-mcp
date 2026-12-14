@@ -8,6 +8,9 @@
     "text_roles_mode": "Deck",
     "breakpoint_mode": "desktop",
     "min_size": 14,
+    "min_size_applies_to": "body text",
+    "min_size_exceptions": ["eyebrow", "footer", "footnote"],
+    "exceptions_floor": 10,
     "max_size": 72,
     "max_style": "display/xl",
     "styles": {
@@ -39,7 +42,7 @@
       "body_24_bold": {
         "style": "body/24",
         "weight": 700,
-        "use": "panel heading, case as written (uppercase optional)"
+        "use": "section label, case as written (uppercase optional)"
       },
       "body_24": {
         "style": "body/24",
@@ -49,12 +52,12 @@
       "body_lg": {
         "style": "body/lg",
         "weight": 400,
-        "use": "supporting text, 18px"
+        "use": "supporting text such as the Subtitle, 18px"
       },
       "body_sm": {
         "style": "body/sm",
         "weight": 400,
-        "use": "chart labels and captions, 14px"
+        "use": "chart labels, captions and footnotes, 14px"
       },
       "body_xl_semibold": {
         "style": "body/xl",
@@ -104,7 +107,7 @@
       },
       {
         "id": "text-roles",
-        "text": "Text uses the named text style for its element (e.g. Display/LG Bold, Body/24), between 14px and 72px.",
+        "text": "Text uses the named text style for its element (e.g. Display/LG Bold, Body/24). Body text is at least 14px (footer, eyebrow and footnote may go below it, never below 10px) and nothing is above 72px.",
         "basis": [
           "profile:typography.styles",
           "rule:type.styles-only"
@@ -135,6 +138,14 @@
         ]
       },
       {
+        "id": "ui-cards-on-dark-and-brand",
+        "text": "On a dark or brand slide every UI card, a named card or a new design on Card base, uses the translucent treatment, not a solid fill. Dark (card on background/inverse): container/elevated at 9% (global/opacity/9) with a border/inverse border at 18% (global/opacity/18). Brand (card on background/brand): the same fill, container/elevated at 9% (global/opacity/9), with a border/inverse border at 24% (global/opacity/24); text/accent-on-brand on it is about 4.1:1, so use it only for large or bold text. Text inside follows the surface. Light slides keep the solid tones. To highlight one card use a solid tone (container/brand with text/on-brand, or an Inverse, Featured, Positive or Negative card); those tones stay solid.",
+        "basis": [
+          "decision:ui-card-opacity-on-dark-and-brand",
+          "profile:themes"
+        ]
+      },
+      {
         "id": "reference-slides",
         "text": "Reference slides from Figma keep their design; only background colour, fonts, chips and logo placement are mapped to the design system.",
         "basis": [
@@ -154,7 +165,7 @@
     {
       "rule": "type.min-size",
       "value": 14,
-      "reason": "Matches the brand team's designed slides (small text and chart labels at 14px and up); decided 2026-10-16."
+      "reason": "Matches the brand team's designed slides (body text and chart labels at 14px and up); decided 2026-10-16. The 14px minimum is for body text only: footer, eyebrow and footnote text may go below it, never below the 10px minimum (decided 2026-11-20)."
     }
   ],
   "logo": {
