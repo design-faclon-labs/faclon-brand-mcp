@@ -167,18 +167,17 @@
     },
     {
       "id": "use-reference-slides",
-      "text": "Start from the reference slides: the page breaker, closing, team and product stack ship as ready HTML (fill only the page breaker and closing slots; team and product stack are used as they are); normal content starts from the content-slide references, adapted to the user's content. The team slide is the leadership team; a project team is designed from the user's content.",
+      "text": "Start every slide from the visual system (section grid-style): its ready slides for the cover, section breaks, dashboard and closing, and its content slide (frame, pixels, notched cards) for everything else. Content templates give layout only. The team and product stack reference slides are fixed and used as they are; the team slide is the leadership team, a project team is designed from the user's content. No slide is plain.",
       "basis": [
-        "profile:reference_slides.slides"
+        "profile:reference_slides.slides",
+        "decision:visual-language-everywhere"
       ]
     },
     {
       "id": "qna",
-      "text": "Q&A slides use the page breaker reference slide (the brand team's mapping of \"Reference Slides for QnA\"): its ready HTML on background/brand with text/on-brand and the white logo top-right.",
+      "text": "Q&A slides use the section ready slide of the visual system (section grid-style, slide section).",
       "basis": [
-        "profile:reference_slides.slides.page_breaker",
-        "profile:themes",
-        "decision:qna-brand-theme"
+        "decision:visual-language-everywhere"
       ]
     },
     {

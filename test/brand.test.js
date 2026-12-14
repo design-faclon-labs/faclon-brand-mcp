@@ -514,7 +514,7 @@ test("iconography: sizes per format on the spacing scale and matching the sectio
 test("deck reference slides with html ship a ready snippet: backdrop on disk, slots, URLs filled, check_design passes", () => {
   const css = getTokens({ as: "css" }).code;
   const slides = Object.entries(loadProfile("deck").reference_slides.slides).filter(([, s]) => s.html);
-  assert.deepEqual(slides.map(([k]) => k).sort(), ["closing", "page_breaker", "product_stack", "team"]);
+  assert.deepEqual(slides.map(([k]) => k).sort(), ["product_stack", "team"]);
   for (const [key, s] of slides) {
     assert.doesNotMatch(s.html, /%[A-Z_]+%/, `${key}: unresolved URL placeholder`);
     // Hero slides have slots for the user's words; fixed slides (team, product stack) are used as they are.

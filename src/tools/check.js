@@ -9,6 +9,16 @@ import { getTokens } from "./tokens.js";
 import { checkIcons } from "./check-icons.js";
 
 const MAX_HTML = 2_000_000;
+
+// Visual system (decision visual-language-everywhere): a deck's slides start from the grid-style ready slides.
+const COVERS = /\bpx-(operating|title|green|squares|black|blue|plain|world|skyline)\b/;
+const REPLICA = /\bpx-(operating|title|green|squares|black|blue|plain|world|skyline|closing|dashboard)\b/;
+const READY = /\b(grid-section|ref-fixed)\b|\bpx-frame\b/;
+function slidesOf(html) {
+  const body = html.replace(/<(style|script)[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi, "");
+  const opens = [...body.matchAll(/<[a-z]+\b[^>]*\sclass\s*=\s*["'](?:[^"']*\s)?slide(?:\s[^"']*)?["'][^>]*>/gi)];
+  return opens.map((m, i) => ({ tag: m[0], inner: body.slice(m.index, opens[i + 1]?.index) }));
+}
 const ALLOWED_FAMILIES = ["tasa orbiter", "inter"];
 const GENERIC_FAMILIES = ["serif", "sans-serif", "monospace", "system-ui", "cursive", "fantasy", "ui-sans-serif", "ui-serif", "-apple-system", "blinkmacsystemfont"];
 const KEYWORDS = new Set(["inherit", "initial", "unset", "revert", "transparent", "currentcolor", "none"]);
@@ -79,6 +89,8 @@ function readHtml(html) {
 
 // ---------- the checks ----------
 export function checkDesign({ html, format_profile } = {}) {
+  // Embedded pictures and fonts are not checked and would use up the size limit.
+  if (typeof html === "string") html = html.replace(/;base64,[A-Za-z0-9+/=]{200,}/g, ";base64,AAAA");
   if (typeof html !== "string" || !html.trim()) {
     throw new BrandError("INVALID_PARAM", "No HTML to check.", "Pass the finished HTML as the html argument.");
   }
@@ -93,6 +105,9 @@ export function checkDesign({ html, format_profile } = {}) {
   const maxSize = profile?.typography?.max_size;
   const A = allowed();
   const doc = readHtml(html);
+  // Exact replicas keep the reference sizes, so they are left out of the size maximum and scale checks.
+  const unreplicated = html.replace(/<section\b[^>]*class\s*=\s*["'][^"']*["'][^>]*>[\s\S]*?<\/section>/gi, (s) => (REPLICA.test(s.slice(0, s.indexOf(">"))) ? "" : s));
+  const sized = readHtml(unreplicated);
   const findings = [];
   const add = (rule, severity, message, evidence, fix) => {
     const ev = [...new Set(evidence)].slice(0, 6);
@@ -188,7 +203,7 @@ export function checkDesign({ html, format_profile } = {}) {
 
   // Sizes and weights.
   const small = [], belowBody = [], big = [], offScale = [];
-  for (const d of doc.decls.filter((x) => x.prop === "font-size")) {
+  for (const d of sized.decls.filter((x) => x.prop === "font-size")) {
     if (/var\(/.test(d.value)) continue;
     const n = px(d.value);
     if (n == null) continue;
@@ -254,6 +269,20 @@ export function checkDesign({ html, format_profile } = {}) {
   const usesDeepSense = tokenGradients.includes("deepsense") || doc.decls.some((d) => /var\(--gradient-deepsense\)/.test(d.value));
   if (usesDeepSense && !/deep\s?sense/i.test(doc.text)) {
     add("design.no-ai-slop", "warning", "The DeepSense gradient is used, but the content does not mention DeepSense.", ["--gradient-deepsense"], "Use the DeepSense gradient only on DeepSense content.");
+  }
+
+  if (profile?.id === "deck") {
+    const slides = slidesOf(html);
+    if (slides.length >= 3) {
+      const name = (s, i) => `slide ${i + 1}`;
+      add("design.visual-system", "error", "Slides without the pixel and line visual system.",
+        slides.map((s, i) => (REPLICA.test(s.tag) || READY.test(s.inner) ? null : name(s, i))).filter(Boolean),
+        'Build each slide on a ready slide from get_brand_guidelines(section: "grid-style", slide): the content slide (keep its px-frame block) for content, the section slide for breaks and Q&A.');
+      add("design.visual-system", "error", "The first slide is not one of the cover replicas.",
+        COVERS.test(slides[0].tag) ? [] : ["slide 1"], 'Use a cover ready slide: get_brand_guidelines(section: "grid-style", slide: "cover") or another cover-* replica.');
+      add("design.visual-system", "warning", "The last slide is not the closing replica.",
+        /\bpx-closing\b/.test(slides.at(-1).tag) ? [] : [`slide ${slides.length}`], 'If it is the closing slide, use the ready slide "statement" from section grid-style.');
+    }
   }
 
   // Icons: stroke, size, square, border, corners and contrast (check-icons.js).

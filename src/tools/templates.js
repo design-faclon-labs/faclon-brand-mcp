@@ -49,14 +49,20 @@ export function getTemplates({ format_profile } = {}) {
 
 // Pixel and line visual system (section grid-style): its own deck templates and ready slides, served with section
 // "grid-style" only, so the normal templates and rules are untouched.
-export function getGridStyle() {
+// The slides are listed by name; their HTML is large, so one is sent only when asked for by `slide`.
+export function getGridStyle(slide) {
   const data = readData(`${P.gridStyle}/templates.json`);
   const base = `${ASSET_BASE_URL}/grid-style`;
+  if (slide && !data.slides[slide]) {
+    throw new BrandError("INVALID_PARAM", `No ready slide "${slide}".`, `Use one of: ${Object.keys(data.slides).join(", ")}.`);
+  }
   const slides = Object.fromEntries(Object.entries(data.slides).map(([key, s]) => {
+    if (key !== slide) return [key, { use: s.use, ...(s.template && { template: s.template }) }];
     const html = readData(`${P.gridStyle}/${s.html}`, { json: false })
       .replaceAll("%GRIDSTYLE_URL%", base)
       .replaceAll("%ASSETS_URL%", `${ASSET_BASE_URL}/assets`);
     return [key, { ...s, html }];
   }));
+  if (slide) return { slide, ...slides[slide] };
   return { ...data, templates: data.templates.map((t) => ({ ...t, thumbnail_url: `${base}/${t.thumbnail}` })), slides };
 }

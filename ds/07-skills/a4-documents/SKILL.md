@@ -37,7 +37,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 
 ## Rules that matter most
 
-- Follow the pixel and line visual system (section "grid-style", its "By format" table); it is the look of every Faclon asset.
+- Every page follows the pixel and line visual system (section "grid-style", its "By format" table); none is left plain. An existing file from the user gives words and pictures, never layout or look.
 
 - **2-pager:** exactly two pages. If the content flows past two pages, do not cut or squeeze it: highlight it to the user and offer options.
 - Text uses the style set for its element (Heading/H2 Semi Bold, Body/SM, Body/XS). Never below 10px.

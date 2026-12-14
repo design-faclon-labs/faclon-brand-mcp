@@ -109,7 +109,7 @@ test("templates: deck, architecture and social, each with real thumbnails and la
   const overview = getTemplates();
   assert.deepEqual(overview.outcomes.map((o) => o.format_profile).sort(), ["architecture", "deck", "social"]);
   const counts = Object.fromEntries(overview.outcomes.map((o) => [o.format_profile, o.count]));
-  assert.deepEqual(counts, { deck: 21, architecture: 6, social: 8 });
+  assert.deepEqual(counts, { deck: 17, architecture: 6, social: 8 });
   for (const { format_profile, outcome } of overview.outcomes) {
     const t = getTemplates({ format_profile });
     assert.match(t.use, /Never copy their text, numbers/);
@@ -235,12 +235,14 @@ test("pixel and line visual system: its section, templates, images and slides th
     assert.ok(fs.existsSync(new URL(url.replace("/grid-style/", ""), dir)), url);
   }
   // Every cover, dashboard and closing replica has a ready slide; its local images exist.
+  const full = Object.fromEntries(Object.keys(g.slides).map((k) => [k, getBrandGuidelines({ section: "grid-style", slide: k })]));
+  assert.ok(Object.values(g.slides).every((s) => !s.html), "the list carries no HTML");
   const ready = new Set(Object.values(g.slides).map((s) => s.template));
   for (const t of g.templates.filter((t) => t.exact_replica && !t.id.includes("insight"))) assert.ok(ready.has(t.id), t.id);
-  for (const s of Object.values(g.slides)) {
+  for (const s of Object.values(full)) {
     for (const [, f] of s.html.matchAll(/\/grid-style\/images\/([a-z0-9-]+\.(?:jpg|png))/g)) assert.ok(fs.existsSync(new URL(`images/${f}`, dir)), f);
   }
-  for (const [name, s] of Object.entries(g.slides)) {
+  for (const [name, s] of Object.entries(full)) {
     assert.doesNotMatch(s.html, /%[A-Z_]+%/, name);
     const tokens = getTokens({ as: "css" }).code;
     const r = checkDesign({ html: `<style>${tokens}</style>${s.html}`, format_profile: "deck" });
@@ -249,4 +251,11 @@ test("pixel and line visual system: its section, templates, images and slides th
     assert.deepEqual(errors, [], name);
   }
   assert.match(getBrandGuidelines({ section: "templates", format_profile: "deck" }).use, /grid-style/);
+
+  // A deck built from the ready slides passes; a plain one fails.
+  const css = `<style>${getTokens({ as: "css" }).code}</style>`;
+  const built = checkDesign({ html: css + full.cover.html + full.content.html + full["content-cards"].html + full.section.html + full.statement.html, format_profile: "deck" });
+  assert.deepEqual(built.findings.filter((f) => f.severity === "error"), []);
+  const plain = checkDesign({ html: css + '<section class="slide"><h1>A</h1></section>'.repeat(3), format_profile: "deck" });
+  assert.ok(plain.findings.some((f) => f.rule === "design.visual-system" && f.severity === "error"));
 });

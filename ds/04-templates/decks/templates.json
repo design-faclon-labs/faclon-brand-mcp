@@ -1,46 +1,10 @@
 {
   "outcome": "decks",
   "format_profile": "deck",
-  "use": "The look is the pixel and line visual system (section grid-style): build covers, closing, dashboard and insight pages from its exact replica templates, and give every other slide the same visual language. Templates here show layout, composition, hierarchy and rhythm only. Never copy their text, numbers, claims, client names or logos: content comes from the user. Their colours, fonts and sizes need not match the design system; build every output with design-system tokens, text roles, components and assets. Pick the template whose structure fits the user's content, then adapt it.",
+  "use": "Covers, section breaks, Q&A, dashboards and closings are not here: take them from section grid-style (its ready slides). These templates show the layout of content slides only, never their look: build each on the grid-style content ready slide, with its frame, pixels and notched cards. Take layout, composition, hierarchy and rhythm only. Never copy their text, numbers, claims or logos.",
   "source": "Figma Design MCP, the Template frame on the outcome's page",
   "updated": "2026-10-27",
   "sections": [
-    {
-      "name": "Cover page",
-      "use": "The opening slide of a deck.",
-      "templates": [
-        {
-          "id": "decks/cover-headline-stats-and-contact",
-          "name": "Cover · headline, stats and contact",
-          "theme": "dark",
-          "layout": "Logo top-right; small eyebrow tag above a two-line headline (one line in the accent colour); one-line subline; two small stats side by side; a contact box bottom-left; footer line bottom-right; the dot-particle design element across the right half.",
-          "thumbnail": "thumbnails/cover-headline-stats-and-contact.png",
-          "thumbnail_size": [
-            768,
-            432
-          ],
-          "figma_node": "3209:5232"
-        }
-      ]
-    },
-    {
-      "name": "Page breaker",
-      "use": "Section dividers between parts of a deck. Pick one of the designs. Q&A slides use this brand-theme breaker.",
-      "templates": [
-        {
-          "id": "decks/page-breaker-section-title",
-          "name": "Page breaker · section title",
-          "theme": "brand",
-          "layout": "Full-bleed brand blue; logo (or co-branding lockup) top-right; small dark tag above a large one-line section title, left and centred vertically; a single row of proof points along the bottom.",
-          "thumbnail": "thumbnails/page-breaker-section-title.png",
-          "thumbnail_size": [
-            768,
-            432
-          ],
-          "figma_node": "3158:26791"
-        }
-      ]
-    },
     {
       "name": "Content slides",
       "use": "Layouts for normal content slides: a starting point adapted to the user's content.",
@@ -266,36 +230,6 @@
             432
           ],
           "figma_node": "3209:5426"
-        }
-      ]
-    },
-    {
-      "name": "Closing slide",
-      "use": "The last slide of a deck. Pick one of the designs.",
-      "templates": [
-        {
-          "id": "decks/closing-statement",
-          "name": "Closing statement",
-          "theme": "brand",
-          "layout": "Brand blue; logo top-right; a small dark tag (website) above a large three-line closing statement with accent words; the dot-particle design element on the right.",
-          "thumbnail": "thumbnails/closing-statement.png",
-          "thumbnail_size": [
-            768,
-            432
-          ],
-          "figma_node": "3158:35581"
-        },
-        {
-          "id": "decks/closing-statement-and-stats-bento",
-          "name": "Closing · statement and stats bento",
-          "theme": "brand",
-          "layout": "A dark rounded panel inset on brand blue: logo, two-line statement, one-line description and a CTA button on the left; a bento grid of stat tiles with brand-blue squares on the right.",
-          "thumbnail": "thumbnails/closing-statement-and-stats-bento.png",
-          "thumbnail_size": [
-            768,
-            432
-          ],
-          "figma_node": "3243:7160"
         }
       ]
     }

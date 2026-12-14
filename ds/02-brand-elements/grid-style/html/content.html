@@ -1,0 +1,35 @@
+<!-- Faclon pixel and line: content slide. Every slide that is not a ready cover, section, dashboard or closing slide carries the px-frame block below, exactly as it is.
+     Put the user's content inside px-content__body in its content form. For a dark slide add px-content--dark, for a brand slide px-content--brand (and the white logo).
+     The page needs the token CSS from get_tokens(as: "css") and this style block once. -->
+<section class="slide px-content" aria-label="Content">
+  <div class="px-frame" aria-hidden="true"><i class="h a"></i><i class="h b"></i><i class="v a"></i><i class="v b"></i><b class="n1"></b><b class="n2"></b><b class="n3"></b><b class="n4"></b><s class="p1"></s><s class="p2"></s><s class="p3"></s></div>
+  <img class="px-content__logo" src="%ASSETS_URL%/logos/faclon-labs-logo-blue.svg" alt="Faclon Labs">
+  <h2 class="px-content__title" data-slot="title">The user's slide title</h2>
+  <div class="px-content__body" data-slot="body"></div>
+</section>
+<style>
+  .px-content { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--color-base-white); color: var(--color-neutral-light-1200); font-family: var(--font-body); }
+  .px-content * { box-sizing: border-box; margin: 0; }
+  .px-content--dark { background: var(--color-base-black); color: var(--color-base-white); }
+  .px-content--brand { background: var(--color-background-brand); color: var(--color-base-white); }
+  .px-frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+  .px-frame i, .px-frame b, .px-frame s { position: absolute; }
+  .px-frame i, .px-frame b { background: var(--color-border-secondary); }
+  .px-frame .h { left: 0; width: 1920px; height: 1px; }
+  .px-frame .v { top: 0; width: 1px; height: 1080px; }
+  .px-frame .h.a { top: 40px; } .px-frame .h.b { top: 1039px; }
+  .px-frame .v.a { left: 40px; } .px-frame .v.b { left: 1879px; }
+  .px-frame b { width: 8px; height: 8px; }
+  .px-frame .n1 { left: 36px; top: 36px; } .px-frame .n2 { left: 1876px; top: 36px; }
+  .px-frame .n3 { left: 36px; top: 1036px; } .px-frame .n4 { left: 1876px; top: 1036px; }
+  .px-frame s { background: var(--color-background-brand); }
+  .px-frame .p1 { left: 8px; top: 1048px; width: 24px; height: 24px; }
+  .px-frame .p2 { left: 48px; top: 1060px; width: 12px; height: 12px; opacity: 0.48; }
+  .px-frame .p3 { left: 68px; top: 1048px; width: 8px; height: 8px; opacity: 0.32; }
+  .px-content--dark .px-frame i, .px-content--dark .px-frame b { background: var(--color-base-white); opacity: 0.12; }
+  .px-content--brand .px-frame i, .px-content--brand .px-frame b { background: var(--color-base-white); opacity: 0.18; }
+  .px-content--dark .px-frame s, .px-content--brand .px-frame s { background: var(--color-accent); }
+  .px-content__logo { position: absolute; top: 52px; right: 52px; width: 160px; height: auto; }
+  .px-content__title { position: absolute; left: 52px; top: 52px; width: 1500px; font-family: var(--font-heading); font-size: 48px; line-height: 56px; font-weight: 700; }
+  .px-content__body { position: absolute; left: 52px; top: 188px; width: 1816px; height: 840px; }
+</style>

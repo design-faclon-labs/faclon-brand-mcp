@@ -2,7 +2,7 @@
   "id": "deck",
   "name": "Presentation (16:9)",
   "status": "approved",
-  "note": "Two kinds of slides. (1) Reference slides designed by the brand team in Figma (Design MCP › Layouts): kept as designed; only background colour, fonts, chips and logo placement are mapped to the design system. (2) Slides Claude designs: follow every guardrail below. Approved 2026-10-16.",
+  "note": "Every slide follows the pixel and line visual system (section grid-style). Ready slides cover the cover, section break, dashboard, closing and content frame; the team and product stack are fixed reference slides; content templates give layout only.",
   "audience": "external",
   "typography": {
     "text_roles_mode": "Deck",
@@ -80,7 +80,7 @@
       "The scope: which slides; nothing is added that was not asked for; when it is unclear, ask.",
       "The number of slides, when the user sets it.",
       "Whether AI slides are dark (Claude asks; there is no default).",
-      "Which page-breaker or closing design to use, from the reference slides."
+      "Which cover replica to use, from the visual system."
     ],
     "fixed": [
       {
@@ -117,7 +117,7 @@
         "id": "logo",
         "text": "Logo top-right on the 52px edge: white on dark and brand slides, blue on light; size may vary.",
         "basis": [
-          "profile:reference_slides.mapping.logo",
+          "decision:visual-language-everywhere",
           "rule:logo.blue-on-light",
           "rule:logo.white-on-dark-or-brand"
         ]
@@ -147,7 +147,7 @@
       },
       {
         "id": "reference-slides",
-        "text": "Reference slides from Figma keep their design; only background colour, fonts, chips and logo placement are mapped to the design system.",
+        "text": "Every slide follows the pixel and line visual system (section grid-style): its ready slides for cover, section break, dashboard and closing, its content slide for the rest. The team and product stack reference slides are used as they are.",
         "basis": [
           "profile:reference_slides"
         ]

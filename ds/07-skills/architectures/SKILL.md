@@ -50,7 +50,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 
 ## Rules that matter most
 
-- Follow the pixel and line visual system (section "grid-style", its "By format" table); it is the look of every Faclon asset.
+- Every page follows the pixel and line visual system (section "grid-style", its "By format" table); none is left plain. An existing file from the user gives words and pictures, never layout or look.
 
 - Never add a device, system, connection or protocol the user did not supply.
 - Never give an arrow a colour the user did not define.

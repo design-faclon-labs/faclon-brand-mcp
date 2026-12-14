@@ -369,8 +369,16 @@
       "template": "grid-style/closing-statement-and-photo"
     },
     "section": {
-      "use": "Section break",
+      "use": "Section break and Q&A",
       "html": "html/section.html"
+    },
+    "content": {
+      "use": "Every content slide: the frame, pixels, logo and title; content goes in the body",
+      "html": "html/content.html"
+    },
+    "content-cards": {
+      "use": "Notched cards, for any card or row of cards on a content slide",
+      "html": "html/content-cards.html"
     }
   }
 }
