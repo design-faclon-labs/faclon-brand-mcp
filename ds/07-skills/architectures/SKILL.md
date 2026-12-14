@@ -45,7 +45,6 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
   - **Outcome size:** scale the outcome image uniformly so its body text matches the diagram text (scale = diagram text size ÷ the outcome's native body text, in `final_outcome.native`; Medium gives Faclon scope 386 × 700). At most a quarter of the content width (456px, funnel included; use plain Faclon scope if the funnel would be wider), no taller than the input side, centred on the main data flow. The input side is the larger part of the diagram. Never stretch the outcome to fill the canvas.
 - **Colour:** brand blue lives only in the final outcome. Everything else uses neutrals and light blue tints (brand/050 to brand/400); nothing in brand/500 or darker.
 - **Arrows:** connections use the default dashed text/secondary arrow (border-width/md); the main data flow uses the solid light blue arrow (brand/400); status arrows (border/success, border/error) only where the user marks them. Arrow labels sit spacing/4 from the line.
-- **Text:** one diagram text size across the artboard. Node tags, device labels, captions and arrow labels all use the density's diagram text style (Dense Body/XS 12px, Medium Body/SM 14px, Open Body/MD 16px); only the weight differs (tags Semi Bold, the rest Medium). Only the title and the zone and sub-zone headings are larger.
 - **Reference:** the architecture templates (`get_brand_guidelines(section: "templates", format_profile: "architecture")`) show the design language: machine monitoring, heat exchanger process diagram, repeated steam traps, substation cloud architecture and the camera-based vision system; the Icon + content section shows the four device styles. Start from the one whose structure fits; take layout only.
 
 ## Rules that matter most
@@ -58,7 +57,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - Avoid arrows crossing each other or running through a node.
 - Show states (online, alarm, offline) with the five intents and their fixed fill and text pairs.
 - Accent colours on at most about 10-15% of the diagram.
-- If the content is too much, do not squeeze it below the minimum or cut it: tell the user and offer options.
+- If the content is too much, do not squeeze or cut it: tell the user and offer options.
 - No AI slop: no gradients, glows, AI cliche icons.
 
 ## Assets
@@ -72,11 +71,10 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - [ ] `check_design` returns "pass" (no errors).
 - [ ] Only the parts the user supplied; nothing invented.
 - [ ] Density chosen by counting, then checked for fit.
-- [ ] Every label at or above 10px and at most 2 lines; no label overlaps a connector.
+- [ ] Every label at most 2 lines; no label overlaps a connector.
 - [ ] Each device uses one icon + content style by its role, the same kind of device the same style.
 - [ ] Shapes and arrows follow the spec; the diagram ends in one I/O Sense outcome, placed unchanged.
 - [ ] The outcome is scaled to the diagram text size, at most 456px wide and no taller than the input side; the input side reads as the larger part.
-- [ ] One diagram text size for tags, labels, captions and arrow labels; `check_design` finds at most 4 font sizes.
 - [ ] Brand blue only in the outcome; everything else neutral or light blue.
 - [ ] Zones colour-coded only if the user asked; a legend only if the user said yes when asked.
 - [ ] No crossing arrows or arrows through nodes.

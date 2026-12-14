@@ -18,21 +18,6 @@
       ]
     },
     {
-      "id": "min-size",
-      "text": "Never set text below 10px at the 540 px design size (20px at 1080); posts are mostly read on phones.",
-      "basis": [
-        "rule:type.min-size",
-        "profile:typography.min_size"
-      ]
-    },
-    {
-      "id": "max-size",
-      "text": "Never set text above 72px: big numbers use Display/XL (72), even where a reference goes bigger.",
-      "basis": [
-        "profile:typography.max_size"
-      ]
-    },
-    {
       "id": "tokens-only",
       "text": "Never use a colour that is not a design-system token, and never sample or approximate one.",
       "basis": [
@@ -41,17 +26,9 @@
     },
     {
       "id": "two-fonts",
-      "text": "Never use a font other than TASA Orbiter (headings) and Inter (body).",
+      "text": "Never use a font other than TASA Orbiter and Inter.",
       "basis": [
         "rule:type.two-families-only"
-      ]
-    },
-    {
-      "id": "sizes-in-scale",
-      "text": "Never use in-between font sizes: text comes from the defined text styles.",
-      "basis": [
-        "rule:type.styles-only",
-        "rule:type.text-roles"
       ]
     },
     {

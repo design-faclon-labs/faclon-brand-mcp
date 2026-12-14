@@ -26,7 +26,7 @@ Only TASA Orbiter (headings) and Inter (body). Load both from Google Fonts in th
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=TASA+Orbiter:wght@400;500;600;700&display=swap" rel="stylesheet">
 ```
 
-Use the families as `'TASA Orbiter', Inter` for headings and `Inter` for body text. No other font and no other fallback. Weights 400 to 700 only. Newsletters follow the newsletter rules for email clients.
+Use only TASA Orbiter and Inter, with `'TASA Orbiter', Inter` as TASA Orbiter's stack. No other font and no other fallback. Newsletters follow the newsletter rules for email clients.
 
 ## Values
 

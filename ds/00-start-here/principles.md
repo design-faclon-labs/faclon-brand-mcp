@@ -47,11 +47,10 @@ Bold colour and strong contrast work because they are rare.
 
 If it cannot be read, it does not work, however good it looks.
 
-- Text never goes below the minimum for its format: 14px for decks, 12px for newsletters, 10px for documents and architecture diagrams.
 - Text always passes contrast on its surface. Essential text is never set in a low-contrast colour or on a surface where it fails.
 - Everything has room to breathe: real spacing between blocks, and nothing touching an edge.
 
-*Built from:* type.min-size and the per-format minimums (newsletter 12px and architecture 10px from 2026-10-23), tertiary-text, eyebrow-surfaces, breathing-room, no-overflow.
+*Built from:* tertiary-text, eyebrow-surfaces, breathing-room, no-overflow.
 
 ## 6. One system, never the same twice
 

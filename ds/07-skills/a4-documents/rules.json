@@ -23,7 +23,6 @@
   "typography": {
     "text_roles_mode": "Document",
     "breakpoint_mode": "desktop",
-    "min_size": 10,
     "styles": {
       "eyebrow": {
         "style": "eyebrow",
@@ -201,14 +200,6 @@
         "text": "12-column grid with gap/grid gutters.",
         "basis": [
           "profile:grid"
-        ]
-      },
-      {
-        "id": "text-roles",
-        "text": "Text uses the text style set for its element (e.g. Heading/H2 Semi Bold, Body/SM, Body/XS), never a raw size.",
-        "basis": [
-          "profile:typography.styles",
-          "rule:type.styles-only"
         ]
       },
       {

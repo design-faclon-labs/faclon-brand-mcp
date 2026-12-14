@@ -99,15 +99,8 @@ export function checkDesign({ html, format_profile } = {}) {
   }
   const profile = format_profile ? loadProfile(format_profile) : null;
   const rules = mergeRules(profile).rules;
-  const minSize = rules.find((r) => r.id === "type.min-size").check.value;
-  const floorSize = mergeRules(null).rules.find((r) => r.id === "type.min-size").check.value; // the system-wide minimum
-  const minExceptions = profile?.typography?.min_size_exceptions; // roles allowed below the format minimum
-  const maxSize = profile?.typography?.max_size;
   const A = allowed();
   const doc = readHtml(html);
-  // Exact replicas keep the reference sizes, so they are left out of the size maximum and scale checks.
-  const unreplicated = html.replace(/<section\b[^>]*class\s*=\s*["'][^"']*["'][^>]*>[\s\S]*?<\/section>/gi, (s) => (REPLICA.test(s.slice(0, s.indexOf(">"))) ? "" : s));
-  const sized = readHtml(unreplicated);
   const findings = [];
   const add = (rule, severity, message, evidence, fix) => {
     const ev = [...new Set(evidence)].slice(0, 6);
@@ -169,9 +162,6 @@ export function checkDesign({ html, format_profile } = {}) {
     }
     add("architecture.outcome-balance", "error", `The I/O Sense outcome is wider than a quarter of the content width (${maxW}px).`, wide,
       "Scale the outcome uniformly so its body text matches the diagram text size (final_outcome.size), at most a quarter of the content width; never stretch it to fill the canvas.");
-    const sizes = [...new Set(doc.decls.filter((d) => d.prop === "font-size").map((d) => d.value.trim().toLowerCase()))];
-    add("architecture.one-text-size", "error", `Text uses ${sizes.length} sizes; an architecture diagram uses at most 4 (title, zone heading, sub-zone heading, one diagram text size).`, sizes.length > 4 ? sizes : [],
-      "Set node tags, device labels, captions and arrow labels in the density's one diagram text style (typography.one_text_size); vary only the weight.");
   }
 
   // Fonts.
@@ -187,43 +177,7 @@ export function checkDesign({ html, format_profile } = {}) {
   }
   add("type.two-families-only", "error", "Only TASA Orbiter and Inter may be used.", offFonts, "Set headings in TASA Orbiter and body text in Inter.");
 
-  // Any text above 48px is TASA Orbiter (type.large-text-tasa): checked where one CSS rule or
-  // inline style sets both the size and the family (a family inherited from elsewhere is not seen).
-  const largeNotTasa = [];
-  for (const b of doc.blocks) {
-    const size = b.find((d) => d.prop === "font-size" && !/var\(/.test(d.value));
-    const fam = b.find((d) => d.prop === "font-family");
-    const n = size ? px(size.value) : null;
-    if (n == null || n <= 48 || !fam || /var\(/.test(fam.value)) continue;
-    const first = fam.value.split(",")[0].trim().replace(/^["']|["']$/g, "").toLowerCase();
-    if (first !== "tasa orbiter") largeNotTasa.push(`font-size: ${size.value}; font-family: ${fam.value}`);
-  }
-  add("type.large-text-tasa", "error", "Text above 48px must be set in TASA Orbiter.", largeNotTasa, "Set text above 48px in TASA Orbiter, whatever its role (Inter is for 48px and below).");
   add("type.two-families-only", "warning", "Generic fallback fonts are listed. The brand falls back to Inter only.", genericFonts, "End the font stack with Inter and nothing else.");
-
-  // Sizes and weights.
-  const small = [], belowBody = [], big = [], offScale = [];
-  for (const d of sized.decls.filter((x) => x.prop === "font-size")) {
-    if (/var\(/.test(d.value)) continue;
-    const n = px(d.value);
-    if (n == null) continue;
-    if (n < (minExceptions ? floorSize : minSize)) small.push(d.value);
-    else if (n < minSize) belowBody.push(d.value);
-    else if (maxSize && n > maxSize) big.push(d.value);
-    else if (!A.sizes.has(Math.round(n))) offScale.push(d.value);
-  }
-  add("type.min-size", "error", `Text below the ${minExceptions ? floorSize : minSize}px minimum${profile ? ` for ${profile.name}` : ""}.`, small,
-    "Use a larger text style. If the content does not fit, tell the user and offer options; never shrink or cut it.");
-  if (minExceptions) add("type.min-size", "warning", `Text below ${minSize}px: ${profile.name} allows it only for ${minExceptions.join(", ")}, never body text.`, belowBody, `Keep body text at ${minSize}px or more; only ${minExceptions.join(", ")} text may be smaller (never below ${floorSize}px).`);
-  if (maxSize) add("type.min-size", "error", `Text above the ${maxSize}px maximum for ${profile.name}.`, big, `The largest style is ${profile.typography.max_style ?? "Display/XL"} (${maxSize}px).`);
-  add("type.styles-only", "warning", "Font sizes that are not on the type scale.", offScale,
-    'Use the size of a named text style or text role (get_tokens(category: "typography")).');
-  const weights = [];
-  for (const d of doc.decls.filter((x) => x.prop === "font-weight")) {
-    const w = { normal: 400, bold: 700 }[d.value.toLowerCase()] ?? Number(d.value);
-    if (!Number.isFinite(w) || w < 400 || w > 700 || w % 100) weights.push(d.value);
-  }
-  add("type.weight-range", "error", "Font weights must be 400, 500, 600 or 700.", weights, "Use Regular (400), Medium (500), Semi Bold (600) or Bold (700).");
 
   // Radius and borders.
   const offRadius = [], offBorder = [];
@@ -327,7 +281,7 @@ export function checkDesign({ html, format_profile } = {}) {
     verdict: errors ? "fail" : "pass",
     summary: { errors, warnings },
     findings,
-    checked: "Colours, fonts, text sizes and weights, radius, borders, shadows, gradients and effects, image alt text, the logo, " + (iconCount ? `${iconCount} icon${iconCount > 1 ? "s" : ""} (stroke, size, square, border, corners, contrast), ` : "icons (none found), ") + "voice (dashes, exclamation marks)" + (profile?.id === "newsletter" ? ", and Brevo tags, quotes and emoji" : "") + ".",
+    checked: "Colours, fonts, radius, borders, shadows, gradients and effects, image alt text, the logo, " + (iconCount ? `${iconCount} icon${iconCount > 1 ? "s" : ""} (stroke, size, square, border, corners, contrast), ` : "icons (none found), ") + "voice (dashes, exclamation marks)" + (profile?.id === "newsletter" ? ", and Brevo tags, quotes and emoji" : "") + ".",
     not_checked: "Layout, spacing, hierarchy, overflow, content changes and the format's design direction; whether each card icon is at the step for its card's width, and whether an icon names its item. Review those against the format's skill checklist.",
   };
 }

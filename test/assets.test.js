@@ -246,8 +246,7 @@ test("pixel and line visual system: its section, templates, images and slides th
     assert.doesNotMatch(s.html, /%[A-Z_]+%/, name);
     const tokens = getTokens({ as: "css" }).code;
     const r = checkDesign({ html: `<style>${tokens}</style>${s.html}`, format_profile: "deck" });
-    // Exact replicas keep the reference headline sizes, above the deck maximum.
-    const errors = r.findings.filter((f) => f.severity === "error" && !(/^(cover|statement)/.test(name) && f.rule === "type.min-size"));
+    const errors = r.findings.filter((f) => f.severity === "error");
     assert.deepEqual(errors, [], name);
   }
   assert.match(getBrandGuidelines({ section: "templates", format_profile: "deck" }).use, /grid-style/);

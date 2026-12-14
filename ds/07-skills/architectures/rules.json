@@ -11,8 +11,6 @@
   },
   "typography": {
     "breakpoint_mode": "desktop",
-    "min_size": 12,
-    "one_text_size": "Every text in the diagram except the title and the zone and sub-zone headings (node tags, device labels, captions, arrow labels, notes) uses one size: the density's diagram text style (Dense Body/XS 12px, Medium Body/SM 14px, Open Body/MD 16px). Only the weight differs: Semi Bold (600) for node tags, Medium (500) for the rest. No other size or weight is mixed in.",
     "styles": {
       "dense": {
         "heading_h2": {
@@ -202,15 +200,6 @@
         ]
       },
       {
-        "id": "type",
-        "text": "Text uses the text style set for its element and density, never a raw size. Node tags, device labels, captions and arrow labels all share one size per diagram (Body/XS, Body/SM or Body/MD by density); only the title and zone headings are larger.",
-        "basis": [
-          "profile:typography.styles",
-          "profile:typography.one_text_size",
-          "rule:type.styles-only"
-        ]
-      },
-      {
         "id": "spacing",
         "text": "Spacing uses the tokens in the spacing spec: gap/grid between zones, padding/container inside zones, spacing/12 inside nodes, gaps between nodes by density.",
         "basis": [
@@ -259,7 +248,5 @@
       "html"
     ]
   },
-  "severity": {
-    "min_size": "error"
-  }
+  "severity": {}
 }

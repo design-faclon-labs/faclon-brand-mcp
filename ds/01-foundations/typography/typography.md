@@ -4,9 +4,7 @@ Source: Figma "Design MCP", typography page and text styles.
 
 - **TASA Orbiter** is the default heading font across website and marketing assets.
 - **Inter** is the default body font across website and marketing assets.
-- **Any text above 48px is TASA Orbiter**, whatever its role (headings, statements, stats, pull quotes); Inter is used at 48px and below (rule type.large-text-tasa).
 - **Two typefaces only.** No third typeface anywhere, not even as a fallback. If TASA Orbiter is unavailable, use Inter and stop there.
-- Weights from Regular (400) to Bold (700); Thin, ExtraLight, Light, ExtraBold and Black are banned. Sizes are whole pixels, never below 10px.
 - Text styles: Display XL/LG/MD, Heading H1–H6 (each with Bold, Semi Bold and Medium variants), Eyebrow, and two Body ranges:
   - **Large body:** Body/72, 60, 48, 40, 32, 24, on the same size steps as the headings, for statements, stats and pull quotes. -1% letter spacing. Body/72 and Body/60 are TASA Orbiter (above 48px); Body/48 and below are Inter.
   - **Body text** (Inter): Body/XL 20, LG 18, MD 16, SM 14, XS 12, 2XS 10. Regular, no letter spacing.

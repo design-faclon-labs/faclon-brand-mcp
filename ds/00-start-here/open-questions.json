@@ -659,6 +659,11 @@
       "id": "redesign-means-completely",
       "decision": "When the user asks to redesign something, redesign it completely: take only their content (words, numbers, pictures) and build every page again from the references and the design system. Never restyle, recolour or decorate the old layouts. The content rule still applies: not a word changes.",
       "decided_on": "2026-12-14"
+    },
+    {
+      "id": "two-fonts-only-type-rule",
+      "decision": "The only type rule is the two typefaces: TASA Orbiter and Inter, falling back to Inter only. The other type rules (which family for headings or body, minimum and maximum sizes, the type scale, weights, text styles and roles, eyebrow style, TASA Orbiter above 48px) are removed, with their checks and per-format limits. Text styles and roles stay as values to use.",
+      "decided_on": "2026-12-14"
     }
   ],
   "figma_updates_needed": [],

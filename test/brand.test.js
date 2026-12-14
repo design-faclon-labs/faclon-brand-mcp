@@ -100,13 +100,15 @@ test("guidelines: written sections, gaps and overview", () => {
   assert.equal(typeof overview.open_questions, "number");
 });
 
-test("format profiles can tighten rules but not loosen or touch locked ones", () => {
-  const deck = getBrandGuidelines({ section: "rules", format_profile: "deck" });
-  assert.equal(deck.rules.find((r) => r.id === "type.min-size").check.value, 14);
-  const loosen = mergeRules({ id: "x", name: "X", overrides: [{ rule: "type.min-size", value: 8 }, { rule: "color.tokens-only", value: false }] });
+test("format profiles cannot loosen or touch locked rules", () => {
+  const loosen = mergeRules({ id: "x", name: "X", overrides: [{ rule: "type.two-families-only", value: [] }, { rule: "color.tokens-only", value: false }] });
   assert.equal(loosen.applied.length, 0);
   assert.equal(loosen.rejected.length, 2);
-  assert.equal(loosen.rules.find((r) => r.id === "type.min-size").check.value, 10);
+});
+
+test("the only type rule is the two typefaces", () => {
+  const ids = getBrandGuidelines({ section: "rules" }).rules.map((r) => r.id).filter((id) => id.startsWith("type."));
+  assert.deepEqual(ids, ["type.two-families-only"]);
 });
 
 test("defaults come from Figma DEFAULT markers and ride along with the rules", () => {
@@ -181,8 +183,6 @@ test("brand decisions 2026-10-09 are now in Figma itself: colours and weights 40
   assert.equal(Math.max(...Object.values(ty.weights.heading)), 700);
   assert.equal(ty.weights.heading.extrabold, undefined);
   for (const s of Object.values(ty.styles)) assert.ok(s.weight >= 400 && s.weight <= 700);
-  const rule = getBrandGuidelines({ section: "rules" }).rules.find((r) => r.id === "type.weight-range");
-  assert.equal(rule.check.max, 700);
 });
 
 test("Inter large body scale mirrors the TASA heading sizes", () => {
@@ -228,20 +228,6 @@ test("text roles resolve per format and breakpoint from the Text Roles collectio
   // Inter body roles carry no tracking; TASA roles keep theirs.
   assert.equal(roles.body.formats.document.desktop.letterSpacing, 0);
   assert.ok(roles.title.formats.document.desktop.letterSpacing < 0);
-});
-
-test("every text role respects its format profile's minimum size", () => {
-  const { roles } = getTokens({ category: "typography" }).tokens;
-  for (const format of ["document", "newsletter", "deck"]) {
-    const profile = getBrandGuidelines({ section: "rules", format_profile: format });
-    const min = profile.rules.find((r) => r.id === "type.min-size").check.value;
-    const ty = profile.format_profile.typography;
-    for (const bp of ty.breakpoint_modes ?? [ty.breakpoint_mode]) {
-      for (const [name, r] of Object.entries(roles)) {
-        assert.ok(r.formats[format][bp].size >= min, `${name} is ${r.formats[format][bp].size}px in ${format} (${bp}), below ${min}px`);
-      }
-    }
-  }
 });
 
 test("format narrows text roles and switches them in CSS", () => {
@@ -301,9 +287,6 @@ test("format guardrails are complete and every item is grounded in the design sy
     assert.ok(g.claude_decides.length >= 4, `${format} must say what the designer decides`);
     assert.ok(g.user_decides.length >= 3, `${format} must say what the user decides`);
     assert.ok(g.user_decides.some((s) => /scope/i.test(s)), `${format}: the user controls scope`);
-    // The minimum-size guardrail states the same number as the merged rule.
-    const min = getBrandGuidelines({ section: "rules", format_profile: format }).rules.find((r) => r.id === "type.min-size").check.value;
-    assert.match(g.must_not.find((i) => i.id === "min-size").text, new RegExp(`below ${min}px`));
   }
 });
 
@@ -332,7 +315,6 @@ test("no AI slop: a locked global rule, carried by every format profile", () => 
 test("architecture spec uses only design-system styles and tokens", () => {
   const { format_profile: p, rules } = getBrandGuidelines({ section: "rules", format_profile: "architecture" });
   const t = getTokens().tokens;
-  assert.equal(rules.find((r) => r.id === "type.min-size").check.value, 10);
   assert.deepEqual([p.safe_area.top, p.safe_area.right, p.safe_area.bottom, p.safe_area.left, p.safe_area.token], [48, 48, 48, 48, "spacing/48"]);
   assert.deepEqual(p.canvas, { width: 1920, height: 1080, unit: "px", ratio: "16:9" });
   assert.equal(p.logo.position, "top-right");
@@ -396,7 +378,6 @@ test("A4 document spec uses only design-system styles and tokens", () => {
   for (const [el, s] of Object.entries(p.typography.styles)) {
     const style = t.typography.styles[s.style];
     assert.ok(style?.weights[s.weight], `${el}: ${s.style} ${s.weight} is not a text style`);
-    assert.ok(style.desktop.size >= p.typography.min_size, `${el} is below the minimum`);
     for (const c of typeof s.colour === "string" ? [s.colour] : Object.values(s.colour)) if (c !== "per intent") assert.ok(colour(c), `${el}: ${c} is not a token`);
   }
   const spacing = (n) => (n.startsWith("spacing/") ? t.spacing.scale.includes(Number(n.split("/")[1])) : n in t.spacing.roles.desktop);
@@ -421,11 +402,10 @@ test("A4 page breaks: cards move whole, text may split, content clears the foote
 test("deck spec: styles between 14 and 72px, themes and chips use real tokens", () => {
   const { format_profile: p, rules } = getBrandGuidelines({ section: "rules", format_profile: "deck" });
   const t = getTokens().tokens;
-  assert.equal(rules.find((r) => r.id === "type.min-size").check.value, 14);
   for (const [el, s] of Object.entries(p.typography.styles)) {
     const style = t.typography.styles[s.style];
     assert.ok(style?.weights[s.weight], `${el}: ${s.style} ${s.weight} is not a text style`);
-    assert.ok(style.desktop.size >= 14 && style.desktop.size <= p.typography.max_size, `${el}: ${style.desktop.size}px is outside 14–72`);
+    assert.ok(style.desktop.size >= 14 && style.desktop.size <= 72, `${el}: ${style.desktop.size}px is outside 14–72`);
   }
   const colour = (n) => { const [g, k] = n.split("/"); return t.color.semantic.light[g]?.[k]; };
   for (const [name, th] of Object.entries(p.themes)) {
@@ -536,11 +516,10 @@ test("newsletter spec: 600/400 breakpoints, 24px padding, token styles, placehol
   assert.equal(p.logo.position, "top-center");
   assert.equal(p.typography.max_heading_chars, 60);
   const t = getTokens({ category: "typography" }).tokens;
-  const min = getBrandGuidelines({ section: "rules", format_profile: "newsletter" }).rules.find((r) => r.id === "type.min-size").check.value;
   for (const [name, s] of Object.entries(p.typography.styles)) {
     for (const bp of ["desktop", "mobile"]) {
       const size = s.style ? t.styles[s.style]?.[bp]?.size : t.roles[s.role]?.formats.newsletter[bp].size;
-      assert.ok(size >= min, `newsletter ${name} (${bp}) is ${size}px`);
+      assert.ok(size, `newsletter ${name} (${bp}) has no size`);
     }
   }
   assert.ok(t.styles[p.typography.step_down.heading_h2]);
@@ -628,7 +607,6 @@ test("components section: CSS variables, and role sizes for the requested format
 test("social media spec: 540 px design size, tokens and styles only", () => {
   const { format_profile: p, rules } = getBrandGuidelines({ section: "rules", format_profile: "social" });
   const t = getTokens().tokens;
-  assert.equal(rules.find((r) => r.id === "type.min-size").check.value, 10);
   assert.deepEqual([p.canvas.formats.square.export, p.canvas.formats.portrait.export], [[1080, 1080], [1080, 1350]]);
   assert.equal(p.safe_area.token, "spacing/24");
   assert.ok(t.spacing.scale.includes(p.safe_area.top));
@@ -684,14 +662,3 @@ test("every format with rules serves its written skill", () => {
   }
 });
 
-test("any text above 48px is TASA Orbiter: rule, and no Inter text style or role above 48px", () => {
-  const rule = readData(P.rules).rules.find((r) => r.id === "type.large-text-tasa");
-  assert.ok(rule && rule.locked && rule.check.above_px === 48 && rule.check.value === "TASA Orbiter");
-  const { styles, roles } = getTokens({ category: "typography" }).tokens;
-  for (const [name, s] of Object.entries(styles)) {
-    if (s.family === "Inter") for (const bp of ["desktop", "mobile"]) assert.ok(!(s[bp] && s[bp].size > 48), `${name} (${bp}) is Inter above 48px`);
-  }
-  for (const [name, r] of Object.entries(roles)) {
-    if (r.family === "Inter") for (const f of Object.values(r.formats)) for (const bp of ["desktop", "mobile"]) assert.ok(!(f[bp] && f[bp].size > 48), `role ${name} is Inter above 48px`);
-  }
-});

@@ -60,7 +60,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 ## Rules that matter most
 
 - Every slide follows the pixel and line visual system (section "grid-style"): ready slides for cover, section break, Q&A, dashboard and closing; the content ready slide's `px-frame` on every other slide. Its frame and notched cards are part of the design, not filler; pixel squares only on the cover, section breaks, closing and a slide that is one big statement or number.
-- Text uses one of four text styles, set with the named style for its element (e.g. Display/XL, Display/LG Bold, Body/24), in the Deck text-roles mode. Body text is never below 14px; footer, eyebrow and footnote text may go below it, but never below 10px. Nothing is above 72px. Use only these names for a typography style, never Title Text, Text Primary or Text Tertiary:
+- Name typography styles only with these names, never Title Text, Text Primary or Text Tertiary:
   - **Display:** the cover, page breakers and major statements.
   - **Heading:** titles that organise a slide or a section.
   - **Body:** the main explanatory text.
@@ -70,7 +70,6 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - Slides are infographics: each slide's content drawn in its form (step 3), not paragraphs and not a grid of text cards.
 - Size cards to their content and never stretch them to fill a row or the slide. A slide with little content stays minimal: use negative space on purpose, and never raise the type a role, enlarge it or add shapes, icons or decoration just to fill the space. No empty boxes. Every block of text sits in a container with its padding or has the same breathing room on the grid. On covers and hero slides, the title, subtitle and details form one group.
 - Do not force every slide into cards. Use a diagram or connected structure when it says more than separate cards, and avoid card grids and decorative shapes that carry no content.
-- Display and Heading use the display typeface and Body the body typeface; never Body text at Display or Heading sizes, and sizes come from the named text styles, never invented.
 - Never create a fake dashboard or product interface, invent a product capability or metric, or replace the user's content. If the content has questionable wording or formatting, keep it and flag it separately.
 - Align: a label and its text share one line or first baseline, labels never wrap, left edges line up.
 - Colour follows meaning: problems, risks and pain points in the Negative intent (red container tint, red heading or icon), not only a red chip; objectives and outcomes in brand or Positive.
@@ -92,7 +91,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - [ ] `check_design` returns "pass" (no errors).
 - [ ] Every slide has one message, and nothing was added that the user did not ask for.
 - [ ] The user's text is unchanged; any suggested change is flagged, not applied.
-- [ ] Every colour, size, space and radius is a token or a named text style; body text is at least 14px (footer, eyebrow and footnote may be smaller, never below 10px) and nothing is above 72px.
+- [ ] Every colour, size, space and radius is a token or a named text style.
 - [ ] UI cards on dark and brand slides use the translucent treatment (white at 9% with an 18% border on dark and a 24% border on brand); only a highlighted card is solid.
 - [ ] Nothing crosses the 52px safe area or overflows its card.
 - [ ] Logo on the 52px edge, the right colour for the theme.

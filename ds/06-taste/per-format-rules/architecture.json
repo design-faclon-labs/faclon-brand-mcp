@@ -42,14 +42,6 @@
       ]
     },
     {
-      "id": "min-size",
-      "text": "Never set text below 10px, however dense the diagram.",
-      "basis": [
-        "rule:type.min-size",
-        "profile:overrides"
-      ]
-    },
-    {
       "id": "invented-parts",
       "text": "Never add a device, system, connection or protocol that the user did not supply.",
       "basis": [
@@ -101,7 +93,7 @@
     },
     {
       "id": "two-fonts",
-      "text": "Never use a font other than TASA Orbiter (headings) and Inter (body).",
+      "text": "Never use a font other than TASA Orbiter and Inter.",
       "basis": [
         "rule:type.two-families-only"
       ]
@@ -172,15 +164,6 @@
       ]
     },
     {
-      "id": "one-text-size",
-      "text": "Keep one text size across the artboard: node tags, device labels, captions and arrow labels share the density's diagram text style, and the outcome is scaled so its body text matches it. Hierarchy comes from the title, the zone headings, the outcome and the light blue main data flow, not from mixing label sizes.",
-      "basis": [
-        "decision:architecture-balance",
-        "profile:typography.one_text_size",
-        "profile:final_outcome.size"
-      ]
-    },
-    {
       "id": "arrows",
       "text": "Connections use the default dashed slate arrow; the main data flow uses the solid light blue arrow (brand/400); arrow labels sit spacing/4 from the line.",
       "basis": [
@@ -199,7 +182,7 @@
     },
     {
       "id": "too-much-content",
-      "text": "If the content is too much for the space, do not squeeze it below the minimum size or cut it: tell the user, and offer options (split across slides or pages, a different layout, a table or chart).",
+      "text": "If the content is too much for the space, do not squeeze or cut it: tell the user, and offer options (split across slides or pages, a different layout, a table or chart).",
       "basis": [
         "decision:no-overflow",
         "decision:content-fidelity"

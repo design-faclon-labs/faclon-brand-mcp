@@ -40,7 +40,6 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - Every page follows the pixel and line visual system (section "grid-style", its "By format" table); none is left plain. An existing file from the user gives words and pictures, never layout or look.
 
 - **2-pager:** exactly two pages. If the content flows past two pages, do not cut or squeeze it: highlight it to the user and offer options.
-- Text uses the style set for its element (Heading/H2 Semi Bold, Body/SM, Body/XS). Never below 10px.
 - Cards are built on Card base, at most 3 in a row. Corner radius/default (4px) on every card; when the document's cards are large, radius/2xl (10px) may be used instead, chosen once and kept for every card in the document. The radius never changes with a card's width. Nest with container/secondary, then container/tertiary.
 - Images at most 722px wide, with alt text in HTML.
 - Never edit the user's content. Highlight, suggest, and change nothing until the user approves.
@@ -60,7 +59,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - [ ] The user's text is unchanged; nothing was added.
 - [ ] Header and footer as specified; logo blue, top-right.
 - [ ] No card, table row, captioned image or heading is split across pages; nothing below 1045px.
-- [ ] Every value is a token or a named text style; nothing below 10px.
+- [ ] Every value is a token.
 - [ ] At most 3 cards in a row; images at most 722px wide, with alt text.
 - [ ] Gradients only gradient/brand and gradient/accent (plus Bruce AI's on Bruce AI content and DeepSense's on DeepSense content), no gradient text, no glows (except on Bruce AI content), no AI cliches or repeated template layouts.
 - [ ] HTML delivered.
