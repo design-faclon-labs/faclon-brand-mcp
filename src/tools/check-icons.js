@@ -185,11 +185,8 @@ export function checkIcons(html, profile, add) {
 
   const { icons: iconSizes, squares } = sizesFor(profile);
   const forFormat = profile ? ` for ${profile.name}` : "";
-  const strokes = [], filled = [], offSize = [], offSquare = [], notSquare = [], round = [], corners = [], bordered = [], low = [];
+  const filled = [], offSize = [], offSquare = [], notSquare = [], round = [], corners = [], bordered = [], low = [];
   for (const svg of icons) {
-    for (const w of [svg.attrs["stroke-width"], ...every(svg, "stroke-width")].filter((v) => v != null)) {
-      if (toPx(resolve(w, svg, T)) !== 2) strokes.push(`${name(svg)} stroke-width ${w}`);
-    }
     const fill = final(svg, "fill") ?? svg.attrs.fill;
     if (fill && !/^(none|transparent)$/i.test(resolve(fill, svg, T).trim())) filled.push(`${name(svg)} fill ${fill}`);
     for (const v of [svg.attrs.width, svg.attrs.height, ...every(svg, "width"), ...every(svg, "height")].filter((x) => x != null)) {
@@ -233,7 +230,6 @@ export function checkIcons(html, profile, add) {
   }
 
   const sizeList = (set) => [...set].sort((a, b) => a - b).join(", ");
-  add("icon.style", "error", "Icon strokes must be 2px at every size.", strokes, 'Keep Lucide\'s stroke: stroke-width="2" on the <svg>, at every icon size.');
   add("icon.style", "error", "Filled icons. Lucide icons are outlines.", filled, 'Set fill="none" on the <svg> and colour the stroke with currentColor.');
   add("icon.style", "error", `Icon sizes that are not icon sizes${forFormat} (${sizeList(iconSizes)}px).`, offSize,
     'Use the format\'s icon sizes (profile icons): beside text, on its own, or the step for the card\'s width in a UI card (get_brand_guidelines(section: "iconography")).');

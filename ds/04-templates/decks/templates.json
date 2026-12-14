@@ -1,7 +1,7 @@
 {
   "outcome": "decks",
   "format_profile": "deck",
-  "use": "Templates show layout, composition, hierarchy and rhythm only. Never copy their text, numbers, claims, client names or logos: content comes from the user. Their colours, fonts and sizes need not match the design system; build every output with design-system tokens, text roles, components and assets. Pick the template whose structure fits the user's content, then adapt it.",
+  "use": "The look is the pixel and line visual system (section grid-style): build covers, closing, dashboard and insight pages from its exact replica templates, and give every other slide the same visual language. Templates here show layout, composition, hierarchy and rhythm only. Never copy their text, numbers, claims, client names or logos: content comes from the user. Their colours, fonts and sizes need not match the design system; build every output with design-system tokens, text roles, components and assets. Pick the template whose structure fits the user's content, then adapt it.",
   "source": "Figma Design MCP, the Template frame on the outcome's page",
   "updated": "2026-10-27",
   "sections": [
@@ -109,7 +109,7 @@
           "id": "decks/three-numbered-steps-with-metrics",
           "name": "Three numbered steps with metrics",
           "theme": "dark",
-          "layout": "Two-line title with the key words in the accent colour; three numbered circles on a connector line; three cards below, each with a label, short description, an icon, a large metric in the accent colour and a caption.",
+          "layout": "Two-line title with the key words in the accent colour; three numbered circles on a connector line; three UI cards below in the translucent dark-theme treatment (container/elevated at 9% with a border/inverse border at 18%), each with a label, short description, an icon, a large metric in the accent colour and a caption.",
           "thumbnail": "thumbnails/three-numbered-steps-with-metrics.png",
           "thumbnail_size": [
             768,
@@ -133,13 +133,13 @@
           "id": "decks/statement-with-three-stat-cards",
           "name": "Statement with three stat cards",
           "theme": "brand",
-          "layout": "Brand background; a large two-line statement with an accent phrase and a one-line subline; three stat cards in a row (two darker blue, one white), each with an icon tile, label, large number and description.",
+          "layout": "Brand background; a large two-line statement with an accent phrase and a one-line subline; three stat cards in a row, each with an icon tile, label, large number and description: two UI cards in the translucent brand-theme treatment (container/elevated at 9% with a border/inverse border at 24%) and one solid white card as the highlight.",
           "thumbnail": "thumbnails/statement-with-three-stat-cards.png",
           "thumbnail_size": [
             768,
             432
           ],
-          "figma_node": "3243:7097"
+          "figma_node": "3546:2073"
         }
       ]
     },
@@ -283,7 +283,7 @@
             768,
             432
           ],
-          "figma_node": "3158:35580"
+          "figma_node": "3158:35581"
         },
         {
           "id": "decks/closing-statement-and-stats-bento",

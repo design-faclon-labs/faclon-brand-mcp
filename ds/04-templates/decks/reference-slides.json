@@ -3,7 +3,7 @@
   "rule": "Keep each reference slide's layout and decoration as designed. A slide with an html field ships as ready HTML: the hero slides (page breaker, closing) as a decoration-only backdrop from Figma with the text in data-slot elements to fill with the user's words; the fixed slides (team, product stack) as the Figma render of the whole slide, with nothing to fill. Use the snippet as it is. For the others, map only: background colour to the theme token, fonts to the nearest text style (14–72px), chips to the chip tokens, and the logo to its design-system placement. For content references, Claude may adapt the layout to the content, still mapping these four.",
   "mapping": {
     "background": "theme background token (background/brand, background/inverse or background/primary)",
-    "fonts": "nearest named text style, never below 14px or above 72px (Display/XL)",
+    "fonts": "nearest named text style; body text never below 14px (footer, eyebrow and footnote may be smaller, never below 10px), nothing above 72px (Display/XL)",
     "chips": "container/inverse + text/inverse, radius/md, padding spacing/8 × spacing/12, Body/XL Semi Bold, case as written (uppercase optional)",
     "logo": "top-right on the 52px edge; white on dark and brand, blue on light; size may vary"
   },

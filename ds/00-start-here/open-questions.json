@@ -413,6 +413,21 @@
       "decided_on": "2026-10-23"
     },
     {
+      "id": "consistent-card-radius",
+      "decision": "Card corner radius no longer depends on card width. Every card in a piece uses one radius: 4px (radius/default) by default, 12px (radius/3xl) in decks and social, and 10px (radius/2xl) only in an A4 document whose cards are large, chosen once and kept for the whole document. This replaces the Large size for cards at least half the content width (decision radius-scale-and-card-size).",
+      "decided_on": "2026-11-21"
+    },
+    {
+      "id": "icon-stroke-by-design",
+      "decision": "Icons no longer have a fixed 2px stroke (it looked too bulky). The stroke weight is chosen for the design, one weight per piece; icons stay Lucide outlines, never filled. check_design no longer checks stroke width.",
+      "decided_on": "2026-11-21"
+    },
+    {
+      "id": "default-radius-4px",
+      "decision": "The default corner radius is 4px: radius/default now aliases global/radius/4 (was 2px) and equals radius/md. The scale is 4 to 24px in 2px steps (2px is no longer available). Buttons, chips and Default cards move to 4px; Large cards stay 12px (radius/3xl). Changed in Figma first, then synced.",
+      "decided_on": "2026-11-21"
+    },
+    {
       "id": "radius-scale-and-card-size",
       "decision": "Radius scale runs 2 to 24px in 2px steps. Cards have a Size: Default (radius/default 2px) and Large (radius/3xl 12px); Large for cards at least half the content width, and every deck card. Pill only for badges, contact pills, avatars and circular icon buttons; chips use radius/default, tags radius/md.",
       "decided_on": "2026-10-21"
@@ -594,8 +609,41 @@
     },
     {
       "id": "ui-card-opacity-on-dark-and-brand",
-      "decision": "A UI card (Card base, Default tone, and the named cards built on it) is filled with opacity only on a Dark or Brand theme; on Light it keeps its solid tones. Dark (card on background/inverse): container/elevated at 9% (global/opacity/9), border/inverse border at 18% (global/opacity/18); the Figma Cards page reference uses white at 6% with a 12% border, 9% is the nearest existing opacity token for the fill, and the border was raised from 12% to 18% after the visual review found 12% too faint. Brand (card on background/brand): container/inverse at 24% (global/opacity/24), border/inverse border at 24%; a white tint would push text/accent-on-brand below 4.5:1 (4.12 at 9%), a container/inverse tint keeps text/on-brand at 7.41:1 and text/accent-on-brand at 6.16:1. A nested card uses the same fill (text/accent on Dark is 4.99:1 at two levels and 3.88:1 at three, so two levels at most). Border width, radius, padding and the Brand, Inverse, Featured, Positive and Negative tones are unchanged. Notes: container/elevated is one of several tokens that are white; the opacity steps 9, 12 and 24 are Figma variables (Global Styles) that get_tokens does not serve, only opacity/subtle, overlay, muted and full; Figma Card base has no translucent variant yet. Brand team request, 2026-11-16.",
+      "decision": "A UI card (Card base, Default tone, and the named cards built on it) is filled with opacity only on a Dark or Brand theme; on Light it keeps its solid tones. Dark (card on background/inverse): container/elevated at 9% (global/opacity/9), border/inverse border at 18% (global/opacity/18); the Figma Cards page reference uses white at 6% with a 12% border, 9% is the nearest existing opacity token for the fill, and the border was raised from 12% to 18% after the visual review found 12% too faint. Brand (card on background/brand): the same fill as Dark, container/elevated at 9% (global/opacity/9), with a border/inverse border at 24% (global/opacity/24). Changed on 2026-11-20 at the brand team's request (the default UI card fill is white at 9% on Dark and Brand); it replaces container/inverse at 24%, which held text/accent-on-brand at 6.16:1. With the white tint text/on-brand is 4.98:1 and text/accent-on-brand 4.14:1, below 4.5:1, so the lime highlight is for large or bold text on a Brand card. A nested card uses the same fill (text/accent on Dark is 4.99:1 at two levels and 3.88:1 at three, so two levels at most). Border width, radius, padding and the Brand, Inverse, Featured, Positive and Negative tones are unchanged. Notes: container/elevated is one of several tokens that are white; the opacity steps 9, 12 and 24 are Figma variables (Global Styles) that get_tokens does not serve, only opacity/subtle, overlay, muted and full; Figma Card base has no translucent variant yet. Brand team request, 2026-11-16. Applied to decks (2026-11-20): every UI card on a dark or brand slide, named or new, uses this treatment (deck guardrail ui-cards-on-dark-and-brand); a highlighted card uses a solid tone; the deck reference slides 'Dark theme content slide' (three-numbered-steps-with-metrics) and 'Reference: UI cards' (statement-with-three-stat-cards) were updated in Figma and their thumbnails re-exported.",
       "decided_on": "2026-11-16"
+    },
+    {
+      "id": "deepsense-gradient",
+      "decision": "The gradient/deepsense style (#1655F2 at 20%, #87BEFF at 50%, #DDEEFD at 100%, 142 degrees; first stop is brand/500) is added next to the other gradient styles, and the brand team allows it on DeepSense content only, with no glow (rule design.no-ai-slop exception, locked). The colours of the three brand-system gradients are added to Global Colors as variables: gradient-accent/1 to /5, gradient-bruce-ai/1 to /4 (3 and 4 are shown with the Bruce AI gradient on the Colors page but are not stops of the style) and gradient-deepsense/2 and /3. check_design warns when the DeepSense gradient is used and the content does not mention DeepSense. Naming (brand team, 2026-11-20): the green gradient that was gradient/brand is gradient/accent (matching its label on the Colors page), and gradient/brand is the new navy-to-blue gradient (brand/1000, brand/500, brand/600, brand/500, 124 degrees) with no use defined yet.",
+      "decided_on": "2026-11-20",
+      "source": "Brand team, 2026-11-20; Figma Colors page (off-canvas gradient group) and the Newsletters page Gradients section"
+    },
+    {
+      "id": "large-text-tasa",
+      "decision": "Any text above 48px is set in TASA Orbiter, whatever its role (heading, statement, stat, pull quote or body text); Inter is used at 48px and below. A general rule for every format (locked rule type.large-text-tasa). The Figma text styles Body/72 and Body/60 (all weights) are now TASA Orbiter, bound to the heading family and weight variables, with their names unchanged; the Figma Typography page labels them TASA Orbiter. Not changed: about 20 unstyled Inter text layers above 48px on the working pages 'typography' and 'Layouts', which are not part of the system pages.",
+      "decided_on": "2026-11-20",
+      "source": "Brand team, 2026-11-20"
+    },
+    {
+      "id": "deck-min-size-body-text-only",
+      "decision": "The deck's 14px minimum text size is for body text only. Footer, eyebrow and footnote text may go below it, but never below the system-wide 10px minimum (rule type.min-size). The deck profile keeps type.min-size at 14 and lists min_size_exceptions (eyebrow, footer, footnote) with a 10px floor; check_design reports an error below 10px and a warning for 10 to 13px text in a deck, because it cannot tell the element's role (the warning asks to confirm it is an eyebrow, footer or footnote). The 72px maximum is unchanged.",
+      "decided_on": "2026-11-20",
+      "source": "Brand team, 2026-11-20"
+    },
+    {
+      "id": "brand-gradients",
+      "decision": "gradient/brand (backgrounds and cards) and gradient/accent (small accent shapes and bars) are allowed in deck, document, newsletter and social. Every gradient must be a design system gradient style. Gradient text, icons, charts and illustrations stay banned, glow stays Bruce AI only, the Bruce AI and DeepSense gradients stay on their own content, and architecture diagrams keep no brand or accent gradient. Replaces the part of no-ai-slop, gradients-where-allowed and deepsense-gradient that left these two without a use.",
+      "decided_on": "2026-12-14"
+    },
+    {
+      "id": "grid-style-trial",
+      "decision": "The grid style (glow backdrops, barely visible complete frames, a few solid square pixels, a notched card and a placeholder factory photo) is part of the system as a trial, for every format, used only when the user asks for it. It replaces no rule or template. It has no dot texture, except on cover, dashboard and closing pages, which are exact replicas of the brand reference frames (2026-12-14). Headings stay TASA Orbiter and body text Inter; size and line height are the designer's choice in this style, within the format's minimum and maximum and 4.5:1 contrast. To be reviewed by the brand team before it is kept or removed.",
+      "decided_on": "2026-12-14"
+    },
+    {
+      "id": "pixel-line-visual-system",
+      "decision": "The pixel and line visual system (guideline grid-style) is Faclon's visual system: every asset in every format follows it without being asked. Cover, dashboard, insight and closing pages are exact copies of the brand reference frames. Replaces the opt-in limit of grid-style-trial; content templates keep their layouts, and no token changes.",
+      "decided_on": "2026-12-14"
     }
   ],
   "figma_updates_needed": [],

@@ -12,6 +12,7 @@ export const P = {
   templates: "ds/04-templates",
   examples: "ds/06-taste/good-vs-bad-examples",
   dataViz: "ds/02-brand-elements/data-viz",
+  gridStyle: "ds/02-brand-elements/grid-style",
   assetIndex: "ds/05-assets/_index.json",
   snapshot: "sources/figma/snapshot.json",
   componentsSnapshot: "sources/figma/components-snapshot.json",
@@ -34,6 +35,7 @@ export const SECTION_FILES = {
   architecture: "ds/02-brand-elements/diagrams/README.md",
   imagery: "ds/02-brand-elements/photography-imagery/README.md",
   examples: "ds/06-taste/good-vs-bad-examples/README.md",
+  "grid-style": "ds/02-brand-elements/grid-style/README.md",
 };
 
 // Sections served from several Markdown files, joined in order.

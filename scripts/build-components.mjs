@@ -357,7 +357,24 @@ const KEEP = new Set(["id", "kind", "use", "note"]); // identity and hand-writte
 const HIDDEN = new Set(["default"]); // written only where the file already writes it
 const ALL = () => true;
 
-export function buildComponents(snapshot, existing = { components: [] }) {
+// A component whose Figma name starts with "_" is hidden from the published library (Figma
+// does not publish names that start with "_" or "."). The name in components.json stays the
+// visible one, so hiding a component in Figma does not rename it here.
+const visibleName = (s) => (typeof s === "string" ? s.replace(/^_/, "") : s);
+function withVisibleNames(snapshot) {
+  const out = structuredClone(snapshot);
+  const walk = (n) => {
+    if (Array.isArray(n)) return n.forEach(walk);
+    if (!n || typeof n !== "object") return;
+    if (n.instanceOf) n.instanceOf.name = visibleName(n.instanceOf.name);
+    Object.values(n).forEach(walk);
+  };
+  for (const c of out.components) { c.name = visibleName(c.name); walk(c); }
+  return out;
+}
+
+export function buildComponents(rawSnapshot, existing = { components: [] }) {
+  const snapshot = withVisibleNames(rawSnapshot);
   const report = { changes: [], added: [], removed: [], needsUse: [], warnings: [], hidden: [] };
   const derived = deriveAll(snapshot, existing, (m) => report.warnings.push(m));
   const pending = new Map(derived.map((d) => [d.entry.figma.node, d]));

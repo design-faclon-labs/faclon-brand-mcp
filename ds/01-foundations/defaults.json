@@ -10,7 +10,7 @@
       "fill": "container/primary",
       "border": "border/container",
       "borderWidth": "border-width/default (1px)",
-      "radius": "radius/default (2px)",
+      "radius": "radius/default (4px)",
       "padding": "padding/container",
       "elevation": "none",
       "source": "Variable description: container/primary, border/container; card borders decided by brand team 2026-10-09"
@@ -65,7 +65,7 @@
       "source": "Variable description: border-width/default"
     },
     "radius": {
-      "value": "radius/default (2px)",
+      "value": "radius/default (4px)",
       "source": "Variable description: radius/default"
     },
     "opacity": {

@@ -39,6 +39,8 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 
 ## Rules that matter most
 
+- Follow the pixel and line visual system (section "grid-style", its "By format" table); it is the look of every Faclon asset.
+
 - Text uses Role/* styles in the Newsletter mode. Never below 12px.
 - Every image and link is a placeholder: IMAGE_URL_<NAME>, LINK_URL_<NAME>, ALT_TEXT_<NAME> when alt text is missing. Never invent a URL, and never write placeholders in Brevo's `{{ }}` syntax. Placeholder images keep their final size with a container/secondary fill.
 - Images at most 552px wide on desktop and 352px on mobile, uploaded at 2x, with alt text.
@@ -64,4 +66,4 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - [ ] Text is Role/* in the Newsletter mode, never below 12px; colours are tokens.
 - [ ] Desktop 600px and mobile 400px both hold; nothing touches an edge; gap/stack at least between text elements.
 - [ ] Headings and CTAs are live text; banner cells have the brand fallback colour.
-- [ ] No gradients or glows (except the Bruce AI gradient and glow on Bruce AI content), AI cliches or repeated template layouts.
+- [ ] Gradients only gradient/brand and gradient/accent (plus Bruce AI's on Bruce AI content and DeepSense's on DeepSense content), no gradient text, no glows (except on Bruce AI content), no AI cliches or repeated template layouts.

@@ -2,11 +2,11 @@
   "source": {
     "fileName": "Design MCP",
     "fileKey": "UDARPzxpNySOS2F3mxhgUs",
-    "extractedAt": "2026-11-18T09:08:08.245Z",
+    "extractedAt": "2026-11-20T07:04:05.165Z",
     "method": "Faclon Brand Sync plugin",
     "figmaVersion": {
-      "id": "2423075924541489228",
-      "title": "Colour token descriptions"
+      "id": "2423840059884913267",
+      "title": "Large text in TASA Orbiter"
     }
   },
   "collections": [
@@ -415,6 +415,94 @@
             "Default": "#B4FF6B"
           },
           "description": "Second accent (#B4FF6B), for highlighted text on brand-blue surfaces (4.83:1 on brand/500). ACCENT BUDGET: accent and accent-2 together cover only roughly 10–15% of any canvas. Added 2026-10-16; the existing accent (#68DD68) is unchanged."
+        },
+        {
+          "name": "gradient-accent/1",
+          "type": "COLOR",
+          "values": {
+            "Default": "#007541"
+          },
+          "description": "Stop 1 (0%) of gradient/accent."
+        },
+        {
+          "name": "gradient-accent/2",
+          "type": "COLOR",
+          "values": {
+            "Default": "#3AA346"
+          },
+          "description": "Stop 2 (23%) of gradient/accent."
+        },
+        {
+          "name": "gradient-accent/3",
+          "type": "COLOR",
+          "values": {
+            "Default": "#6FCB3E"
+          },
+          "description": "Stop 3 (56%) of gradient/accent."
+        },
+        {
+          "name": "gradient-accent/4",
+          "type": "COLOR",
+          "values": {
+            "Default": "#78D23D"
+          },
+          "description": "Stop 4 (59%) of gradient/accent."
+        },
+        {
+          "name": "gradient-accent/5",
+          "type": "COLOR",
+          "values": {
+            "Default": "#C1FF1C"
+          },
+          "description": "Stop 5 (100%) of gradient/accent."
+        },
+        {
+          "name": "gradient-bruce-ai/1",
+          "type": "COLOR",
+          "values": {
+            "Default": "#2436FB"
+          },
+          "description": "Stop 1 (0%) of gradient/bruce-ai. Bruce AI content only."
+        },
+        {
+          "name": "gradient-bruce-ai/2",
+          "type": "COLOR",
+          "values": {
+            "Default": "#F377F7"
+          },
+          "description": "Stop 2 (100%) of gradient/bruce-ai. Bruce AI content only."
+        },
+        {
+          "name": "gradient-bruce-ai/3",
+          "type": "COLOR",
+          "values": {
+            "Default": "#6647F0"
+          },
+          "description": "Bruce AI colour shown with its gradient on the Colors page; not a stop of gradient/bruce-ai. Bruce AI content only."
+        },
+        {
+          "name": "gradient-bruce-ai/4",
+          "type": "COLOR",
+          "values": {
+            "Default": "#E242D8"
+          },
+          "description": "Bruce AI colour shown with its gradient on the Colors page; not a stop of gradient/bruce-ai. Bruce AI content only."
+        },
+        {
+          "name": "gradient-deepsense/2",
+          "type": "COLOR",
+          "values": {
+            "Default": "#87BEFF"
+          },
+          "description": "Stop 2 (50%) of gradient/deepsense. Stop 1 is brand/500. DeepSense content only."
+        },
+        {
+          "name": "gradient-deepsense/3",
+          "type": "COLOR",
+          "values": {
+            "Default": "#DDEEFD"
+          },
+          "description": "Stop 3 (100%) of gradient/deepsense. Stop 1 is brand/500. DeepSense content only."
         }
       ]
     },
@@ -3192,11 +3280,11 @@
           "type": "FLOAT",
           "values": {
             "Default": {
-              "alias": "global/radius/2",
+              "alias": "global/radius/4",
               "collection": "Global Styles"
             }
           },
-          "description": "DEFAULT corner radius — 2px. Every rounded corner is this unless stated otherwise.  Scale: 2/4/6/8/10/12/14/16/18/20/22/24px for all surfaces. radius/full (pill) is the only exception, pills only."
+          "description": "DEFAULT corner radius, 4px (changed from 2px on 2026-11-21). Every rounded corner is this unless stated otherwise. Same value as radius/md. Scale: 4/6/8/10/12/14/16/18/20/22/24px for all surfaces. radius/pill is the only exception, pills only."
         },
         {
           "name": "radius/md",
@@ -5212,8 +5300,8 @@
     },
     {
       "name": "Body/72",
-      "description": "Large body text in Inter, 72px. Same size steps as the TASA Orbiter heading scale; for big statements, stats and pull quotes set in the body face.",
-      "fontFamily": "Inter",
+      "description": "Large text in TASA Orbiter, 72px: any text above 48px is TASA Orbiter. Same size steps as the heading scale; for big statements, stats and pull quotes.",
+      "fontFamily": "TASA Orbiter",
       "fontStyle": "Regular",
       "fontSize": 72,
       "lineHeight": {
@@ -5228,8 +5316,8 @@
     },
     {
       "name": "Body/60",
-      "description": "Large body text in Inter, 60px. Same size steps as the TASA Orbiter heading scale; for big statements, stats and pull quotes set in the body face.",
-      "fontFamily": "Inter",
+      "description": "Large text in TASA Orbiter, 60px: any text above 48px is TASA Orbiter. Same size steps as the heading scale; for big statements, stats and pull quotes.",
+      "fontFamily": "TASA Orbiter",
       "fontStyle": "Regular",
       "fontSize": 60,
       "lineHeight": {
@@ -5405,7 +5493,7 @@
     {
       "name": "Body/72/Regular",
       "description": "Body/72 in Regular. Same size, line height and tracking as Body/72.",
-      "fontFamily": "Inter",
+      "fontFamily": "TASA Orbiter",
       "fontStyle": "Regular",
       "fontSize": 72,
       "lineHeight": {
@@ -5421,7 +5509,7 @@
     {
       "name": "Body/72/Medium",
       "description": "Body/72 in Medium. Same size, line height and tracking as Body/72.",
-      "fontFamily": "Inter",
+      "fontFamily": "TASA Orbiter",
       "fontStyle": "Medium",
       "fontSize": 72,
       "lineHeight": {
@@ -5437,8 +5525,8 @@
     {
       "name": "Body/72/Semi Bold",
       "description": "Body/72 in Semi Bold. Same size, line height and tracking as Body/72.",
-      "fontFamily": "Inter",
-      "fontStyle": "Semi Bold",
+      "fontFamily": "TASA Orbiter",
+      "fontStyle": "SemiBold",
       "fontSize": 72,
       "lineHeight": {
         "unit": "PIXELS",
@@ -5453,7 +5541,7 @@
     {
       "name": "Body/72/Bold",
       "description": "Body/72 in Bold. Same size, line height and tracking as Body/72.",
-      "fontFamily": "Inter",
+      "fontFamily": "TASA Orbiter",
       "fontStyle": "Bold",
       "fontSize": 72,
       "lineHeight": {
@@ -5469,7 +5557,7 @@
     {
       "name": "Body/60/Regular",
       "description": "Body/60 in Regular. Same size, line height and tracking as Body/60.",
-      "fontFamily": "Inter",
+      "fontFamily": "TASA Orbiter",
       "fontStyle": "Regular",
       "fontSize": 60,
       "lineHeight": {
@@ -5485,7 +5573,7 @@
     {
       "name": "Body/60/Medium",
       "description": "Body/60 in Medium. Same size, line height and tracking as Body/60.",
-      "fontFamily": "Inter",
+      "fontFamily": "TASA Orbiter",
       "fontStyle": "Medium",
       "fontSize": 60,
       "lineHeight": {
@@ -5501,8 +5589,8 @@
     {
       "name": "Body/60/Semi Bold",
       "description": "Body/60 in Semi Bold. Same size, line height and tracking as Body/60.",
-      "fontFamily": "Inter",
-      "fontStyle": "Semi Bold",
+      "fontFamily": "TASA Orbiter",
+      "fontStyle": "SemiBold",
       "fontSize": 60,
       "lineHeight": {
         "unit": "PIXELS",
@@ -5517,7 +5605,7 @@
     {
       "name": "Body/60/Bold",
       "description": "Body/60 in Bold. Same size, line height and tracking as Body/60.",
-      "fontFamily": "Inter",
+      "fontFamily": "TASA Orbiter",
       "fontStyle": "Bold",
       "fontSize": 60,
       "lineHeight": {
@@ -6402,8 +6490,8 @@
   ],
   "paintStyles": [
     {
-      "name": "gradient/brand",
-      "description": "Faclon brand gradient (green to lime). One of the two brand gradients; the only gradients permitted are the gradient/* styles.",
+      "name": "gradient/accent",
+      "description": "Faclon accent gradient (green to lime). The only gradients permitted are the gradient/* styles.",
       "paints": [
         {
           "type": "GRADIENT_LINEAR",
@@ -6454,6 +6542,65 @@
             {
               "position": 1,
               "color": "#F377F7",
+              "opacity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gradient/deepsense",
+      "description": "DeepSense gradient (blue to light blue). Use only when the content is about DeepSense; never for Faclon or any other product.",
+      "paints": [
+        {
+          "type": "GRADIENT_LINEAR",
+          "angle": 142,
+          "stops": [
+            {
+              "position": 0.1996,
+              "color": "#1655F2",
+              "opacity": 1
+            },
+            {
+              "position": 0.5025,
+              "color": "#87BEFF",
+              "opacity": 1
+            },
+            {
+              "position": 1,
+              "color": "#DDEEFD",
+              "opacity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gradient/brand",
+      "description": "Faclon brand gradient (navy to brand blue). No use is defined yet; ask before using it.",
+      "paints": [
+        {
+          "type": "GRADIENT_LINEAR",
+          "angle": 124,
+          "stops": [
+            {
+              "position": 0.4619,
+              "color": "#041438",
+              "opacity": 1
+            },
+            {
+              "position": 0.7885,
+              "color": "#1655F2",
+              "opacity": 1
+            },
+            {
+              "position": 0.9087,
+              "color": "#124ED0",
+              "opacity": 1
+            },
+            {
+              "position": 1,
+              "color": "#1655F2",
               "opacity": 1
             }
           ]
