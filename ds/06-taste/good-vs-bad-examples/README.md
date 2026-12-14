@@ -17,7 +17,7 @@ The pattern behind most comments: content was poured into rows of same-size text
 - **Brand team:** "looks empty need to have proper content/type size distribution"
 - **What went wrong:** the title sits in the upper half and a small details box is pinned to the bottom edge, leaving a wide empty band between them; nothing on the left balances the dot form.
 - **Do instead:** the title, subline and details form one group, placed together; a slide with little content stays minimal; never enlarge the type or add decoration to fill the space. Rules: `density`, decision `deck-density`.
-- **Good:** the cover template ![Cover template](%TEMPLATES_URL%/decks/thumbnails/cover-headline-stats-and-contact.png)
+- **Good:** a cover ready slide of the visual system (section grid-style).
 
 ### Team
 
@@ -92,7 +92,7 @@ The pattern behind most comments: content was poured into rows of same-size text
 
 - **Brand team:** "this slide is completely wrong, check design again"
 - **What went wrong:** the closing reference slide was redrawn from a description: the light streak became a large glowing visual on the right and the dot form was missing.
-- **Do instead:** place the closing reference slide's ready HTML (`reference_slides.slides.closing.html`) as it is and fill only its tag and statement. Rules: `use-reference-slides`, decision `dot-particle-on-brand`.
+- **Do instead:** use the closing ready slide of the visual system (section grid-style, slide statement) and fill only its slots.
 - **Good:** the same statement in the closing reference ![Good: closing](%EXAMPLES_URL%/deck-2026-10-28/closing-reference.jpg)
 
 ## Social: cement plant energy efficiency carousel (reviewed 2026-10-30)

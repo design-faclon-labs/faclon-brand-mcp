@@ -4,6 +4,7 @@ Each change to the system bumps `brand_version` in `version.json` (format `YYYY.
 
 ## 2026-12-14
 
+- No page is plain (brand 2026.12.14-16, decision `visual-language-everywhere`): new content slide and notched card ready HTML; the deck skill and rules start every slide from the visual system; the older page breaker, closing and cover templates are removed; the grid-style section lists its slides and sends one at a time (`slide`); check_design fails a deck with plain slides, leaves replica sizes alone and ignores embedded images in its size limit.
 - Deck template thumbnails show business figures as zeros and contact details as placeholders (brand 2026.12.14-15).
 - Grid style thumbnails show business figures as zeros (brand 2026.12.14-14).
 - Ready slides for all nine replica covers, the dashboard and the closing, built from the Figma frames' own layers and checked against them (brand 2026.12.14-13). Links, tag lines and figures are placeholders, in the slides and their thumbnails.

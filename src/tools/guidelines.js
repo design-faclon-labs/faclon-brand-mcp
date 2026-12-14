@@ -20,7 +20,7 @@ export const formatProfiles = () => Object.keys(outcomes()).sort();
 
 const isGap = (section) => Boolean(SECTION_FILES[section]) && readDoc(SECTION_FILES[section]).meta.status === "not_written";
 
-export function getBrandGuidelines({ section = "overview", format_profile, asset_category, asset_query, asset_inline } = {}) {
+export function getBrandGuidelines({ section = "overview", format_profile, asset_category, asset_query, asset_inline, slide } = {}) {
   if (!SECTIONS.includes(section)) {
     throw new BrandError("INVALID_PARAM", `Unknown section "${section}".`, `Use one of: ${SECTIONS.join(", ")}.`);
   }
@@ -75,7 +75,10 @@ export function getBrandGuidelines({ section = "overview", format_profile, asset
     .replaceAll("%DATAVIZ_URL%", `${ASSET_BASE_URL}/data-viz`)
     .replaceAll("%GRIDSTYLE_URL%", `${ASSET_BASE_URL}/grid-style`);
   const result = { section, status: "written", guidance, format_profile: profileInfo };
-  if (section === "grid-style") Object.assign(result, getGridStyle());
+  if (section === "grid-style") {
+    if (slide) return { section, status: "written", ...getGridStyle(slide) };
+    Object.assign(result, getGridStyle());
+  }
   if (section === "overview") {
     result.sections = SECTIONS.map((s) => ({ section: s, status: isGap(s) ? "not_written" : "written" }));
     result.format_profiles = formatProfiles().map((id) => {

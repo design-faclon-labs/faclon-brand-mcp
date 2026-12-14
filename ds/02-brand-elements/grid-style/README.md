@@ -5,7 +5,8 @@ The Faclon look: a soft blue glow, a thin frame of lines, solid square pixels, n
 ## How to use it
 
 - Start every cover, closing, dashboard and insight page from its exact replica template (marked exact replica), and copy it exactly.
-- Every other page or asset takes the same language from the elements and rules below, on the content templates of its format.
+- Every other page carries the language too, never a plain page: the frame and one pixel group on every slide and page, and notched cards wherever there are cards. In a deck, start every content slide from the content ready slide and every section break or Q&A from the section ready slide.
+- When the user gives an existing presentation or document, take its words and pictures only, never its layout or look.
 - Where an older template, reference slide or example looks different, this system wins for the look; that template still shows the content layout.
 - Content, facts and the user's words are never changed to fit the look.
 
@@ -21,6 +22,10 @@ The elements of the system:
 | Notched card | A card with a small tab cut into its bottom edge |
 
 Everything else in the design system still applies: tokens for every colour, the fonts, the logo files, the safe area and contrast. Never draw your own glow or gradient in code, never add a blur or a shadow, and never copy a colour out of a backdrop image.
+
+## Ready slides
+
+The slides in this section list their names and use. Get one slide's HTML with get_brand_guidelines(section: "grid-style", slide: "<name>"): cover, the other cover-* replicas, section, content, content-cards, product (dashboard) and statement (closing). Fetch each one you need and paste it; never rebuild it from memory. A deck of three slides or more opens on a cover replica and ends a presentation on the closing replica; check_design reports a deck that does not.
 
 ## Cover, dashboard, insight and closing: exact replicas
 
@@ -39,23 +44,22 @@ The ready slides use headline sizes above the deck maximum, as the references do
 
 Some references put text over a pale part of a picture or glow, below 4.5:1: the footer on cover-operating-system, the supporting line on cover-green-glow, the headline on cover-plant-skyline and the dashboard title. They are kept as the references are. With the user's own words there, tell the user it may be hard to read and offer another cover.
 
-## Restraint
+## Every page, with restraint
 
-The style should be felt, not looked at. When in doubt, leave the element out.
+Every page shows the language; none is left plain. Inside that, keep it quiet.
 
-- No dot texture anywhere: no field of tiny dots or squares on a background or surface, and no dot or dither effect on a photo or screenshot.
-- Add lines and pixels only where the slide or artwork needs them. A full page gets none.
-- A large empty area may take large pixels: one solid square about 60px on a 1920px canvas, with up to four smaller, fainter ones near it.
-- A page with less empty space takes small pixels only, or nothing.
-- At most one kind of pixel decoration per page, in one place.
+- Every slide and page carries the frame and one group of small pixels, in the margin, a full page too.
+- A large empty area may take large pixels instead: one solid square about 60px on a 1920px canvas, with up to four smaller, fainter ones near it.
+- At most one group of pixel decoration per page, in one place.
 - Never put pixels or lines behind text, numbers, charts, diagrams, logos or faces.
+- No dot texture anywhere: no field of tiny dots or squares on a background or surface, and no dot or dither effect on a photo or screenshot.
 
 ## Lines
 
 - No floating or unfinished lines. A line runs from one edge of the canvas to the other, or closes on itself. A single grey line on its own is not allowed, and neither is an outline that crosses a photo or a card and ends in a loose corner, or a small square hanging beside it.
 - Always 1px and barely visible: white at 12% on dark, white at 18% on brand blue, neutral-light/200 (var(--color-border-secondary)) on light.
 - Nodes are 8px squares at the crossings, in the line's colour.
-- A frame sits on the safe area edge and never crosses content.
+- A frame sits in the margin, outside the content, and never crosses it (40px from each edge of a 1920 x 1080 slide).
 - Lines that carry information (chart axes, timeline rails, connectors, dividers in a table) are content, not decoration, and keep their usual rules.
 
 ## Pixel colours
@@ -100,14 +104,14 @@ Cards in one row are the same: same shape, same height, the tab on the same side
 
 ## By format
 
-| Format | What carries over |
+| Format | What every page carries |
 | --- | --- |
-| Deck | Everything. Backdrops on the cover, section breaks, statements and product slides; content slides stay mostly white with a few or no pixels |
-| Social post | A backdrop or a flat brand or dark surface, one group of pixels, the frame on covers only. Text roles keep the social sizes |
-| Document (A4) | White pages. A backdrop only as a cover band; frame or a few small pixels on the cover or a section opener, never on body pages. Keep print contrast |
-| Newsletter | A backdrop only as the header image; pixels only inside that image. No CSS lines or absolute positioning in the email |
-| Architecture | The frame and light surface only. No backdrop, pixels behind or inside the diagram; diagram colours, shapes and the outcome file stay as the architecture rules say |
+| Deck | Cover, closing and dashboard replicas; the section ready slide for section breaks and Q&A; the content ready slide's frame and pixels on every other slide, with notched cards |
+| Social post | The frame and one pixel group on every post and carousel slide, a backdrop or a flat brand or dark surface on covers, notched cards. Text roles keep the social sizes |
+| Document (A4) | A backdrop band on the cover; on every page a frame and a few small pixels in the margin; notched cards. Keep print contrast |
+| Newsletter | A backdrop with pixels as the header image, and pixel squares inside that image only. No CSS lines or absolute positioning in the email |
+| Architecture | The frame and one pixel group in the canvas margin, outside the diagram. No backdrop, nothing behind or inside the diagram; diagram colours, shapes and the outcome file stay as the architecture rules say |
 
 ## Templates
 
-The templates in this section are deck slides. Like every template they show layout only: never copy their text, numbers, names, logos, photos or screenshots. For other formats, carry over the elements above, not the slide layout. Ready HTML for a cover, a section break, a statement with photo and a product slide is in this section; fill only the data-slot elements and keep the rest.
+The templates in this section are deck slides. Like every template they show layout only: never copy their text, numbers, names, logos, photos or screenshots. For other formats, carry over the elements above, not the slide layout. The ready slides above are the HTML to start from; fill only the data-slot elements and keep the rest.

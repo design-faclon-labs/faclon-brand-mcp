@@ -1,12 +1,6 @@
 {
   "source": "Figma file Design MCP › Layouts page. The brand team keeps adding references: page breakers, closing slides, fixed slides (product stack, team) and content-slide layouts.",
-  "rule": "Keep each reference slide's layout and decoration as designed. A slide with an html field ships as ready HTML: the hero slides (page breaker, closing) as a decoration-only backdrop from Figma with the text in data-slot elements to fill with the user's words; the fixed slides (team, product stack) as the Figma render of the whole slide, with nothing to fill. Use the snippet as it is. For the others, map only: background colour to the theme token, fonts to the nearest text style (14–72px), chips to the chip tokens, and the logo to its design-system placement. For content references, Claude may adapt the layout to the content, still mapping these four.",
-  "mapping": {
-    "background": "theme background token (background/brand, background/inverse or background/primary)",
-    "fonts": "nearest named text style; body text never below 14px (footer, eyebrow and footnote may be smaller, never below 10px), nothing above 72px (Display/XL)",
-    "chips": "container/inverse + text/inverse, radius/md, padding spacing/8 × spacing/12, Body/XL Semi Bold, case as written (uppercase optional)",
-    "logo": "top-right on the 52px edge; white on dark and brand, blue on light; size may vary"
-  },
+  "rule": "Only the fixed slides live here (team, product stack): the Figma render of the whole slide, with nothing to fill, used as it is. Covers, section breaks, Q&A, dashboards, closings and content slides come from the pixel and line visual system (get_brand_guidelines section grid-style).",
   "slides": {
     "product_stack": {
       "figma": "13 · Harness — every capability exposed to agents",
@@ -19,27 +13,9 @@
       "use": "The Faclon Labs leadership team: whenever the user asks for the team or about-Faclon slide, place its ready HTML (html) as it is, with nothing to fill or change. Not for a project team (the people on one proposal): design that from the user content (content form people), with headshots from the asset library where they exist.",
       "figma_node": "3058:13948",
       "html": "reference/team.html"
-    },
-    "page_breaker": {
-      "figma": "17806942 (Annexure · Reference Slides for QnA)",
-      "use": "Page breakers and Q&A slides: place the ready HTML (html), the brand team mapping of 17806942 (Reference Slides for QnA), and fill only its data-slot elements (label, title, optional proof strip). More designs will be added.",
-      "figma_node": "3069:2792",
-      "html": "reference/page-breaker.html"
-    },
-    "closing": {
-      "figma": "29 · Close — every factory will run on AI",
-      "figma_node": "3058:22750",
-      "use": "One of the closing designs; more will be added. Ships as ready HTML (html): place it as it is and fill only its data-slot elements (tag, statement) with the user's words; never redraw the backdrop or move the text.",
-      "html": "reference/closing.html"
-    },
-    "content": {
-      "figma": "content layouts on the Layouts page (e.g. 14 · knowledge flywheel, 20 · customer journey, 23/24 · GTM, 26 · plan)",
-      "use": "Starting points for normal content slides; more will be added."
     }
   },
   "kinds": {
-    "fixed": "product stack, team — used as designed whenever asked for",
-    "hero": "page breakers and closing slides — pick one of the designs",
-    "content": "layouts for normal content slides — a starting point Claude adapts to the user's content"
+    "fixed": "product stack, team: used as designed whenever asked for"
   }
 }

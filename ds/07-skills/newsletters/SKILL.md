@@ -39,7 +39,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 
 ## Rules that matter most
 
-- Follow the pixel and line visual system (section "grid-style", its "By format" table); it is the look of every Faclon asset.
+- Every page follows the pixel and line visual system (section "grid-style", its "By format" table); none is left plain. An existing file from the user gives words and pictures, never layout or look.
 
 - Text uses Role/* styles in the Newsletter mode. Never below 12px.
 - Every image and link is a placeholder: IMAGE_URL_<NAME>, LINK_URL_<NAME>, ALT_TEXT_<NAME> when alt text is missing. Never invent a URL, and never write placeholders in Brevo's `{{ }}` syntax. Placeholder images keep their final size with a container/secondary fill.

@@ -890,6 +890,17 @@
       "source": "Brand team decision 2026-10-30 (Figma Iconography page)"
     },
     {
+      "id": "design.visual-system",
+      "category": "design",
+      "rule": "No page is plain: every slide and page follows the pixel and line visual system (guideline grid-style). A deck opens on a cover replica, and every other slide is a ready slide or carries the content frame.",
+      "severity": "error",
+      "locked": true,
+      "check": {
+        "type": "visual-system"
+      },
+      "source": "Brand team decision 2026-12-14 (visual-language-everywhere)"
+    },
+    {
       "id": "design.no-ai-slop",
       "category": "design",
       "rule": "No AI slop: nothing may look generic or machine-made. Gradients come only from the design system's gradient styles: gradient/brand on backgrounds and cards, and gradient/accent on small accent shapes and bars, in any format; never any other gradient, a gradient on text, or mesh, blob and aurora backgrounds. Never use glows, neon, glassmorphism, backdrop blur or any shadow other than the Elevation tokens; decorative filler that carries no information (abstract blobs, orbs, sparkles, floating shapes, dot grids, dot textures, squiggles, scattered background icons); AI cliches in imagery or icons (glowing brains, circuit boards, robot hands, holograms, glowing network meshes, a sparkle or rocket to signal AI or a launch); text effects (gradient, outlined, shadowed or glowing text); or a coloured stripe down one side of a card or callout. Avoid template layouts: the same icon, title and text card repeated section after section, or every section centred. Every element carries content or structure; when in doubt, leave it out. For writing, follow the AI-sounding writing list in the voice guideline. Exceptions: the design elements in 02-brand-elements/design-elements, each only on its own background; the two illustration styles in 02-brand-elements/illustration (dot-matrix forms, pixel dissolve); on Bruce AI content only, the gradient/bruce-ai style and glow; and, on DeepSense content only, the gradient/deepsense style; and the pixel and line visual system in every format, under its own guideline (grid-style): glow backdrop images, thin complete frames, solid square pixels; a dot texture only where its exact-replica cover, dashboard or closing pages have one. Glow is allowed only on Bruce AI content (for example a glowing Bruce AI product visual or heading, with the Bruce AI gradient); never on any other content, and the DeepSense gradient carries no glow.",

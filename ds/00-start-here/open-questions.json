@@ -644,6 +644,11 @@
       "id": "pixel-line-visual-system",
       "decision": "The pixel and line visual system (guideline grid-style) is Faclon's visual system: every asset in every format follows it without being asked. Cover, dashboard, insight and closing pages are exact copies of the brand reference frames. Replaces the opt-in limit of grid-style-trial; content templates keep their layouts, and no token changes.",
       "decided_on": "2026-12-14"
+    },
+    {
+      "id": "visual-language-everywhere",
+      "decision": "No page is plain: every slide and page carries the pixel and line language (at least the frame and one pixel group, notched cards for cards). A deck's cover, section breaks, dashboard and closing are its ready slides; the older page breaker, closing and cover templates are removed. An existing presentation gives words and pictures only, never layout. Replaces the content-slide restraint of pixel-line-visual-system and the reference hero slides of qna-brand-theme.",
+      "decided_on": "2026-12-14"
     }
   ],
   "figma_updates_needed": [],
