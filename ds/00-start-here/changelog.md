@@ -4,6 +4,8 @@ Each change to the system bumps `brand_version` in `version.json` (format `YYYY.
 
 ## 2026-12-14
 
+- A redesign is a complete redesign (brand 2026.12.14-18, decision `redesign-means-completely`): only the content is taken and every page is built again; old layouts are never restyled.
+- No random square pattern (brand 2026.12.14-17, decision `pixels-for-impact`): the tiny squares are removed from the dashboard, closing and pixel-squares pictures; pixel squares appear only on pages made to make an impact, and the content ready slide hides them unless it has `px-content--impact`.
 - No page is plain (brand 2026.12.14-16, decision `visual-language-everywhere`): new content slide and notched card ready HTML; the deck skill and rules start every slide from the visual system; the older page breaker, closing and cover templates are removed; the grid-style section lists its slides and sends one at a time (`slide`); check_design fails a deck with plain slides, leaves replica sizes alone and ignores embedded images in its size limit.
 - Deck template thumbnails show business figures as zeros and contact details as placeholders (brand 2026.12.14-15).
 - Grid style thumbnails show business figures as zeros (brand 2026.12.14-14).

@@ -5,10 +5,14 @@ The Faclon look: a soft blue glow, a thin frame of lines, solid square pixels, n
 ## How to use it
 
 - Start every cover, closing, dashboard and insight page from its exact replica template (marked exact replica), and copy it exactly.
-- Every other page carries the language too, never a plain page: the frame and one pixel group on every slide and page, and notched cards wherever there are cards. In a deck, start every content slide from the content ready slide and every section break or Q&A from the section ready slide.
+- Every other page carries the language too, never a plain page: the frame on every slide and page, notched cards wherever there are cards, and pixel squares only on a page made to make an impact. In a deck, start every content slide from the content ready slide and every section break or Q&A from the section ready slide.
 - When the user gives an existing presentation or document, take its words and pictures only, never its layout or look.
 - Where an older template, reference slide or example looks different, this system wins for the look; that template still shows the content layout.
 - Content, facts and the user's words are never changed to fit the look.
+
+## Redesigning an existing piece
+
+When the user asks to redesign something, redesign it completely: take only their content (words, numbers, pictures) and build every page again from the references and the design system. Never restyle, recolour or decorate the old layouts. The content rule still applies: not a word changes.
 
 ## What it may add
 
@@ -29,7 +33,7 @@ The slides in this section list their names and use. Get one slide's HTML with g
 
 ## Cover, dashboard, insight and closing: exact replicas
 
-For a cover, a dashboard, an insight or a closing page, copy the matching template exactly (those marked exact replica): the same positions, sizes, lines, squares, textures, colours and picture treatment. Change only the words and the picture. The rules below about restraint, lines, pixels, dot texture, eyebrows, text sizes and the logo do not apply to these pages: what the reference shows is what you build. Add nothing from them to any other page.
+For a cover, a dashboard, an insight or a closing page, copy the matching template exactly (those marked exact replica): the same positions, sizes, lines, squares, colours and picture treatment. The references' field of tiny random squares is the one thing not copied. Change only the words and the picture. The rules below about restraint, lines, pixels, eyebrows, text sizes and the logo do not apply to these pages: what the reference shows is what you build. Add nothing from them to any other page.
 
 ### Ready slides
 
@@ -48,11 +52,12 @@ Some references put text over a pale part of a picture or glow, below 4.5:1: the
 
 Every page shows the language; none is left plain. Inside that, keep it quiet.
 
-- Every slide and page carries the frame and one group of small pixels, in the margin, a full page too.
-- A large empty area may take large pixels instead: one solid square about 60px on a 1920px canvas, with up to four smaller, fainter ones near it.
+- Every slide and page carries the frame, in the margin, a full page too.
+- Pixel squares only on a page made to make an impact: the cover, a section break, the closing, or a slide that is one big statement or number. An ordinary content, data, screenshot or diagram page has none. On the content ready slide they stay hidden unless it has px-content--impact.
+- On an impact page, a large empty area may take large pixels: one solid square about 60px on a 1920px canvas, with up to four smaller, fainter ones near it.
 - At most one group of pixel decoration per page, in one place.
 - Never put pixels or lines behind text, numbers, charts, diagrams, logos or faces.
-- No dot texture anywhere: no field of tiny dots or squares on a background or surface, and no dot or dither effect on a photo or screenshot.
+- No dot texture and no random square pattern anywhere, replicas included: no field of tiny dots or squares on a background or surface. Outside the exact replicas, no dot or dither effect on a photo or screenshot either. Some template thumbnails still show these; never copy them.
 
 ## Lines
 
@@ -106,11 +111,11 @@ Cards in one row are the same: same shape, same height, the tab on the same side
 
 | Format | What every page carries |
 | --- | --- |
-| Deck | Cover, closing and dashboard replicas; the section ready slide for section breaks and Q&A; the content ready slide's frame and pixels on every other slide, with notched cards |
-| Social post | The frame and one pixel group on every post and carousel slide, a backdrop or a flat brand or dark surface on covers, notched cards. Text roles keep the social sizes |
-| Document (A4) | A backdrop band on the cover; on every page a frame and a few small pixels in the margin; notched cards. Keep print contrast |
+| Deck | Cover, closing and dashboard replicas; the section ready slide for section breaks and Q&A; the content ready slide's frame on every other slide, with notched cards; pixels only on the impact slides |
+| Social post | The frame on every post and carousel slide, pixels on the cover and impact slides only, a backdrop or a flat brand or dark surface on covers, notched cards. Text roles keep the social sizes |
+| Document (A4) | A backdrop band on the cover; on every page a frame in the margin; pixels on the cover only; notched cards. Keep print contrast |
 | Newsletter | A backdrop with pixels as the header image, and pixel squares inside that image only. No CSS lines or absolute positioning in the email |
-| Architecture | The frame and one pixel group in the canvas margin, outside the diagram. No backdrop, nothing behind or inside the diagram; diagram colours, shapes and the outcome file stay as the architecture rules say |
+| Architecture | The frame in the canvas margin, outside the diagram, and no pixels. No backdrop, nothing behind or inside the diagram; diagram colours, shapes and the outcome file stay as the architecture rules say |
 
 ## Templates
 

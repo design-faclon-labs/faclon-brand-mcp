@@ -45,7 +45,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 ## Structure
 
 - **Canvas:** 1920 × 1080 px, 52px safe area on every side (spacing/52), content area 1816 × 976, 12-column grid.
-- **Visual system** (section "grid-style"): every slide starts from a ready slide. No slide is plain: each content slide carries the frame and pixel group, and its cards are notched.
+- **Visual system** (section "grid-style"): every slide starts from a ready slide. No slide is plain: each content slide carries the frame, and its cards are notched. Pixel squares go only on slides made to make an impact.
 - **Reference slides** (`04-templates/decks/reference-slides.json`): only the fixed product stack and team slides, used as designed whenever asked for. The fixed team slide is the Faclon Labs leadership team; a project team (the people on one proposal) is designed from the user's content instead (content form `people`).
 - **Themes:** light (background/primary), dark (background/inverse) and brand (background/brand), each with its fixed text and logo colours. Light is the default for a deck. Dark and brand slides are the opening, the page breakers, the closing and the product stack; use dark elsewhere only when the user asks or the content needs it, and never because a topic mentions AI, automation, digital twins or technology. Other colours only when the user asks, and only design-system tokens.
 - **Surfaces and colour:** neutrals (white, grey) for most surfaces, brand blue selectively for emphasis, no blue tint across the whole deck. Containers on light slides use the solid container tokens; UI cards on dark and brand slides are translucent (see UI cards below). No blobs or glows. Gradients come only from the design system: gradient/brand on dark and brand slide backgrounds and cards, gradient/accent on small accent squares and bars. No footers unless the user asks for one.
@@ -59,7 +59,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 
 ## Rules that matter most
 
-- Every slide follows the pixel and line visual system (section "grid-style"): ready slides for cover, section break, Q&A, dashboard and closing; the content ready slide's `px-frame` on every other slide. Its frame, pixels and notched cards are part of the design, not filler.
+- Every slide follows the pixel and line visual system (section "grid-style"): ready slides for cover, section break, Q&A, dashboard and closing; the content ready slide's `px-frame` on every other slide. Its frame and notched cards are part of the design, not filler; pixel squares only on the cover, section breaks, closing and a slide that is one big statement or number.
 - Text uses one of four text styles, set with the named style for its element (e.g. Display/XL, Display/LG Bold, Body/24), in the Deck text-roles mode. Body text is never below 14px; footer, eyebrow and footnote text may go below it, but never below 10px. Nothing is above 72px. Use only these names for a typography style, never Title Text, Text Primary or Text Tertiary:
   - **Display:** the cover, page breakers and major statements.
   - **Heading:** titles that organise a slide or a section.
@@ -77,6 +77,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - On dark slides, highlight a card with container/brand and text/on-brand, never a dark blue fill (brand/800 to brand/1000).
 - Highlight key words with text/link on light, text/accent on dark and text/accent-on-brand on brand, within the accent budget (about 10-15%).
 - No AI slop: no gradients outside the design system, no glows, glass, decorative filler or AI cliche icons; no template layouts.
+- When the user asks to redesign something, redesign it completely: take only their content (words, numbers, pictures) and build every page again from the references and the design system. Never restyle, recolour or decorate the old layouts. The content rule still applies: not a word changes.
 - Never edit the user's content. If something does not fit, tell the user and offer options (split across slides, a different layout, a chart).
 
 ## Assets

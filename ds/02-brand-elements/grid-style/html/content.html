@@ -1,5 +1,5 @@
 <!-- Faclon pixel and line: content slide. Every slide that is not a ready cover, section, dashboard or closing slide carries the px-frame block below, exactly as it is.
-     Put the user's content inside px-content__body in its content form. For a dark slide add px-content--dark, for a brand slide px-content--brand (and the white logo).
+     Put the user's content inside px-content__body in its content form. Pixel squares show only with px-content--impact: add it on a slide made to make an impact, such as one big statement or number, never on an ordinary one. For a dark slide add px-content--dark, for a brand slide px-content--brand (and the white logo).
      The page needs the token CSS from get_tokens(as: "css") and this style block once. -->
 <section class="slide px-content" aria-label="Content">
   <div class="px-frame" aria-hidden="true"><i class="h a"></i><i class="h b"></i><i class="v a"></i><i class="v b"></i><b class="n1"></b><b class="n2"></b><b class="n3"></b><b class="n4"></b><s class="p1"></s><s class="p2"></s><s class="p3"></s></div>
@@ -22,7 +22,8 @@
   .px-frame b { width: 8px; height: 8px; }
   .px-frame .n1 { left: 36px; top: 36px; } .px-frame .n2 { left: 1876px; top: 36px; }
   .px-frame .n3 { left: 36px; top: 1036px; } .px-frame .n4 { left: 1876px; top: 1036px; }
-  .px-frame s { background: var(--color-background-brand); }
+  .px-frame s { display: none; background: var(--color-background-brand); }
+  .px-content--impact .px-frame s { display: block; }
   .px-frame .p1 { left: 8px; top: 1048px; width: 24px; height: 24px; }
   .px-frame .p2 { left: 48px; top: 1060px; width: 12px; height: 12px; opacity: 0.48; }
   .px-frame .p3 { left: 68px; top: 1048px; width: 8px; height: 8px; opacity: 0.32; }

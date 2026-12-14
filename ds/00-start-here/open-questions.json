@@ -649,6 +649,16 @@
       "id": "visual-language-everywhere",
       "decision": "No page is plain: every slide and page carries the pixel and line language (at least the frame and one pixel group, notched cards for cards). A deck's cover, section breaks, dashboard and closing are its ready slides; the older page breaker, closing and cover templates are removed. An existing presentation gives words and pictures only, never layout. Replaces the content-slide restraint of pixel-line-visual-system and the reference hero slides of qna-brand-theme.",
       "decided_on": "2026-12-14"
+    },
+    {
+      "id": "pixels-for-impact",
+      "decision": "No random square pattern or dot texture on any page, the exact replicas included. Pixel squares only on pages made to make an impact (cover, section break, closing, one big statement or number); ordinary content, data, screenshot and diagram pages have the frame and no pixels. Replaces 'the frame and one pixel group on every page' in visual-language-everywhere.",
+      "decided_on": "2026-12-14"
+    },
+    {
+      "id": "redesign-means-completely",
+      "decision": "When the user asks to redesign something, redesign it completely: take only their content (words, numbers, pictures) and build every page again from the references and the design system. Never restyle, recolour or decorate the old layouts. The content rule still applies: not a word changes.",
+      "decided_on": "2026-12-14"
     }
   ],
   "figma_updates_needed": [],
