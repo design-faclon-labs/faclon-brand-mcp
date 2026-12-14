@@ -377,7 +377,7 @@
       "html": "html/content.html"
     },
     "content-cards": {
-      "use": "Notched cards, for any card or row of cards on a content slide",
+      "use": "UI cards (Card base), for any card or row of cards on a content slide",
       "html": "html/content-cards.html"
     }
   }

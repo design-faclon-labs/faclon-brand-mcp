@@ -4,6 +4,7 @@ Each change to the system bumps `brand_version` in `version.json` (format `YYYY.
 
 ## 2026-12-14
 
+- Ready slides match the redesigned deck (brand 2026.12.14-20, decision `ui-cards-not-notched`): the section break follows the page breaker reference geometry, the content slide has a line under the title, and cards are UI cards; notched cards stay on the exact insight replicas only.
 - One type rule left, the two typefaces (brand 2026.12.14-19, decision `two-fonts-only-type-rule`): 14 other type rules, their `check_design` checks, the per-format size limits and the guardrails that restated them are removed.
 - A redesign is a complete redesign (brand 2026.12.14-18, decision `redesign-means-completely`): only the content is taken and every page is built again; old layouts are never restyled.
 - No random square pattern (brand 2026.12.14-17, decision `pixels-for-impact`): the tiny squares are removed from the dashboard, closing and pixel-squares pictures; pixel squares appear only on pages made to make an impact, and the content ready slide hides them unless it has `px-content--impact`.

@@ -1,11 +1,11 @@
 # Pixel and line visual system
 
-The Faclon look: a soft blue glow, a thin frame of lines, solid square pixels, notched cards and large framed screens. The brand team made it the visual system on 2026-12-14: every asset follows it, in every format, without being asked. Its section name stays "grid-style".
+The Faclon look: a soft blue glow, a thin frame of lines, solid square pixels, UI cards and large framed screens. The brand team made it the visual system on 2026-12-14: every asset follows it, in every format, without being asked. Its section name stays "grid-style".
 
 ## How to use it
 
 - Start every cover, closing, dashboard and insight page from its exact replica template (marked exact replica), and copy it exactly.
-- Every other page carries the language too, never a plain page: the frame on every slide and page, notched cards wherever there are cards, and pixel squares only on a page made to make an impact. In a deck, start every content slide from the content ready slide and every section break or Q&A from the section ready slide.
+- Every other page carries the language too, never a plain page: the frame on every slide and page, UI cards (component Card base) wherever there are cards, and pixel squares only on a page made to make an impact. In a deck, start every content slide from the content ready slide and every section break or Q&A from the section ready slide.
 - When the user gives an existing presentation or document, take its words and pictures only, never its layout or look.
 - Where an older template, reference slide or example looks different, this system wins for the look; that template still shows the content layout.
 - Content, facts and the user's words are never changed to fit the look.
@@ -23,7 +23,7 @@ The elements of the system:
 | Glow backdrop | One of the three backdrop images below, placed as an image behind the content |
 | Frame | Thin lines that run from edge to edge or close on themselves, with small square nodes where they cross |
 | Square pixels | Solid squares of one colour in an empty area |
-| Notched card | A card with a small tab cut into its bottom edge |
+| Notched card | A card with a small tab cut into its bottom edge. Exact insight replicas only |
 
 Everything else in the design system still applies: tokens for every colour, the fonts, the logo files, the safe area and contrast. Never draw your own glow or gradient in code, never add a blur or a shadow, and never copy a colour out of a backdrop image.
 
@@ -98,22 +98,22 @@ The ready slides of the exact replicas carry their own sample pictures (above). 
 
 Avoid the small line or chip above a headline (eyebrow, tag, kicker) as much as possible: let the headline open the page. Leave it out even where a template shows one. Add it only when the user gives the text for it or asks for one, and then keep their words. The ready slides have none.
 
-## Notched card
+## Cards
 
-A card with a tab cut into its bottom edge, left or mirrored right. Use it for one featured item or a row of peers, with no shadow. It follows the UI card fill rule: on dark and brand it is filled at opacity (white at 9%, with a 1px white border at 18% on dark and 24% on brand, following the notch); on light it is solid. A row on a brand surface uses white text and white icon boxes, never solid navy or solid white cards. Keep the pale part of a glow below the card text. Do not put a notch on every box on a page.
+Every card on a page that is not an exact replica is the UI card (component Card base): its tone's fill, a 1px border, rounded corners, no shadow and no notch; the content-cards ready slide is its HTML. One card in a row may take the Brand tone to stand out. On dark and brand surfaces the other cards are filled at opacity, never solid navy or solid white. Size cards to their content. Cards in one row share a shape, a height, an icon box colour and one left edge, and the row lines up with the headline.
 
-Cards in one row are the same: same shape, same height, the tab on the same side, the same icon box colour, no stray border or shadow. Icon, label, number and body text share one left edge, and the row lines up with the headline.
+The notched card (a tab cut into its bottom edge) belongs to the exact insight replicas only.
 
 ## By format
 
 | Format | What every page carries |
 | --- | --- |
-| Deck | Cover, closing and dashboard replicas; the section ready slide for section breaks and Q&A; the content ready slide's frame on every other slide, with notched cards; pixels only on the impact slides |
-| Social post | The frame on every post and carousel slide, pixels on the cover and impact slides only, a backdrop or a flat brand or dark surface on covers, notched cards. Text roles keep the social sizes |
-| Document (A4) | A backdrop band on the cover; on every page a frame in the margin; pixels on the cover only; notched cards. Keep print contrast |
+| Deck | Cover, closing and dashboard replicas; the section ready slide for section breaks and Q&A; the content ready slide's frame on every other slide, with UI cards; pixels only on the impact slides |
+| Social post | The frame on every post and carousel slide, pixels on the cover and impact slides only, a backdrop or a flat brand or dark surface on covers, UI cards. Text roles keep the social sizes |
+| Document (A4) | A backdrop band on the cover; on every page a frame in the margin; pixels on the cover only; UI cards. Keep print contrast |
 | Newsletter | A backdrop with pixels as the header image, and pixel squares inside that image only. No CSS lines or absolute positioning in the email |
 | Architecture | The frame in the canvas margin, outside the diagram, and no pixels. No backdrop, nothing behind or inside the diagram; diagram colours, shapes and the outcome file stay as the architecture rules say |
 
 ## Templates
 
-The templates in this section are deck slides. Like every template they show layout only: never copy their text, numbers, names, logos, photos or screenshots. For other formats, carry over the elements above, not the slide layout. The ready slides above are the HTML to start from; fill only the data-slot elements and keep the rest.
+The templates in this section are deck slides. Like every template they show layout only: never copy their text, numbers, names, logos, photos or screenshots. For other formats, carry over the elements above, not the slide layout. Where a template that is not an exact replica shows notched cards, build UI cards. The ready slides above are the HTML to start from; fill only the data-slot elements and keep the rest.

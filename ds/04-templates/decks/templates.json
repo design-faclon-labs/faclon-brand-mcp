@@ -1,7 +1,7 @@
 {
   "outcome": "decks",
   "format_profile": "deck",
-  "use": "Covers, section breaks, Q&A, dashboards and closings are not here: take them from section grid-style (its ready slides). These templates show the layout of content slides only, never their look: build each on the grid-style content ready slide, with its frame and notched cards, and pixel squares only on an impact slide. Take layout, composition, hierarchy and rhythm only. Never copy their text, numbers, claims or logos.",
+  "use": "Covers, section breaks, Q&A, dashboards and closings are not here: take them from section grid-style (its ready slides). These templates show the layout of content slides only, never their look: build each on the grid-style content ready slide, with its frame and UI cards, and pixel squares only on an impact slide. Take layout, composition, hierarchy and rhythm only. Never copy their text, numbers, claims or logos.",
   "source": "Figma Design MCP, the Template frame on the outcome's page",
   "updated": "2026-10-27",
   "sections": [
