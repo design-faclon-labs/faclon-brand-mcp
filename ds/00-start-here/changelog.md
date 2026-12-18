@@ -4,6 +4,7 @@ Each change to the system bumps `brand_version` in `version.json` (format `YYYY.
 
 ## 2026-12-16
 
+- 2026.12.18-3: Overview README now says one accent (#68DD68); the leftover mention of two accents is gone.
 - 2026.12.18-2: One accent: #68DD68 is the only accent colour (accent-2 #B4FF6B removed from Figma and the tokens; text/accent-on-brand now aliases accent, large text only on brand blue at 3.36:1). Default deck cover: slide cover is now the dark glow replica (cover-operating-system, same gradient and glow); with a user image, cover-title-and-photo.
 - 2026.12.18-1: check_design warns when four or more cards share one style (design.card-variety) and when under half the slides of a deck carry a gradient or glow (design.gradient-presence); deck direction on gradients. Deck: fill the canvas, no empty band under the content (design direction). Deck: no flat black slides, infographic first (design direction and a must-not); check_design errors on images with a missing, relative or unfilled source (assets.image-url), the cause of a generated slide coming out flat black with broken pictures.
 - 2026.12.16-18: Six new deck layouts in the new design language (photo scan on a photo, brand gradient, translucent cards, dot wave at the bottom edge; 1920 x 1080), added as deck templates (23) with thumbnails; built in Figma on the Decks page.
