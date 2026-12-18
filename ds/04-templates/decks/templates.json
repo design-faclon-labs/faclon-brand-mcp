@@ -3,107 +3,107 @@
   "format_profile": "deck",
   "use": "Covers, section breaks, Q&A, dashboards and closings are not here: take them from section grid-style (its ready slides). These templates show the layout of content slides only, never their look: build each on the grid-style content ready slide, with its frame and UI cards, and pixel squares only on an impact slide. Take layout, composition, hierarchy and rhythm only. Never copy their text, numbers, claims or logos.",
   "source": "Figma Design MCP, the Template frame on the outcome's page",
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "sections": [
     {
       "name": "Content slides",
-      "use": "Layouts for normal content slides: a starting point adapted to the user's content.",
+      "use": "Layouts for normal content slides, redesigned 2026-12-18 in the new design language (gradient/brand, translucent cards, UI cards, one accent): a starting point adapted to the user's content.",
       "templates": [
         {
           "id": "decks/concept-chart-with-layer-row",
           "name": "Concept chart with layer row",
           "theme": "light",
-          "layout": "Eyebrow, then a two-line title with the key phrase in brand blue; one large annotated line chart filling the middle (two curves crossing, callouts on the curves); a full-width brand bar with a grid of six labels beneath it as a layer diagram.",
+          "layout": "1920 x 1080. Light slide: a two-line title with the key phrase in brand blue; one large annotated line chart in a UI card (two curves crossing, callouts on them); beneath it a full-width gradient/brand layer bar holding a row of six translucent glass cards as the layer diagram.",
           "thumbnail": "thumbnails/concept-chart-with-layer-row.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3158:26865"
+          "figma_node": "3868:1714"
         },
         {
           "id": "decks/journey-table",
           "name": "Journey table",
           "theme": "light",
-          "layout": "Title with a highlighted phrase and a subtitle; a full-width table: a dark header row of stages across the top, rows for a growth chart, application chips and customer logos, with row labels in a coloured left column.",
+          "layout": "1920 x 1080. Light slide: title with a highlighted phrase and a subtitle; a full-width table whose header row is a gradient/brand bar of stages, with rows for a growth chart, application chips and client logos; row labels in brand-subtle cells at the left.",
           "thumbnail": "thumbnails/journey-table.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3158:26941"
+          "figma_node": "3868:1755"
         },
         {
           "id": "decks/two-maps-with-headline-stat",
           "name": "Two maps with headline stat",
           "theme": "light",
-          "layout": "Title with a highlighted figure; two map panels side by side, each with bubble markers sized by value and a short caption; a large stat chip on a dark tile bottom-left with a one-line explanation; footnote.",
+          "layout": "1920 x 1080. Light slide: title with a highlighted figure; two map panels side by side with bubble markers sized by value and a caption each; a gradient/brand stat tile bottom left with a large figure (accent on the unit) and a one-line explanation; a footnote.",
           "thumbnail": "thumbnails/two-maps-with-headline-stat.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3158:27117"
+          "figma_node": "3868:1848"
         },
         {
           "id": "decks/three-phases-growing",
           "name": "Three phases, growing",
           "theme": "light",
-          "layout": "Two-line title with highlights; three phase cards left to right (done, now, next), each larger than the last, the last on brand blue with an arrow shape; each card has a phase tag, name, one-line goal, bullets and logos.",
+          "layout": "1920 x 1080. Light slide: two-line title with highlights; three phase cards left to right (done, now, next), each larger than the last and bottom-aligned, the last on gradient/brand; each with a phase tag, name, goal, bullets and a logo slot.",
           "thumbnail": "thumbnails/three-phases-growing.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3158:27362"
+          "figma_node": "3868:1883"
         },
         {
           "id": "decks/bar-chart-with-summary-card",
           "name": "Bar chart with summary card",
           "theme": "light",
-          "layout": "One-line title; stacked bar chart on the left two thirds with a legend and labelled values; a summary card on the right listing segments with ranges.",
+          "layout": "1920 x 1080. Light slide: one-line title; a stacked bar chart in a UI card on the left with a legend (brand 500, 300 and 100 segments); a gradient/brand summary card on the right with translucent segment rows and their ranges in the accent.",
           "thumbnail": "thumbnails/bar-chart-with-summary-card.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3158:27516"
+          "figma_node": "3868:1925"
         },
         {
           "id": "decks/three-numbered-steps-with-metrics",
           "name": "Three numbered steps with metrics",
           "theme": "dark",
-          "layout": "Two-line title with the key words in the accent colour; three numbered circles on a connector line; three UI cards below in the translucent dark-theme treatment (container/elevated at 9% with a border/inverse border at 18%), each with a label, short description, an icon, a large metric in the accent colour and a caption.",
+          "layout": "1920 x 1080. Dark slide: two-line title with key words in the accent; three numbered accent circles on a connector line; three translucent UI cards below (container/elevated at 9%, border/inverse at 24%), each with a Lucide icon, label, description, a large accent metric and a caption.",
           "thumbnail": "thumbnails/three-numbered-steps-with-metrics.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3209:6063"
+          "figma_node": "3868:1985"
         },
         {
           "id": "decks/build-or-buy-comparison-cards",
           "name": "Build or buy comparison cards",
           "theme": "light",
-          "layout": "Title with a highlighted phrase; two labelled groups side by side, each with a neutral card and a brand-filled card (the Faclon option); a full-width dark statement bar along the bottom.",
+          "layout": "1920 x 1080. Light slide: title with a highlighted phrase; two labelled groups side by side, each with a neutral UI card and a gradient/brand card for the Faclon option; a full-width dark statement bar along the bottom with the key part in the accent.",
           "thumbnail": "thumbnails/build-or-buy-comparison-cards.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3209:10280"
+          "figma_node": "3868:2031"
         },
         {
           "id": "decks/statement-with-three-stat-cards",
           "name": "Statement with three stat cards",
           "theme": "brand",
-          "layout": "Brand background; a large two-line statement with an accent phrase and a one-line subline; three stat cards in a row, each with an icon tile, label, large number and description: two UI cards in the translucent brand-theme treatment (container/elevated at 9% with a border/inverse border at 24%) and one solid white card as the highlight.",
+          "layout": "1920 x 1080. Brand gradient slide: a large two-line statement with an accent phrase and a one-line subline; three stat cards in a row, each with an icon tile, label, large figure and description: two translucent glass cards and one solid white card as the highlight.",
           "thumbnail": "thumbnails/statement-with-three-stat-cards.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3546:2073"
+          "figma_node": "3868:2070"
         }
       ]
     },
@@ -115,37 +115,37 @@
           "id": "decks/product-stack-layers",
           "name": "Product stack · layers",
           "theme": "dark",
-          "layout": "Eyebrow and two-line title with accent words; an isometric stack illustration on the left; a column of product layers, each a row with name, category tag and one-line description; an outlined panel on the right with four short statements.",
+          "layout": "1920 x 1080. Dark slide: two-line title with accent words; an illustration panel on the left (the layered product picture, supplied by the user); a column of product layers as translucent cards with name, category tag and one-line description; a translucent panel on the right with four short statements.",
           "thumbnail": "thumbnails/product-stack-layers.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3158:27606"
+          "figma_node": "3868:2109"
         },
         {
           "id": "decks/architecture-on-top-of-existing-systems",
           "name": "Architecture · on top of existing systems",
           "theme": "light",
-          "layout": "Title with a highlighted second clause; columns flowing left to right (sources, single source of truth, activated with AI), then a brand arrow bar and a grid of partner and system logos.",
+          "layout": "1920 x 1080. Light slide: title with a highlighted second clause; three columns flowing left to right (sources, single source of truth, activated with AI) as UI cards with system chips and arrows; a gradient/brand arrow bar beneath, then a row of partner and system logo slots.",
           "thumbnail": "thumbnails/architecture-on-top-of-existing-systems.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3209:9159"
+          "figma_node": "3868:2166"
         },
         {
           "id": "decks/one-foundation-many-uses",
           "name": "One foundation, many uses",
           "theme": "light",
-          "layout": "Title with a highlighted phrase; a full-width brand bar naming the foundation, with connectors down to five use-case cards (example label, use case, large metric); a full-width dark statement bar at the bottom.",
+          "layout": "1920 x 1080. Light slide: title with a highlighted phrase; a full-width gradient/brand bar naming the foundation, with connectors down to five use-case UI cards (example label, use case, large metric); a full-width dark statement bar at the bottom.",
           "thumbnail": "thumbnails/one-foundation-many-uses.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3209:10136"
+          "figma_node": "3868:2225"
         }
       ]
     },
@@ -157,49 +157,49 @@
           "id": "decks/demo-with-title",
           "name": "Demo with title",
           "theme": "dark",
-          "layout": "A large demo photo or image on the left two thirds with a small label tag on it; a short title on the right; logo top-right.",
+          "layout": "1920 x 1080. Dark slide: a large demo photo on the left two thirds with the photo scan (one brand-colour block, edge-to-edge hairlines, square nodes) and a small label tag; a short title on the right; white logo top right.",
           "thumbnail": "thumbnails/demo-with-title.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3241:6631"
+          "figma_node": "3868:2274"
         },
         {
           "id": "decks/steps-statement-and-screenshot",
           "name": "Steps, statement and screenshot",
-          "theme": "dark",
-          "layout": "A row of step tabs across the top with the current step highlighted; a two-line statement; one large desktop screenshot below.",
+          "theme": "brand",
+          "layout": "1920 x 1080. Brand gradient slide: a row of step tabs across the top with the current step in the accent; a two-line statement with its key part in the accent; one large translucent card holding the desktop screenshot placeholder (DASHBOARD_MOCKUP_<NAME>).",
           "thumbnail": "thumbnails/steps-statement-and-screenshot.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3241:6667"
+          "figma_node": "3868:2303"
         },
         {
           "id": "decks/steps-points-and-screenshots",
           "name": "Steps, points and screenshots",
-          "theme": "dark",
-          "layout": "Step tabs across the top; a statement on the left with two arrow-led points; overlapping desktop and phone screenshots on the right.",
+          "theme": "brand",
+          "layout": "1920 x 1080. Brand gradient slide: step tabs across the top; a statement on the left with two arrow-led points; overlapping translucent cards on the right holding the desktop and phone screenshot placeholders (DASHBOARD_MOCKUP_<NAME>).",
           "thumbnail": "thumbnails/steps-points-and-screenshots.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3241:6744"
+          "figma_node": "3868:2331"
         },
         {
           "id": "decks/steps-title-list-card-and-phone",
           "name": "Steps, title, list card and phone",
-          "theme": "dark",
-          "layout": "Step tabs across the top; a large three-line title on the left with a small list card of requisites below it; a phone screenshot on the right.",
+          "theme": "brand",
+          "layout": "1920 x 1080. Brand gradient slide: step tabs across the top; a large three-line title on the left with a small translucent list card of requisites (Lucide check icons) below; a phone screenshot placeholder card on the right (DASHBOARD_MOCKUP_<NAME>).",
           "thumbnail": "thumbnails/steps-title-list-card-and-phone.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3241:6892"
+          "figma_node": "3868:2366"
         }
       ]
     },
@@ -211,25 +211,25 @@
           "id": "decks/team-grid-with-stats-and-map",
           "name": "Team grid with stats and map",
           "theme": "light",
-          "layout": "Title with a highlighted number; a grid of headshots (four across, two rows), each with name in brand blue, role and credential logos; four stat tiles bottom-left; a world map with office pins bottom-right.",
+          "layout": "1920 x 1080. Light slide: title with a highlighted number; a grid of headshot slots (four across, two rows) with name in brand blue and role; four stat tiles bottom left (the first on gradient/brand, three brand-subtle); a world map panel with office pins on the right.",
           "thumbnail": "thumbnails/team-grid-with-stats-and-map.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3158:27833"
+          "figma_node": "3868:2406"
         },
         {
           "id": "decks/about-company-stats-and-client-logos",
           "name": "About company · stats and client logos",
           "theme": "light",
-          "layout": "Title with a highlighted figure; a left column of four large stats with captions; a right-hand grid of client logos with a caption above it; a one-line note bottom-left.",
+          "layout": "1920 x 1080. Light slide: title with a highlighted figure; a gradient/brand panel on the left with four large stats (accent figures) and captions; on the right a caption above a grid of client logo slots; a one-line note at the bottom.",
           "thumbnail": "thumbnails/about-company-stats-and-client-logos.png",
           "thumbnail_size": [
-            768,
-            432
+            1024,
+            576
           ],
-          "figma_node": "3209:5426"
+          "figma_node": "3868:2467"
         }
       ]
     },
