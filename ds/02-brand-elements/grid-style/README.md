@@ -29,7 +29,7 @@ Everything else in the design system still applies: tokens for every colour, the
 
 ## Ready slides
 
-The slides in this section list their names and use. Get one slide's HTML with get_brand_guidelines(section: "grid-style", slide: "<name>"): cover, the other cover-* replicas, section, content, content-cards, product (dashboard) and statement (closing). Fetch each one you need and paste it; never rebuild it from memory. A deck of three slides or more opens on a cover replica and ends a presentation on the closing replica; check_design reports a deck that does not.
+The slides in this section list their names and use. Get one slide's HTML with get_brand_guidelines(section: "grid-style", slide: "<name>"): cover, the other cover-* replicas, section, content, content-cards, product (dashboard) and statement (closing). Fetch each one you need and paste it; never rebuild it from memory. The default cover is `cover` (the dark glow replica, same as cover-operating-system); when the user supplies an image for the cover, use `cover-title-and-photo`. A deck of three slides or more opens on a cover replica and ends a presentation on the closing replica; check_design reports a deck that does not.
 
 ## Cover, dashboard, insight and closing: exact replicas
 
@@ -108,7 +108,7 @@ The ready slides of the exact replicas carry their own sample pictures (above). 
 - TASA Orbiter and Inter only. No other fonts.
 - Choose the size and line height that suit the layout. The fixed text styles and roles are a starting point, not a requirement, in this system.
 - Text has at least 4.5:1 contrast with what is behind it, including over a backdrop.
-- Highlights on dark: var(--color-accent). On brand blue: var(--color-accent-2). On light: brand/500.
+- Highlights on dark: var(--color-accent). On brand blue: var(--color-accent) (the only accent), for large text only: 24px and up. On light: brand/500.
 
 ## Eyebrows and tags
 

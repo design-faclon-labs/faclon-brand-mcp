@@ -318,13 +318,12 @@
     {
       "id": "color.accent-budget",
       "category": "color",
-      "rule": "Accent colours are highlights, not a palette: accent (#68DD68) and accent-2 (#B4FF6B) together cover only roughly 10–15% of any canvas, counting fills, borders and accent text, so they never compete with brand blue.",
+      "rule": "The accent (#68DD68) is the only accent colour and a highlight, not a palette: it covers only roughly 10–15% of any canvas, counting fills, borders and accent text, so it never competes with brand blue.",
       "check": {
         "type": "color-area-share",
         "tokenGroup": "accent",
         "tokens": [
           "accent",
-          "accent-2",
           "background/accent",
           "container/accent",
           "border/accent",
@@ -336,7 +335,7 @@
       },
       "severity": "warning",
       "locked": false,
-      "source": "Variable description: background/accent, container/accent, text/on-accent, border/accent, text/accent; accent-2 added to the shared budget, brand team decision 2026-10-16"
+      "source": "Variable description: accent; single accent, brand team decision 2026-12-18"
     },
     {
       "id": "color.text-on-accent",
@@ -383,7 +382,7 @@
     {
       "id": "color.accent-on-brand",
       "category": "color",
-      "rule": "Highlighted text on brand-blue surfaces uses text/accent-on-brand (lime #B4FF6B, 4.83:1). It is only for background/brand and container/brand; on light surfaces use text/link, on dark surfaces text/accent. It counts toward the accent budget.",
+      "rule": "Highlighted text on brand-blue surfaces uses text/accent-on-brand (the accent #68DD68, 3.36:1 on brand/500), so only for large text (24px and up). It is only for background/brand and container/brand; on light surfaces use text/link, on dark surfaces text/accent. It counts toward the accent budget.",
       "check": {
         "type": "allowed-surfaces",
         "token": "text/accent-on-brand",
@@ -391,11 +390,11 @@
           "background/brand",
           "container/brand"
         ],
-        "contrastMin": 4.5
+        "contrastMin": 3
       },
       "severity": "error",
       "locked": false,
-      "source": "Brand team decision 2026-10-16; Figma variables accent-2 and text/accent-on-brand"
+      "source": "Brand team decision 2026-12-18 (single accent); Figma variable text/accent-on-brand"
     },
     {
       "id": "color.placeholder-only",

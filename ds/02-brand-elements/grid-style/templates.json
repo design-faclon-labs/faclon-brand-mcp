@@ -313,14 +313,19 @@
     }
   ],
   "slides": {
+    "cover": {
+      "use": "Default cover (exact replica): dark glow, tag, headline, supporting text and footer on the blue glow with the frame and accent",
+      "html": "html/cover-operating-system.html",
+      "template": "grid-style/cover-operating-system"
+    },
     "cover-operating-system": {
       "use": "Cover (exact replica)",
       "html": "html/cover-operating-system.html",
       "template": "grid-style/cover-operating-system"
     },
-    "cover": {
-      "use": "Cover (exact replica)",
-      "html": "html/cover.html",
+    "cover-title-and-photo": {
+      "use": "Cover with an image (exact replica): large title, subtitle and the user's photo in the right column",
+      "html": "html/cover-title-and-photo.html",
       "template": "grid-style/cover-title-and-photo"
     },
     "cover-green-glow": {

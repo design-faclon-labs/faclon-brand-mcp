@@ -74,7 +74,7 @@
       "The scope: which slides; nothing is added that was not asked for; when it is unclear, ask.",
       "The number of slides, when the user sets it.",
       "Whether AI slides are dark (Claude asks; there is no default).",
-      "Which cover replica to use, from the visual system."
+      "Which cover replica to use, from the visual system. Default: cover (the dark glow replica, cover-operating-system). When the user supplies an image for the cover, use cover-title-and-photo. Another cover replica only when the user asks."
     ],
     "fixed": [
       {

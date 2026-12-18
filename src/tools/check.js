@@ -233,7 +233,7 @@ export function checkDesign({ html, format_profile } = {}) {
         slides.map((s, i) => (REPLICA.test(s.tag) || READY.test(s.inner) ? null : name(s, i))).filter(Boolean),
         'Build each slide on a ready slide from get_brand_guidelines(section: "grid-style", slide): the content slide (keep its px-frame block) for content, the section slide for breaks and Q&A.');
       add("design.visual-system", "error", "The first slide is not one of the cover replicas.",
-        COVERS.test(slides[0].tag) ? [] : ["slide 1"], 'Use a cover ready slide: get_brand_guidelines(section: "grid-style", slide: "cover") or another cover-* replica.');
+        COVERS.test(slides[0].tag) ? [] : ["slide 1"], 'Use a cover ready slide: get_brand_guidelines(section: "grid-style", slide: "cover") by default, or slide "cover-title-and-photo" when the user gives an image for the cover.');
       add("design.visual-system", "warning", "The last slide is not the closing replica.",
         /\bpx-closing\b/.test(slides.at(-1).tag) ? [] : [`slide ${slides.length}`], 'If it is the closing slide, use the ready slide "statement" from section grid-style.');
     }
