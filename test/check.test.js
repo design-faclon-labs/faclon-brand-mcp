@@ -4,7 +4,7 @@ import { checkDesign } from "../src/tools/check.js";
 
 const good = `<style>h1{font-family:"TASA Orbiter",Inter;font-size:40px;font-weight:700;color:var(--color-text-heading);border-radius:var(--radius-default)}
 p{font-family:Inter;font-size:18px;color:#343434;border:1px solid var(--color-border-container);box-shadow:var(--shadow-low-raised)}</style>
-<img alt="Faclon Labs" src="faclon.png"><h1>Title</h1><p>Body</p>`;
+<img alt="Faclon Labs" src="https://faclon-brand-mcp.vercel.app/assets/logos/faclon-labs-logo-blue.svg"><h1>Title</h1><p>Body</p>`;
 
 const rules = (r) => r.findings.map((f) => `${f.rule}:${f.severity}`);
 
@@ -156,4 +156,21 @@ test("the strong-check rules are all in validator-rules.json", async () => {
   const used = [...src.matchAll(/add\(\s*"([a-z]+\.[a-z0-9-]+)"/g)].map((m) => m[1]);
   const mine = ["design.no-dot-texture", "design.no-notched-cards", "design.pixels-impact-only", "deck.min-text-size", "newsletter.table-layout", "newsletter.dot-wave-footer"];
   assert.deepEqual(mine.filter((u) => !used.includes(u) || !ids.has(u)), []);
+});
+
+test("check_design flags images that will not load", () => {
+  const f = (src) => rules(checkDesign({ html: `<img alt="Faclon Labs" src="${src}">`, format_profile: "deck" }));
+  assert.ok(f("background.png").includes("assets.image-url:error"));
+  assert.ok(f("%GRIDSTYLE_URL%/images/x.png").includes("assets.image-url:error"));
+  assert.ok(!f("https://faclon-brand-mcp.vercel.app/assets/logos/x.svg").includes("assets.image-url:error"));
+});
+
+test("check_design warns on identical cards and gradient-free decks", () => {
+  const logo = `<img alt="Faclon Labs" src="https://faclon-brand-mcp.vercel.app/assets/logos/faclon-labs-logo-blue.svg">`;
+  const cards = `<style>.c{background:var(--color-container-secondary);border-radius:12px}</style>` + `<div class="c"></div>`.repeat(4);
+  assert.ok(rules(checkDesign({ html: logo + cards, format_profile: "document" })).includes("design.card-variety:warning"));
+  const varied = `<style>.c{background:var(--color-container-secondary);border-radius:12px}.d{background:var(--color-container-brand);border-radius:12px}</style><div class="c"></div><div class="c"></div><div class="d"></div><div class="d"></div>`;
+  assert.ok(!rules(checkDesign({ html: logo + varied, format_profile: "document" })).includes("design.card-variety:warning"));
+  const flat = `<div class="slide">a</div><div class="slide">b</div><div class="slide">c</div>`;
+  assert.ok(rules(checkDesign({ html: logo + flat, format_profile: "deck" })).includes("design.gradient-presence:warning"));
 });

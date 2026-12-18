@@ -90,6 +90,14 @@
       "basis": [
         "rule:deck.min-text-size"
       ]
+    },
+    {
+      "id": "flat-black-slide",
+      "text": "No flat black or near-black slide. A dark slide is the dark theme with the gradient and glow pictures of the visual system (grid-style ready slides, or gradient/brand); a slide whose images failed to load must never be delivered as flat dark. Take the ready slide's image urls as they are.",
+      "basis": [
+        "decision:visual-language-everywhere",
+        "rule:assets.image-url"
+      ]
     }
   ],
   "avoid": [
@@ -362,6 +370,28 @@
       "text": "Deliver with a short note: design decisions, content that did not fit, missing assets and placeholders, unresolved issues and any check not completed.",
       "basis": [
         "decision:deck-skill-2026-11-12"
+      ]
+    },
+    {
+      "id": "infographic-first",
+      "text": "Lean infographic, not a dark text slide. Show each idea as a diagram, chart, flow, stat row, map or annotated picture (section data-viz), on light or brand slides by default; use dark only when the content calls for it (for example product or AI slides, with the user's agreement). Text-only cards on black are the weakest option.",
+      "basis": [
+        "decision:visual-language-everywhere"
+      ]
+    },
+    {
+      "id": "fill-the-canvas",
+      "text": "Fill the slide. Content spans the safe area from the title to the bottom padding: scale type, cards and diagram nodes up to the space (a 1920 x 1080 slide is not a web page), and never leave a band of empty canvas under the content or a large gap under the title. If the content is small, make fewer, larger elements or a bigger visual; if it is too much, tell the user. A system or flow is drawn as a diagram in the architecture format's language, not as columns of small text cards.",
+      "basis": [
+        "decision:visual-language-everywhere"
+      ]
+    },
+    {
+      "id": "gradient-on-pages",
+      "text": "Pages carry the brand look: a gradient/brand band or fill, a glow backdrop from a ready slide, translucent cards on it and the dot wave at the bottom edge. At least half the slides of a deck do; a page of identical grey text cards on plain white is not finished.",
+      "basis": [
+        "decision:visual-language-everywhere",
+        "rule:design.gradient-presence"
       ]
     }
   ]

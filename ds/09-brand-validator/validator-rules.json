@@ -702,6 +702,39 @@
         "type": "dot-wave-footer"
       },
       "source": "Brand team feedback 2026-12-16 (check_design made strong)"
+    },
+    {
+      "id": "assets.image-url",
+      "category": "assets",
+      "rule": "Every image uses an absolute https url (or a data URI) so it loads; a relative path, an empty source or an unfilled %PLACEHOLDER% shows a broken picture and the slide falls back to flat colour.",
+      "check": {
+        "type": "image-url"
+      },
+      "severity": "error",
+      "locked": false,
+      "source": "Brand team feedback 2026-12-18 (generated slide came out flat black with broken images)"
+    },
+    {
+      "id": "design.card-variety",
+      "category": "design",
+      "rule": "Cards are designed for their content: four or more cards never share one identical style with no other card style on the page.",
+      "check": {
+        "type": "card-variety"
+      },
+      "severity": "warning",
+      "locked": false,
+      "source": "Brand team feedback 2026-12-18 (generated slides: identical grey cards, no gradients)"
+    },
+    {
+      "id": "design.gradient-presence",
+      "category": "design",
+      "rule": "At least half the slides of a deck carry a brand gradient, glow backdrop or dot wave; plain flat slides do not follow the visual language.",
+      "check": {
+        "type": "gradient-presence"
+      },
+      "severity": "warning",
+      "locked": false,
+      "source": "Brand team feedback 2026-12-18 (generated slides: identical grey cards, no gradients)"
     }
   ]
 }
