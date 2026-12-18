@@ -394,7 +394,7 @@
      "values": {
       "Default": "#68DD68"
      },
-     "description": "ACCENT BUDGET: accent and accent-2 together cover only roughly 10\u201315% of any canvas."
+     "description": "ACCENT BUDGET: accent (#68DD68) is the only accent colour; it covers only roughly 10\u201315% of any canvas."
     },
     {
      "name": "neutral-light/1300",
@@ -403,14 +403,6 @@
       "Default": "#181818"
      },
      "description": "Darkest neutral. Default heading colour (Light) and secondary background (Dark)."
-    },
-    {
-     "name": "accent-2",
-     "type": "COLOR",
-     "values": {
-      "Default": "#B4FF6B"
-     },
-     "description": "Second accent (#B4FF6B), for highlighted text on brand-blue surfaces (4.83:1 on brand/500). ACCENT BUDGET: accent and accent-2 together cover only roughly 10\u201315% of any canvas. Added 2026-10-16; the existing accent (#68DD68) is unchanged."
     },
     {
      "name": "gradient-accent/1",
@@ -1552,15 +1544,15 @@
      "type": "COLOR",
      "values": {
       "Light": {
-       "alias": "accent-2",
+       "alias": "accent",
        "collection": "Global Colors"
       },
       "Dark": {
-       "alias": "accent-2",
+       "alias": "accent",
        "collection": "Global Colors"
       }
      },
-     "description": "Highlighted text (a key phrase) on background/brand or container/brand only, e.g. the last item of a proof strip on a page breaker, in lime (#B4FF6B, 4.83:1 on brand/500). Never on light or dark surfaces: there use text/link (light) or text/accent (dark). It counts toward the 10-15% accent budget."
+     "description": "Highlighted text (a key phrase) on background/brand or container/brand only, e.g. the last item of a proof strip on a page breaker, in the accent green (#68DD68, 3.36:1 on brand/500, so large text only: 24px and up). Never on light or dark surfaces: there use text/link (light) or text/accent (dark). It counts toward the 10-15% accent budget."
     }
    ]
   },

@@ -118,7 +118,7 @@
     },
     {
       "id": "accent-budget",
-      "text": "Avoid using the accent colours (accent and accent-2 together) on more than roughly 10–15% of the piece; it is a highlight, not a palette.",
+      "text": "Avoid using the accent colour (#68DD68, the only accent) on more than roughly 10–15% of the piece; it is a highlight, not a palette.",
       "basis": [
         "rule:color.accent-budget"
       ]
