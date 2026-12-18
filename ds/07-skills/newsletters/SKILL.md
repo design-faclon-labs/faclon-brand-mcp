@@ -32,6 +32,9 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - **Surfaces:** the email sits on background/secondary and the content column on background/primary. Keep the difference subtle.
 - **Logo:** centred at the top, a retina PNG, with placeholders IMAGE_URL_LOGO and LINK_URL_LOGO.
 - **Hero:** one of (a) a banner image with the heading on it, (b) a banner image with title, subtitle and CTA, or (c) a title, subtitle and image. Use only the elements the user gives. Headings, subtitles and CTAs are live text; a banner cell has background/brand with text/on-brand so it reads with images off. A heading on a banner keeps 24px from the banner's edges.
+- **Bands:** the new design language mixes light, a grey band (background/secondary), one dark or brand-blue band for the impact section and a closing brand-blue CTA band, so the email is never all white and blue. Cards on the dark and brand bands are translucent (container/elevated at about 9% with a border at about 24%), never solid; on light bands they are white cards (container/elevated) with a hairline border/container.
+- **Gradient and dot wave:** a hero band may use gradient/brand, a banner image placeholder with the brand fallback colour (gradient/accent only on small shapes). The dot wave from the asset library never sits in the footer and never stands alone as an empty band (brand-team decision 2026-12-16): it is part of a section with content, at the bottom of the closing section under its text and button, on the dark or brand background with the dark wave file, bleeding off both sides and turned so the dots are densest at the bottom edge, on a gradient/brand closing band (never a flat blue one), kept at about 40% opacity so it never takes attention, with no text on the dots; the footer is plain, with the company and unsubscribe lines.
+- **Templates:** `get_brand_guidelines(section: "templates", format_profile: "newsletter")` returns desktop (600 px) layouts and their 400 px mobile versions (the mobile ones are mostly a stack of UI cards); they are starting points to recombine, never fixed layouts.
 - **Impact section:** a business impact (or impact) section sits on the dark theme or the brand theme.
 - **Spacing:** padding/section between sections (56 desktop, 32 mobile), gap/grid between blocks (24, 16), gap/stack inside a text group (12), padding/container inside cards.
 - **CTA:** a bulletproof button: live text in a linked table cell, radius/default, never pill.
@@ -40,12 +43,14 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 ## Rules that matter most
 
 - Every page follows the pixel and line visual system (section "grid-style", its "By format" table); none is left plain. An existing file from the user gives words and pictures, never layout or look.
+- **Photo scan:** a hero or section photo from the user may carry the line and pixel element: the photo in monochrome, one block of it read in the brand colour (duotone plus halftone), one horizontal and one vertical 1px line running edge to edge of the photo, small square nodes on the block. It is baked into one flat image (IMAGE_URL placeholder, PNG at 2x, brand fallback colour), never CSS lines. Construction and examples: section "grid-style", "Photo scan".
 
 - Every image and link is a placeholder: IMAGE_URL_<NAME>, LINK_URL_<NAME>, ALT_TEXT_<NAME> when alt text is missing. Never invent a URL, and never write placeholders in Brevo's `{{ }}` syntax. Placeholder images keep their final size with a container/secondary fill.
 - Images at most 552px wide on desktop and 352px on mobile, uploaded at 2x, with alt text.
 - No emoji anywhere, and no section numbers or number badges beside headings, even when the draft has them.
 - Headings longer than 60 characters: do not change them; highlight them and offer other ways to show them.
 - Sections lean infographic: numbers, steps and comparisons as charts, flows, stat rows and big numbers.
+- Design elements, the dot wave in particular, may be used in a newsletter where the background allows them, inside a content section and never in the footer, with no text on the dots (section "design-elements").
 - Never edit the user's content. No AI slop and no template layouts.
 
 ## Assets
@@ -65,4 +70,4 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - [ ] Colours are tokens.
 - [ ] Desktop 600px and mobile 400px both hold; nothing touches an edge; gap/stack at least between text elements.
 - [ ] Headings and CTAs are live text; banner cells have the brand fallback colour.
-- [ ] Gradients only gradient/brand and gradient/accent (plus Bruce AI's on Bruce AI content and DeepSense's on DeepSense content), no gradient text, no glows (except on Bruce AI content), no AI cliches or repeated template layouts.
+- [ ] Gradients only gradient/brand and gradient/accent (plus Bruce AI's on Bruce AI content and DeepSense's on DeepSense content), no gradient text, glows only as a defined design-system gradient (blur or shadow glows only on Bruce AI content), no AI cliches or repeated template layouts.

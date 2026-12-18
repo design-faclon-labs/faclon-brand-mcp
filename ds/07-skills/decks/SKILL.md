@@ -75,7 +75,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - Colour follows meaning: problems, risks and pain points in the Negative intent (red container tint, red heading or icon), not only a red chip; objectives and outcomes in brand or Positive.
 - On dark slides, highlight a card with container/brand and text/on-brand, never a dark blue fill (brand/800 to brand/1000).
 - Highlight key words with text/link on light, text/accent on dark and text/accent-on-brand on brand, within the accent budget (about 10-15%).
-- No AI slop: no gradients outside the design system, no glows, glass, decorative filler or AI cliche icons; no template layouts.
+- No AI slop: no gradients outside the design system, no blur or shadow glows, glass, decorative filler or AI cliche icons; no template layouts.
 - When the user asks to redesign something, redesign it completely: take only their content (words, numbers, pictures) and build every page again from the references and the design system. Never restyle, recolour or decorate the old layouts. The content rule still applies: not a word changes.
 - Never edit the user's content. If something does not fit, tell the user and offer options (split across slides, a different layout, a chart).
 
@@ -108,5 +108,5 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - [ ] Lists of tools, capabilities, steps or outcomes have an icon per item; icons at the deck sizes and card icons at the step for their card's width, in squares with no border, with clear contrast; check_design reports no icon findings.
 - [ ] Architecture slides use the architecture diagram language; product slides are light with a mockup placeholder, listed in the delivery note.
 - [ ] AI slides: the user was asked whether they want them dark.
-- [ ] Gradients only gradient/brand and gradient/accent (plus Bruce AI's on Bruce AI content and DeepSense's on DeepSense content), no gradient text, no glows (except on Bruce AI content), no AI cliches or repeated template layouts.
+- [ ] Gradients only gradient/brand and gradient/accent (plus Bruce AI's on Bruce AI content and DeepSense's on DeepSense content), no gradient text, glows only as a defined design-system gradient (blur or shadow glows only on Bruce AI content), no AI cliches or repeated template layouts.
 - [ ] One HTML file.

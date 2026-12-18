@@ -164,7 +164,7 @@
     {
       "id": "color.text-defaults",
       "category": "color",
-      "rule": "Headings (h1–h6) use text/heading (#0C1927 Light, #F1F5FA Dark); body text uses text/body (#243547 Light, #CBD5E2 Dark); eyebrows use text/eyebrow (brand/500 Light, brand/300 Dark). Never use text/heading for body text.",
+      "rule": "Headings (h1–h6) use text/heading (#181818 Light, #F5F5F5 Dark); body text uses text/body (#343434 Light, #D4D4D4 Dark); eyebrows use text/eyebrow (brand/500 Light, brand/300 Dark). Never use text/heading for body text.",
       "check": {
         "type": "semantic-role",
         "map": {
@@ -603,14 +603,14 @@
     {
       "id": "design.no-ai-slop",
       "category": "design",
-      "rule": "No AI slop: nothing may look generic or machine-made. Gradients come only from the design system's gradient styles: gradient/brand on backgrounds and cards, and gradient/accent on small accent shapes and bars, in any format; never any other gradient, a gradient on text, or mesh, blob and aurora backgrounds. Never use glows, neon, glassmorphism, backdrop blur or any shadow other than the Elevation tokens; decorative filler that carries no information (abstract blobs, orbs, sparkles, floating shapes, dot grids, dot textures, squiggles, scattered background icons); AI cliches in imagery or icons (glowing brains, circuit boards, robot hands, holograms, glowing network meshes, a sparkle or rocket to signal AI or a launch); text effects (gradient, outlined, shadowed or glowing text); or a coloured stripe down one side of a card or callout. Avoid template layouts: the same icon, title and text card repeated section after section, or every section centred. Every element carries content or structure; when in doubt, leave it out. For writing, follow the AI-sounding writing list in the voice guideline. Exceptions: the design elements in 02-brand-elements/design-elements, each only on its own background; the two illustration styles in 02-brand-elements/illustration (dot-matrix forms, pixel dissolve); on Bruce AI content only, the gradient/bruce-ai style and glow; and, on DeepSense content only, the gradient/deepsense style; and the pixel and line visual system in every format, under its own guideline (grid-style): glow backdrop images, thin complete frames, solid square pixels; a dot texture only where its exact-replica cover, dashboard or closing pages have one. Glow is allowed only on Bruce AI content (for example a glowing Bruce AI product visual or heading, with the Bruce AI gradient); never on any other content, and the DeepSense gradient carries no glow.",
+      "rule": "No AI slop: nothing may look generic or machine-made. Gradients come only from the design system's gradient styles: gradient/brand on backgrounds and cards, and gradient/accent on small accent shapes and bars, in any format; never any other gradient, a gradient on text, or mesh, blob and aurora backgrounds. Never use neon, glassmorphism, backdrop blur, shadow or blur glows or any shadow other than the Elevation tokens; decorative filler that carries no information (abstract blobs, orbs, sparkles, floating shapes, dot grids, dot textures, squiggles, scattered background icons); AI cliches in imagery or icons (glowing brains, circuit boards, robot hands, holograms, glowing network meshes, a sparkle or rocket to signal AI or a launch); text effects (gradient, outlined, shadowed or glowing text); or a coloured stripe down one side of a card or callout. Avoid template layouts: the same icon, title and text card repeated section after section, or every section centred. Every element carries content or structure; when in doubt, leave it out. For writing, follow the AI-sounding writing list in the voice guideline. Exceptions: the design elements in 02-brand-elements/design-elements, each only on its own background; the two illustration styles in 02-brand-elements/illustration (dot-matrix forms, pixel dissolve); on Bruce AI content only, the gradient/bruce-ai style and glow; and, on DeepSense content only, the gradient/deepsense style; and the pixel and line visual system in every format, under its own guideline (grid-style): glow backdrop images, thin complete frames, solid square pixels; a dot texture only where its exact-replica cover, dashboard or closing pages have one. A glow is allowed in any format only as one of the defined design-system gradient styles (gradient/brand, gradient/accent, and gradient/bruce-ai or gradient/deepsense on their own content), for example a bloom entering from a side; it is never drawn with blur, a shadow, an off-system colour or any other gradient. Shadow and blur glows (text-shadow, drop-shadow, centred box-shadow) stay allowed on Bruce AI content only.",
       "check": {
         "type": "pattern-ban",
         "never": [
           "gradient that is not a design system gradient style",
           "gradient on text",
           "mesh, blob or aurora background",
-          "glow or neon",
+          "neon, or a glow that is not a defined design-system gradient (blur, shadow or off-system colour)",
           "glassmorphism or backdrop blur",
           "shadow other than an Elevation token",
           "decorative filler with no information (blobs, orbs, sparkles, floating shapes, dot grids, squiggles, scattered background icons)",
@@ -626,15 +626,82 @@
         "exceptions": [
           "design elements (02-brand-elements/design-elements), each only on its backgrounds: dot-particle form on dark or brand, light streak on brand, dot wave on dark, light or brand",
           "illustration styles (02-brand-elements/illustration): dot-matrix forms on brand, pixel dissolve on light",
-          "gradient/bruce-ai and glow on Bruce AI content only",
+          "gradient/bruce-ai and shadow or blur glow on Bruce AI content only",
           "gradient/deepsense on DeepSense content only",
           "gradient/brand on backgrounds and cards and gradient/accent on small accent shapes and bars, in any format",
-          "pixel and line visual system (guidelines:grid-style), in every format: its backdrop images, thin complete frames and solid square pixels, and the exact-replica cover, dashboard and closing pages"
+          "pixel and line visual system (guidelines:grid-style), in every format: its backdrop images, thin complete frames and solid square pixels, and the exact-replica cover, dashboard and closing pages",
+          "a glow made of a defined gradient style (gradient/brand, gradient/accent) in any format"
         ]
       },
       "severity": "error",
       "locked": true,
       "source": "Brand team decision 2026-10-21 (no-ai-slop); exceptions approved by the brand team 2026-10-23 (design-elements, gradients-where-allowed); illustration styles added 2026-10-26; dot-particle form on brand 2026-10-28; gradient/deepsense on DeepSense content approved 2026-11-20; gradient/brand and gradient/accent in any format 2026-12-14 (brand-gradients); grid style trial 2026-12-14 (grid-style-trial), the visual system for every asset 2026-12-14 (pixel-line-visual-system)"
+    },
+    {
+      "id": "design.no-dot-texture",
+      "category": "design",
+      "rule": "No dot, square or line texture drawn as a CSS background pattern, mask or SVG pattern, in any format. Replica pictures and the photo scan are baked images.",
+      "severity": "error",
+      "locked": true,
+      "check": {
+        "type": "dot-texture"
+      },
+      "source": "Brand team feedback 2026-12-16 (check_design made strong)"
+    },
+    {
+      "id": "design.no-notched-cards",
+      "category": "design",
+      "rule": "A card has no notch cut into its edge. The notched card exists only in the exact insight replicas.",
+      "severity": "error",
+      "locked": false,
+      "check": {
+        "type": "notched-card"
+      },
+      "source": "Brand team feedback 2026-12-16 (check_design made strong)"
+    },
+    {
+      "id": "design.pixels-impact-only",
+      "category": "design",
+      "rule": "In a deck, pixel squares appear only on impact slides (cover, section break, closing, a single big statement or number), never on content, data, screenshot or diagram slides.",
+      "severity": "error",
+      "locked": false,
+      "check": {
+        "type": "pixels-impact-only"
+      },
+      "source": "Brand team feedback 2026-12-16 (check_design made strong)"
+    },
+    {
+      "id": "deck.min-text-size",
+      "category": "deck",
+      "rule": "In a deck, no text is smaller than 12px. The 12px minimum is for decks only; every other format keeps its own size rules.",
+      "severity": "error",
+      "locked": false,
+      "check": {
+        "type": "min-size"
+      },
+      "source": "Brand team feedback 2026-12-16 (check_design made strong)"
+    },
+    {
+      "id": "newsletter.table-layout",
+      "category": "newsletter",
+      "rule": "A newsletter is built with tables and inline styles: no flex, grid, absolute or fixed position, or float.",
+      "severity": "error",
+      "locked": false,
+      "check": {
+        "type": "table-layout"
+      },
+      "source": "Brand team feedback 2026-12-16 (check_design made strong)"
+    },
+    {
+      "id": "newsletter.dot-wave-footer",
+      "category": "newsletter",
+      "rule": "The dot wave is never in the newsletter footer; it sits in the closing section at about 40% opacity.",
+      "severity": "error",
+      "locked": false,
+      "check": {
+        "type": "dot-wave-footer"
+      },
+      "source": "Brand team feedback 2026-12-16 (check_design made strong)"
     }
   ]
 }

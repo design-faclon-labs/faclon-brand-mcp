@@ -23,7 +23,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 1. **Think like sales.** Who is the buyer, where are they in the pipeline and what should they do after seeing the post? Design so the post moves them one step. The user's words stay as they are.
 2. **Load the rules and the files.**
    - `get_brand_guidelines(section: "rules", format_profile: "social")`, then `get_tokens()` (including category "gradient" for Bruce AI posts) and `get_brand_guidelines(section: "components", format_profile: "social")`.
-   - `get_brand_guidelines(section: "templates", format_profile: "social")`: the brand team's posts and carousel slides, the look to aim for.
+   - `get_brand_guidelines(section: "templates", format_profile: "social")`: the brand team's posts and carousel slides, the look to aim for, plus a section of reference layouts (charts, tables, chat card, timeline, covers, closings). Those are references, not fixed end layouts: recombine their blocks into new layouts that fit the content.
    - `get_brand_guidelines(section: "assets", asset_category: "logos")` for the logo files and `(asset_category: "design-elements")` for the design elements. Each entry has a `url`; place it as an `<img>`.
 3. **Plan.** One message per post or slide. For each slide, name the shape of its content and the form you will draw it in (`content_forms` in the profile), pick the template whose layout fits, and pick its theme:
    - numbers or a result: one big number with a visual of the change (bars, a line settling into a band, a gauge), or stat tiles for several;
@@ -58,7 +58,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 
 - Every post combines colours; never a single colour. Brand blue with the neutrals and an accent highlight, all from tokens.
 - Big numbers in Regular so they stay easy on the eye; Bold only when the user asks.
-- **Bruce AI posts** use the Bruce AI gradient (`--gradient-bruce-ai`), for example on the heading or a highlight. No other post uses it. Bruce AI posts may also use glow (for example on the product visual); no other post does.
+- **Bruce AI posts** use the Bruce AI gradient (`--gradient-bruce-ai`), for example on the heading or a highlight. No other post uses it. Bruce AI posts may also use a shadow or blur glow (for example on the product visual); no other post does. Any post may use a glow made of a defined gradient style (gradient/brand or gradient/accent, for example a bloom from a side); a glow in any other colour or made with blur or a shadow is never allowed.
 - **Design elements** make a post read as Faclon Labs: use them on any slide whose background allows them, not only the cover and closing. The dot-particle form on dark or brand, the light streak only on brand, the dot wave on dark, light or brand. Text never sits on the dots. They are exempt from the no-AI-slop rule; nothing else is.
 - Every slide is drawn in its content form (step 3): big numbers with a visual, icon flows, stat tiles, bars, splits, not paragraphs, lists or rows of text cards. Avoid text-heavy posts: if the content is long, tell the user and offer options (a carousel, a shorter visual with detail in the post text).
 - Fill the slide with content, not empty space: size cards to their content and never stretch them or pin short cards to the bottom; if a slide looks empty, raise the type a role or grow the visual. Labels and their text share a line or first baseline; left edges line up.
@@ -90,5 +90,5 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - [ ] Text between 10px and 72px, in the set styles; colours are tokens; the post is not a single colour.
 - [ ] Gradients only from the design system: brand and accent on backgrounds, cards and accent shapes, Bruce AI gradient only on Bruce AI content; design elements only on their backgrounds.
 - [ ] The user's text is unchanged; nothing was added.
-- [ ] No glows (except on Bruce AI posts), AI cliches or repeated template layouts.
+- [ ] Glows only as a defined design-system gradient (blur or shadow glows only on Bruce AI posts), AI cliches or repeated template layouts.
 - [ ] HTML at 540px, ready for 2x export.

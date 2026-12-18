@@ -9,7 +9,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 ## When to use it
 
 - The user asks for a 2-pager, one-pager, datasheet, whitepaper, proposal, report or any printable A4 document.
-- Not for forms or one-off A4 layouts (unique A4, not set up yet), slides (decks) or email (newsletters).
+- Case studies are an A4 document variant and follow this skill. Not for forms or one-off A4 layouts (unique A4, out of scope for now), slides (decks) or email (newsletters).
 
 ## What the user gives
 
@@ -22,6 +22,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 1. **Think like sales.** Who reads this, where are they in the pipeline and what should they do next? Put the outcome first and make the proof easy to find. The user's words stay as they are.
 2. **Load the rules.** `get_brand_guidelines(section: "rules", format_profile: "document")`, then `get_tokens(format: "document")` and `get_brand_guidelines(section: "components", format_profile: "document")`.
 3. **Plan the pages.** Sections, what leads, which content becomes cards, stats, charts, tables or images. Draw each section in the form its content has: numbers as a stat layout or a chart, steps as a flow or a staircase, stages as a funnel, a cycle as a flywheel, never paragraphs or a grid of text cards for them. For numbers, steps, stages, cycles and systems, look at `get_brand_guidelines(section: "data-viz")`: reference layouts (stat layouts, charts, a funnel, a flywheel, a staircase of steps, plant drawings) that show the kinds of design you can build and how to place the number, caption, labels and source. They are references, not fixed layouts: build designs like them, adapted to the content and the space.
+   For layout ideas, `get_brand_guidelines(section: "templates", format_profile: "document")` returns reference pages (cover, stats and levers, process steps, comparison table, case study, logo wall, diagrams, brochure panels). They are references, not fixed end layouts: recombine and adapt their blocks to the content, and take layout and rhythm only, never their text, numbers or logos.
 4. **Design** on the grid with the components and text styles below. Flow the content across pages with the page-break rules.
 5. **Check.** Run `check_design(html, format_profile: "document")` on the finished HTML, fix every error and run it again; flag warnings about the user's words to the user instead of changing them. Then go through the checklist at the end, which covers what the tool cannot see (layout, spacing, hierarchy, overflow).
 6. **Deliver** one HTML file, named `<topic>_document_faclon_<YYYY-MM-DD>.html` (see section "export"), in the chat only, plus a note of anything flagged.
@@ -41,6 +42,7 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 
 - **2-pager:** exactly two pages. If the content flows past two pages, do not cut or squeeze it: highlight it to the user and offer options.
 - Cards are built on Card base, at most 3 in a row. Corner radius/default (4px) on every card; when the document's cards are large, radius/2xl (10px) may be used instead, chosen once and kept for every card in the document. The radius never changes with a card's width. Nest with container/secondary, then container/tertiary.
+- Design elements, the dot wave in particular, may go on any page whose background allows them: along the bottom edge of a page, below the message and above or beside the footer, with no text on the dots (section "design-elements").
 - Images at most 722px wide, with alt text in HTML.
 - Never edit the user's content. Highlight, suggest, and change nothing until the user approves.
 - No AI slop and no template layouts.
@@ -61,5 +63,5 @@ Claude, or any AI tool or platform using this skill, acts as a senior designer o
 - [ ] No card, table row, captioned image or heading is split across pages; nothing below 1045px.
 - [ ] Every value is a token.
 - [ ] At most 3 cards in a row; images at most 722px wide, with alt text.
-- [ ] Gradients only gradient/brand and gradient/accent (plus Bruce AI's on Bruce AI content and DeepSense's on DeepSense content), no gradient text, no glows (except on Bruce AI content), no AI cliches or repeated template layouts.
+- [ ] Gradients only gradient/brand and gradient/accent (plus Bruce AI's on Bruce AI content and DeepSense's on DeepSense content), no gradient text, glows only as a defined design-system gradient (blur or shadow glows only on Bruce AI content), no AI cliches or repeated template layouts.
 - [ ] HTML delivered.

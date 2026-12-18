@@ -107,9 +107,9 @@ test("HTTP: /assets serves listed files and nothing outside the asset folder", a
 
 test("templates: deck, architecture and social, each with real thumbnails and layout notes", async () => {
   const overview = getTemplates();
-  assert.deepEqual(overview.outcomes.map((o) => o.format_profile).sort(), ["architecture", "deck", "social"]);
+  assert.deepEqual(overview.outcomes.map((o) => o.format_profile).sort(), ["architecture", "deck", "document", "newsletter", "social"]);
   const counts = Object.fromEntries(overview.outcomes.map((o) => [o.format_profile, o.count]));
-  assert.deepEqual(counts, { deck: 17, architecture: 6, social: 8 });
+  assert.deepEqual(counts, { deck: 23, architecture: 6, social: 46, document: 20, newsletter: 12 });
   for (const { format_profile, outcome } of overview.outcomes) {
     const t = getTemplates({ format_profile });
     assert.match(t.use, /Never copy their text, numbers/);
@@ -120,7 +120,7 @@ test("templates: deck, architecture and social, each with real thumbnails and la
       assert.equal(x.thumbnail_url, `${ASSET_BASE_URL}/templates/${outcome}/${x.thumbnail}`);
     }
   }
-  assert.throws(() => getTemplates({ format_profile: "document" }), { code: "NO_TEMPLATES" });
+  assert.throws(() => getTemplates({ format_profile: "images" }), { code: "NO_TEMPLATES" });
   assert.equal(getBrandGuidelines({ section: "templates", format_profile: "architecture" }).sections[0].templates.at(-1).name, "Camera-based vision system");
   const server = app.listen(0);
   try {

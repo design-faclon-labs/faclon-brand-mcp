@@ -55,7 +55,23 @@ Every page shows the language; none is left plain. Inside that, keep it quiet.
 - On an impact page, a large empty area may take large pixels: one solid square about 60px on a 1920px canvas, with up to four smaller, fainter ones near it.
 - At most one group of pixel decoration per page, in one place.
 - Never put pixels or lines behind text, numbers, charts, diagrams, logos or faces.
-- No dot texture and no random square pattern anywhere, replicas included: no field of tiny dots or squares on a background or surface. Outside the exact replicas, no dot or dither effect on a photo or screenshot either. Some template thumbnails still show these; never copy them.
+- No dot texture and no random square pattern anywhere, replicas included: no field of tiny dots or squares on a background or surface. Outside the exact replicas and the photo scan, no dot or dither effect on a photo or screenshot either. Some template thumbnails still show these; never copy them.
+
+## Photo scan (line and pixel on a photo)
+
+Added 2026-12-16 from the brand team's newsletter and story references (Figma Newsletters page, Section 6: the desktop newsletter hero and the 1080 x 1920 cement expo story). It is the line and pixel language drawn on a photo: the photo stays in black and white, one part of it is "read" in the brand colour, and thin lines with small square nodes mark that part. It is the one place a pixel texture may touch a photo.
+
+Images: %GRIDSTYLE_URL%/images/photo-scan-newsletter.png (the hero crop) and %GRIDSTYLE_URL%/images/photo-scan-story.png (a story: green scan, lines closing the cells, one node at the crossing). Take the construction, never their photos or colours; build every colour from the tokens.
+
+| Layer | What it is |
+| --- | --- |
+| Photo | The user's own photo, monochrome (a grey tone), in a frame with rounded corners where the layout uses cards |
+| Scan block | A rectangle cut out of the same photo (about a fifth of the photo's width, taller than wide, away from faces), filled with one brand colour as a duotone (brand/500 on light and brand surfaces, accent on dark) plus a fine halftone of the same colour and a darker depth layer. One block per photo |
+| Lines | One horizontal and one vertical 1px line, white at about 50% on the photo. Each runs from one edge of the photo to the opposite edge and sits on an edge of the block (the horizontal on its bottom edge, the vertical on its right edge), so they cross exactly at the block's corner. No short leader lines, no line that ends inside the photo |
+| Nodes | Small solid squares (about 6px on a 600px newsletter, 8px elsewhere) in white, only on the block's corners (one of them is where the lines cross). No ring markers and no square floating on the photo |
+| Export | The finished picture is one flat image (newsletter: PNG at 2x, 1080 x 600, a brand fallback colour behind it); it is never built from CSS lines or absolute positions in an email |
+
+Rules: only on a photo the user gave (never the placeholder as a customer's plant); never over a face or text; at most one scan block and one pair of lines per photo; no other dot or dither effect on a photo. The scan may be used in a newsletter hero, a social post or story, a deck photo slide and an A4 cover.
 
 ## Lines
 
@@ -111,7 +127,7 @@ The notched card (a tab cut into its bottom edge) belongs to the exact insight r
 | Deck | Cover, closing and dashboard replicas; the section ready slide for section breaks and Q&A; the content ready slide's frame on every other slide, with UI cards; pixels only on the impact slides |
 | Social post | The frame on every post and carousel slide, pixels on the cover and impact slides only, a backdrop or a flat brand or dark surface on covers, UI cards. Text roles keep the social sizes |
 | Document (A4) | A backdrop band on the cover; on every page a frame in the margin; pixels on the cover only; UI cards. Keep print contrast |
-| Newsletter | A backdrop with pixels as the header image, and pixel squares inside that image only. No CSS lines or absolute positioning in the email |
+| Newsletter | A backdrop with pixels as the header image, or a photo with the photo scan as the hero image (one flat image); pixel squares inside that image only. No CSS lines or absolute positioning in the email |
 | Architecture | The frame in the canvas margin, outside the diagram, and no pixels. No backdrop, nothing behind or inside the diagram; diagram colours, shapes and the outcome file stay as the architecture rules say |
 
 ## Templates

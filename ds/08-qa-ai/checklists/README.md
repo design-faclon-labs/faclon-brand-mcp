@@ -10,7 +10,7 @@ Each outcome's checklist is the "Checklist before delivery" at the end of its sk
 | Architectures | `07-skills/architectures/SKILL.md` |
 | Social media | `07-skills/social-media/SKILL.md` |
 
-Images, unique A4 and case studies have no skill yet, so no checklist.
+Images and unique A4 forms are out of scope for now, so no checklist. Case studies are an A4 document variant and use the A4 documents checklist.
 
 ## For every outcome
 

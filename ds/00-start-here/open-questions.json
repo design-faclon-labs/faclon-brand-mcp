@@ -669,6 +669,11 @@
       "id": "ui-cards-not-notched",
       "decision": "Cards on any page that is not an exact replica are UI cards (Card base), with no notch; the notched card is for the exact insight replicas only. The section break ready slide follows the page breaker reference geometry. Replaces 'notched cards for cards' in visual-language-everywhere.",
       "decided_on": "2026-12-14"
+    },
+    {
+      "id": "neutral-greys",
+      "decision": "The neutral scale (neutral-light/100 to 1300) and base/black are true neutral greys, not blue-tinted slate. Values keep the luminance of the old ones, so contrast ratios do not change. Every semantic and secondary colour that aliases them follows automatically. Brand blue and the other hues are not neutrals and stay as they are.",
+      "decided_on": "2026-12-16"
     }
   ],
   "figma_updates_needed": [],

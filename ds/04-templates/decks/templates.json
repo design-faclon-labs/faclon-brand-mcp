@@ -3,7 +3,7 @@
   "format_profile": "deck",
   "use": "Covers, section breaks, Q&A, dashboards and closings are not here: take them from section grid-style (its ready slides). These templates show the layout of content slides only, never their look: build each on the grid-style content ready slide, with its frame and UI cards, and pixel squares only on an impact slide. Take layout, composition, hierarchy and rhythm only. Never copy their text, numbers, claims or logos.",
   "source": "Figma Design MCP, the Template frame on the outcome's page",
-  "updated": "2026-10-27",
+  "updated": "2026-12-16",
   "sections": [
     {
       "name": "Content slides",
@@ -230,6 +230,84 @@
             432
           ],
           "figma_node": "3209:5426"
+        }
+      ]
+    },
+    {
+      "name": "New design language (photo scan, gradient, translucent cards, dot wave)",
+      "use": "These are reference layouts, not fixed end layouts. Take the structure, hierarchy and rhythm, then design new slides from them. Never copy their text, numbers, claims, logos or photo; content comes from the user. Build every value from the design system. The photo is a placeholder for the user's own photo.",
+      "templates": [
+        {
+          "id": "decks/layout-photo-scan-headline-and-three-points",
+          "name": "Photo scan · headline and three points",
+          "theme": "dark",
+          "layout": "1920 x 1080. Dark slide: section label top left, white logo top right; a two-line headline with its second part in green and three numbered points (accent numbers) on the left; on the right a photo with the photo scan (monochrome photo, one brand-colour block, edge-to-edge 1px lines, square nodes on the block corners) bleeding off the right edge. No dot wave: the photo is the impact.",
+          "thumbnail": "thumbnails/layout-photo-scan-headline-and-three-points.png",
+          "thumbnail_size": [
+            1024,
+            576
+          ],
+          "figma_node": "3848:61724"
+        },
+        {
+          "id": "decks/layout-photo-scan-headline-and-two-stat-cards",
+          "name": "Photo scan · headline and two stat cards",
+          "theme": "light",
+          "layout": "1920 x 1080. Light slide: the photo with the photo scan bleeds off the left edge; on the right a section label, a headline with its second part in brand blue and two UI stat cards (big figure in brand blue, a short label) on Card base. Blue logo top right.",
+          "thumbnail": "thumbnails/layout-photo-scan-headline-and-two-stat-cards.png",
+          "thumbnail_size": [
+            1024,
+            576
+          ],
+          "figma_node": "3848:61758"
+        },
+        {
+          "id": "decks/layout-big-statement-on-brand-gradient-with-dot-wave",
+          "name": "Big statement on brand gradient · dot wave",
+          "theme": "brand",
+          "layout": "1920 x 1080. Impact slide on the gradient/brand fill: one big statement (Display XL) with its key part in green, a section label and white logo; the dot wave at the bottom edge at about 40% opacity, densest at the bottom. Nothing else.",
+          "thumbnail": "thumbnails/layout-big-statement-on-brand-gradient-with-dot-wave.png",
+          "thumbnail_size": [
+            1024,
+            576
+          ],
+          "figma_node": "3848:61792"
+        },
+        {
+          "id": "decks/layout-three-stats-with-dot-wave",
+          "name": "Three stats · dot wave",
+          "theme": "light",
+          "layout": "1920 x 1080. Light slide: label, headline with its second part in blue, and a row of three UI stat cards (large figure in brand blue, a one or two line label); the dot wave rises from the bottom right edge behind the cards' row, never over text.",
+          "thumbnail": "thumbnails/layout-three-stats-with-dot-wave.png",
+          "thumbnail_size": [
+            1024,
+            576
+          ],
+          "figma_node": "3848:61809"
+        },
+        {
+          "id": "decks/layout-numbered-translucent-cards-with-dot-wave",
+          "name": "Numbered translucent cards · dot wave",
+          "theme": "dark",
+          "layout": "1920 x 1080. Dark slide: label, headline with its second part in green and three stacked numbered cards (accent number, title, one line), translucent (container/elevated at 9% with a 1px inverse border at 24%), never solid. The dot wave at the bottom right edge behind them.",
+          "thumbnail": "thumbnails/layout-numbered-translucent-cards-with-dot-wave.png",
+          "thumbnail_size": [
+            1024,
+            576
+          ],
+          "figma_node": "3848:61835"
+        },
+        {
+          "id": "decks/layout-closing-statement-with-dot-wave",
+          "name": "Closing statement · call to action and dot wave",
+          "theme": "brand",
+          "layout": "1920 x 1080. Closing slide on the gradient/brand fill: a large closing statement with its key part in green, one white button with a call to action, white logo, and the dot wave at the bottom edge at about 40% opacity.",
+          "thumbnail": "thumbnails/layout-closing-statement-with-dot-wave.png",
+          "thumbnail_size": [
+            1024,
+            576
+          ],
+          "figma_node": "3848:61867"
         }
       ]
     }

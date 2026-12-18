@@ -19,7 +19,7 @@
     },
     {
       "id": "no-ai-slop",
-      "text": "Never make it look generic or machine-made: no gradients outside the design system, no gradient text, no glows, neon, glass or blur effects, decorative filler (blobs, orbs, sparkles, floating shapes), AI cliche imagery or icons (glowing brains, circuits, robot hands, sparkles or rockets for AI), text effects, or a coloured stripe down one side of a card. gradient/brand may fill backgrounds and cards, and gradient/accent small accent shapes and bars. Exceptions: Bruce AI content may use the Bruce AI gradient and glow; DeepSense content may use the DeepSense gradient.",
+      "text": "Never make it look generic or machine-made: no gradients outside the design system, no gradient text, no neon, glass, blur effects or shadow glows (a glow is allowed only as one of the defined design-system gradients, for example gradient/brand blooming from a side, never drawn with blur, a shadow or another colour), decorative filler (blobs, orbs, sparkles, floating shapes), AI cliche imagery or icons (glowing brains, circuits, robot hands, sparkles or rockets for AI), text effects, or a coloured stripe down one side of a card. gradient/brand may fill backgrounds and cards, and gradient/accent small accent shapes and bars. Exceptions: Bruce AI content may use the Bruce AI gradient and glow; DeepSense content may use the DeepSense gradient.",
       "basis": [
         "rule:design.no-ai-slop"
       ]
@@ -82,6 +82,13 @@
       "basis": [
         "decision:product-slides-light-with-mockup",
         "profile:product_slides.mockup_placeholder"
+      ]
+    },
+    {
+      "id": "min-text-12",
+      "text": "No text below 12px in a deck (this minimum is for decks only; other formats keep their own size rules). If the content does not fit at 12px, tell the user and offer options; never shrink or cut it.",
+      "basis": [
+        "rule:deck.min-text-size"
       ]
     }
   ],
