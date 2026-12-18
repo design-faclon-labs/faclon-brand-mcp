@@ -66,7 +66,7 @@
     },
     {
       "id": "no-ai-slop",
-      "text": "Never make it look generic or machine-made: no gradients outside the design system, no gradient text, no glows, neon, glass or blur effects, decorative filler (blobs, orbs, sparkles, floating shapes), AI cliche imagery or icons (glowing brains, circuits, robot hands, sparkles or rockets for AI), text effects, or a coloured stripe down one side of a card. gradient/brand may fill backgrounds and cards, and gradient/accent small accent shapes and bars. Exceptions: the design elements, each on its own background, and the Bruce AI gradient and glow on Bruce AI content.",
+      "text": "Never make it look generic or machine-made: no gradients outside the design system, no gradient text, no neon, glass, blur effects or shadow glows (a glow is allowed only as one of the defined design-system gradients, for example gradient/brand blooming from a side, never drawn with blur, a shadow or another colour), decorative filler (blobs, orbs, sparkles, floating shapes), AI cliche imagery or icons (glowing brains, circuits, robot hands, sparkles or rockets for AI), text effects, or a coloured stripe down one side of a card. gradient/brand may fill backgrounds and cards, and gradient/accent small accent shapes and bars. Exceptions: the design elements, each on its own background, and the Bruce AI gradient and glow on Bruce AI content.",
       "basis": [
         "rule:design.no-ai-slop"
       ]

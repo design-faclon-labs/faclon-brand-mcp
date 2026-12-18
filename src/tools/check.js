@@ -84,7 +84,7 @@ function readHtml(html) {
   // One entry per CSS rule or inline style, so a size and a family set together can be read together.
   const blocks = [...styleBlocks.map((b) => b.replace(/\/\*[\s\S]*?\*\//g, "")).flatMap((b) => [...b.matchAll(/[^{}]+\{([^{}]*)\}/g)].map((m) => m[1])), ...inline]
     .map((body) => [...body.matchAll(/([a-z-]+)\s*:\s*([^;{}]+)/gi)].map((m) => ({ prop: m[1].toLowerCase(), value: m[2].trim() })));
-  return { decls, blocks, attrColours, text, imgs, html };
+  return { decls, blocks, attrColours, text, imgs, html, styleBlocks };
 }
 
 // ---------- the checks ----------
@@ -213,7 +213,7 @@ export function checkDesign({ html, format_profile } = {}) {
     if (d.prop === "box-shadow" && d.value !== "none" && !/var\(--shadow-/.test(d.value) && !A.shadows.has(norm(d.value)) && !(bruceContent && d.value.split(/,(?![^(]*\))/).every(centred))) shadows.push(d.value);
     for (const g of d.value.matchAll(/(?:linear|radial|conic)-gradient\((?:[^()]|\([^()]*\))*\)/gi)) if (!(norm(g[0]) in A.gradients)) gradients.push(g[0].slice(0, 80));
   }
-  add("design.no-ai-slop", "error", "Blur, glass, glow or text effects are not allowed (glow only on Bruce AI content; glass never).", effects, "Remove the effect; keep surfaces flat and text plain.");
+  add("design.no-ai-slop", "error", "Blur, glass, shadow glow or text effects are not allowed (shadow and blur glow only on Bruce AI content; glass never). A glow is allowed only as a defined design-system gradient.", effects, "Remove the effect; keep surfaces flat and text plain.");
   add("design.no-ai-slop", "error", "Shadows other than the Elevation tokens.", shadows, 'Use var(--shadow-low-raised) or another Elevation token, or no shadow.');
   add("design.no-ai-slop", "error", "Gradients other than the brand gradient styles.", gradients, 'Remove the gradient. Only the gradient tokens are allowed, where a rule allows them (get_tokens(category: "gradient")).');
   const usesBruce = tokenGradients.includes("bruce-ai") || doc.decls.some((d) => /var\(--gradient-bruce-ai\)/.test(d.value));
@@ -237,6 +237,86 @@ export function checkDesign({ html, format_profile } = {}) {
       add("design.visual-system", "warning", "The last slide is not the closing replica.",
         /\bpx-closing\b/.test(slides.at(-1).tag) ? [] : [`slide ${slides.length}`], 'If it is the closing slide, use the ready slide "statement" from section grid-style.');
     }
+  }
+
+
+  // ---------- stronger checks ----------
+  // No dot texture or pattern (every format). The photo scan is a baked picture, so CSS never draws it.
+  const patterns = [];
+  for (const b of doc.blocks) {
+    const get = (p) => b.filter((x) => x.prop === p).map((x) => x.value).join(" ");
+    const bg = `${get("background-image")} ${get("background")}`;
+    const mask = `${get("mask-image")} ${get("-webkit-mask-image")}`;
+    const smallTile = [...get("background-size").matchAll(/([\d.]+)(px|rem)/g)].some((m) => (m[2] === "rem" ? m[1] * 16 : Number(m[1])) <= 40);
+    if (/repeating-(linear|radial|conic)-gradient/i.test(bg)) patterns.push(bg.trim().slice(0, 70));
+    else if (/(radial|conic)-gradient\(/i.test(bg) && smallTile) patterns.push(`${bg.trim().slice(0, 50)} / ${get("background-size")}`);
+    else if (/url\(/i.test(bg) && (/(dot|halftone|noise|grain|texture|pattern)/i.test(bg) || (smallTile && !/no-repeat/i.test(`${bg} ${get("background-repeat")}`)))) patterns.push(bg.trim().slice(0, 70));
+    if (/radial-gradient|url\(/i.test(mask)) patterns.push(`mask: ${mask.trim().slice(0, 60)}`);
+  }
+  if (/<pattern\b[\s\S]*?<(circle|rect|path)\b/i.test(html)) patterns.push("<pattern> (svg)");
+  add("design.no-dot-texture", "error", "A dot, square or line texture is drawn as a background pattern.", patterns,
+    "Remove it. No dot texture or random square pattern anywhere (the exact replica pictures and the photo scan image are baked pictures, not CSS).");
+
+  // The notched card belongs to the exact insight replicas only.
+  const styleText = doc.styleBlocks.join("\n");
+  const notched = [];
+  for (const m of html.matchAll(/\bclass\s*=\s*["']([^"']*notch[^"']*)["']/gi)) notched.push(`class="${m[1]}"`);
+  for (const m of styleText.matchAll(/\.([a-z0-9_-]*notch[a-z0-9_-]*)\s*[{,:]/gi)) notched.push(`.${m[1]}`);
+  if (!/\bpx-insight\b/.test(html)) {
+    add("design.no-notched-cards", "error", "A notched card (a tab cut into its bottom edge) outside an exact insight replica.", notched,
+      "Build a UI card (component Card base): its tone's fill, a 1px border, rounded corners, no notch.");
+  }
+
+  // Deck: pixel squares only on impact slides.
+  if (profile?.id === "deck") {
+    const bad = [];
+    slidesOf(html).forEach((s, i) => {
+      if (!/\bpx-content\b/.test(s.inner) || /\bpx-content--impact\b/.test(s.inner) || REPLICA.test(s.tag)) return;
+      const squares = [...s.inner.matchAll(/<[a-z]+\b[^>]*\sstyle\s*=\s*"([^"]*)"[^>]*>/gi)].filter((m) => {
+        const st = m[1];
+        const w = px(st.match(/(?:^|;)\s*width\s*:\s*([\d.]+px)/i)?.[1] ?? ""), h = px(st.match(/(?:^|;)\s*height\s*:\s*([\d.]+px)/i)?.[1] ?? "");
+        return w && h && w === h && w >= 8 && w <= 200 && /position\s*:\s*absolute/i.test(st) && /background(-color)?\s*:\s*var\(--color-(accent|background-brand|container-brand|brand)/i.test(st);
+      });
+      if (squares.length) bad.push(`slide ${i + 1}: ${squares.length} pixel square${squares.length > 1 ? "s" : ""}`);
+    });
+    for (const m of styleText.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (/\.px-frame\s+s\b/.test(m[1]) && !/px-content--impact/.test(m[1]) && /display\s*:\s*(block|inline|inline-block|flex)/.test(m[2])) { bad.push("style rule shows the pixel squares on every slide"); break; }
+    }
+    add("design.pixels-impact-only", "error", "Pixel squares on a slide that is not made to make an impact.", bad,
+      "Pixel squares only on the cover, a section break, the closing, or a slide that is one big statement or number (add px-content--impact). Remove them from content, data, screenshot and diagram slides.");
+
+    // Deck minimum text size: 12px (fixed-picture slides are exempt).
+    const small = [];
+    const sizeOf = (decl) => {
+      const m = decl.match(/(?:^|;)\s*font-size\s*:\s*([^;]+)/i) ?? decl.match(/(?:^|;)\s*font\s*:\s*(?:[a-z-]+\s+)*([\d.]+(?:px|pt|rem|em))/i);
+      if (!m) return null;
+      return px(m[1].trim().replace(/\s*!important$/i, ""));
+    };
+    for (const m of styleText.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (/ref-fixed|data-fixed/.test(m[1])) continue;
+      for (const d of m[2].split(";")) { const n = sizeOf(d); if (n != null && n < 12) small.push(`${n}px`); }
+    }
+    for (const m of html.matchAll(/<([a-z0-9]+)\b([^>]*)\sstyle\s*=\s*("([^"]*)"|'([^']*)')([^>]*)>/gi)) {
+      if (/data-fixed/.test(m[2] + m[6])) continue;
+      const n = sizeOf(m[4] ?? m[5]); if (n != null && n < 12) small.push(`${n}px`);
+    }
+    add("deck.min-text-size", "error", "Text below 12px in a deck.", small,
+      "Deck text is never smaller than 12px. If the content does not fit at 12px, tell the user and offer options (fewer words per slide, another layout); never shrink it or cut it.");
+  }
+
+  // Newsletter: an email, so table layout; no pill buttons; the dot wave is never in the footer.
+  if (profile?.id === "newsletter") {
+    const layout = doc.decls.filter((d) => (d.prop === "display" && /flex|grid/i.test(d.value)) || (d.prop === "position" && /absolute|fixed|sticky/i.test(d.value)) || d.prop === "float" && !/none/i.test(d.value))
+      .map((d) => `${d.prop}: ${d.value}`);
+    add("newsletter.table-layout", "error", "CSS layout that email clients do not support (flex, grid, absolute or fixed position, float).", layout,
+      "Build the layout with nested tables and inline styles; place lines, pixels and the dot wave inside the image, never as CSS.");
+    const pills = doc.decls.filter((d) => d.prop === "border-radius" && (/var\(--radius-(full|pill)/.test(d.value) || (px(d.value) ?? 0) >= 100)).map((d) => `border-radius: ${d.value}`);
+    add("radius.buttons", "warning", "Pill corners found. A button (CTA) uses radius/default (4px), never a pill.", pills,
+      "Use radius/default on the call to action. A pill is only for a badge or chip, never for a button.");
+    const unsub = html.search(/\{\{\s*unsubscribe\s*\}\}/);
+    const wave = [...html.matchAll(/<img\b[^>]*dot-wave[^>]*>/gi)].filter((m) => unsub >= 0 && m.index > unsub).map((m) => m[0].slice(0, 80));
+    add("newsletter.dot-wave-footer", "error", "The dot wave is placed in the footer, after the unsubscribe line.", wave,
+      "The dot wave is never in the footer: place it at the bottom of the closing section under its text and button, at about 40% opacity.");
   }
 
   // Icons: stroke, size, square, border, corners and contrast (check-icons.js).
@@ -281,7 +361,7 @@ export function checkDesign({ html, format_profile } = {}) {
     verdict: errors ? "fail" : "pass",
     summary: { errors, warnings },
     findings,
-    checked: "Colours, fonts, radius, borders, shadows, gradients and effects, image alt text, the logo, " + (iconCount ? `${iconCount} icon${iconCount > 1 ? "s" : ""} (stroke, size, square, border, corners, contrast), ` : "icons (none found), ") + "voice (dashes, exclamation marks)" + (profile?.id === "newsletter" ? ", and Brevo tags, quotes and emoji" : "") + ".",
+    checked: "Colours, fonts, radius, borders, shadows, gradients and effects, dot textures, notched cards" + (profile?.id === "deck" ? ", pixel squares on non-impact slides, the 12px text minimum" : "") + (profile?.id === "newsletter" ? ", table layout, pill buttons, the dot wave in the footer" : "") + ", image alt text, the logo, " + (iconCount ? `${iconCount} icon${iconCount > 1 ? "s" : ""} (stroke, size, square, border, corners, contrast), ` : "icons (none found), ") + "voice (dashes, exclamation marks)" + (profile?.id === "newsletter" ? ", and Brevo tags, quotes and emoji" : "") + ".",
     not_checked: "Layout, spacing, hierarchy, overflow, content changes and the format's design direction; whether each card icon is at the step for its card's width, and whether an icon names its item. Review those against the format's skill checklist.",
   };
 }

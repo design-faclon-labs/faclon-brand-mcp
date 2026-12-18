@@ -1,0 +1,177 @@
+{
+ "outcome": "newsletters",
+ "format_profile": "newsletter",
+ "use": "These are reference layouts, not fixed end layouts. Take their structure, hierarchy, rhythm and the way sections are combined, then design new emails from them: reorder, merge, split or recompose the sections to fit the user's content. Never copy their text, numbers, claims or logos; content comes from the user. Build every value from the design system tokens, text roles, components and assets; the real email is table-based HTML with inline styles (the dot wave and any banner are image placeholders with a brand fallback colour).",
+ "source": "Figma Design MCP, Newsletters page, section 'Layouts · newsletter (new design language, desktop 600 and mobile 400)'. The brand team's own newsletter references are in the Templates section of the same page.",
+ "updated": "2026-12-16",
+ "sections": [
+  {
+   "name": "Designed layouts (desktop 600 px, built in the new design language)",
+   "use": "These are reference layouts, not fixed end layouts. Take their structure, hierarchy, rhythm and the way sections are combined, then design new emails from them: reorder, merge, split or recompose the sections to fit the user's content. Never copy their text, numbers, claims or logos; content comes from the user. Build every value from the design system tokens, text roles, components and assets; the real email is table-based HTML with inline styles (the dot wave and any banner are image placeholders with a brand fallback colour).",
+   "templates": [
+    {
+     "id": "newsletters/layout-light-gradient-hero-stats-steps-comparison",
+     "name": "Light · gradient hero, stats, steps, comparison",
+     "theme": "light",
+     "layout": "Desktop 600 px, light. Centred logo; a gradient/brand hero band with a heading, subtitle and a white button; a grey band with three white stat tiles; a section of three numbered steps (green number squares, hairline dividers); a grey band with a before (dark) and now (white, brand outline) pair of cards; a brand-blue closing band with a button; the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer); a plain footer with the company and unsubscribe lines.",
+     "thumbnail": "thumbnails/layout-light-gradient-hero-stats-steps-comparison.png",
+     "thumbnail_size": [
+      369,
+      1024
+     ],
+     "figma_node": "3817:255"
+    },
+    {
+     "id": "newsletters/layout-dark-translucent-cards-impact-stats",
+     "name": "Dark · translucent cards, impact stats",
+     "theme": "dark",
+     "layout": "Desktop 600 px, dark. Centred white logo; a heading with the second part in green, a subtitle and a white button; a section of three translucent cards (about 9% fill, 24% border) each a green number, a title and a line; a business impact row of three translucent stat tiles with green figures; a brand-blue closing section with a heading and a white button; the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer); a plain footer with the company and unsubscribe lines.",
+     "thumbnail": "thumbnails/layout-dark-translucent-cards-impact-stats.png",
+     "thumbnail_size": [
+      411,
+      1024
+     ],
+     "figma_node": "3817:6358"
+    },
+    {
+     "id": "newsletters/layout-mixed-gradient-card-ui-grid-dark-impact",
+     "name": "Mixed · gradient card, UI card grid, dark impact band",
+     "theme": "light",
+     "layout": "Desktop 600 px, light with dark and brand bands. Centred logo; a heading and subtitle; one gradient/brand card holding a title, a big figure, a label and two translucent mini cards; a grey band with a 2 x 2 grid of white UI cards (green number square, title, line); a dark impact band with three translucent stat tiles; a brand-blue closing band with a button; the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer); a plain footer.",
+     "thumbnail": "thumbnails/layout-mixed-gradient-card-ui-grid-dark-impact.png",
+     "thumbnail_size": [
+      345,
+      1024
+     ],
+     "figma_node": "3818:254"
+    }
+   ]
+  },
+  {
+   "name": "Mobile layouts (400 px, built in the new design language)",
+   "use": "These are reference layouts, not fixed end layouts. Take their structure, hierarchy, rhythm and the way sections are combined, then design new emails from them: reorder, merge, split or recompose the sections to fit the user's content. Never copy their text, numbers, claims or logos; content comes from the user. Build every value from the design system tokens, text roles, components and assets; the real email is table-based HTML with inline styles (the dot wave and any banner are image placeholders with a brand fallback colour).",
+   "templates": [
+    {
+     "id": "newsletters/layout-mobile-light-gradient-hero-stats-steps-comparison",
+     "name": "Mobile · Light · gradient hero, stats, steps, comparison",
+     "theme": "light",
+     "layout": "Mobile 400 px version of the light desktop layout. Same sections stacked in one column on a 352 px content width: gradient/brand hero with a button, three full-width stat rows, three numbered steps, a before (dark) and now (white, brand outline) pair stacked, the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer), a brand-blue closing band and a plain footer.",
+     "thumbnail": "thumbnails/mobile-light-gradient-hero-stats-steps-comparison.png",
+     "thumbnail_size": [
+      231,
+      1024
+     ],
+     "figma_node": "3820:254"
+    },
+    {
+     "id": "newsletters/layout-mobile-dark-translucent-cards-impact-stats",
+     "name": "Mobile · Dark · translucent cards, impact stats",
+     "theme": "dark",
+     "layout": "Mobile 400 px version of the dark desktop layout. One column: heading with the second part in green, subtitle, white button; three translucent cards (number beside title and line) stacked; three translucent stat tiles kept in one row of three; a brand-blue closing section with a heading and a white button; the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer); a plain footer.",
+     "thumbnail": "thumbnails/mobile-dark-translucent-cards-impact-stats.png",
+     "thumbnail_size": [
+      318,
+      1024
+     ],
+     "figma_node": "3820:6357"
+    },
+    {
+     "id": "newsletters/layout-mobile-mixed-gradient-card-ui-grid-dark-impact",
+     "name": "Mobile · Mixed · gradient card, UI card grid, dark impact band",
+     "theme": "light",
+     "layout": "Mobile 400 px version of the mixed desktop layout. The gradient/brand card holds the figure and two translucent mini cards side by side; the UI card grid stays 2 x 2 on grey; the dark impact band keeps three translucent tiles in a row; brand-blue closing band; the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer); a plain footer.",
+     "thumbnail": "thumbnails/mobile-mixed-gradient-card-ui-grid-dark-impact.png",
+     "thumbnail_size": [
+      248,
+      1024
+     ],
+     "figma_node": "3820:6409"
+    }
+   ]
+  },
+  {
+   "name": "Photo scan layouts (desktop 600 px, from the Section 6 references)",
+   "use": "These are reference layouts, not fixed end layouts. Take their structure, hierarchy, rhythm and the way sections are combined, then design new emails from them: reorder, merge, split or recompose the sections to fit the user's content. Never copy their text, numbers, claims or logos; content comes from the user. Build every value from the design system tokens, text roles, components and assets; the real email is table-based HTML with inline styles (the dot wave and any banner are image placeholders with a brand fallback colour).",
+   "templates": [
+    {
+     "id": "newsletters/layout-photo-scan-hero-bento-process-bands",
+     "name": "Brand hero with photo scan · bento, process bands",
+     "theme": "brand",
+     "layout": "Desktop 600 px. Centred white logo on a gradient/brand hero: heading, subtitle, white button and the photo scan image (monochrome photo, one brand-colour block, edge-to-edge hairlines, square nodes; one flat image placeholder). A grey band with a bento: a white card, a brand-subtle card with brand outline and a tall gradient/brand card (translucent number and badge), then a full-width stat bar with a big figure and a row of progress ticks; three process rows (brand-blue band with icon box, step label and title, white text side); a dark closing band with a button; the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer); a plain footer.",
+     "thumbnail": "thumbnails/layout-photo-scan-hero-bento-process-bands.png",
+     "thumbnail_size": [
+      283,
+      1024
+     ],
+     "figma_node": "3833:210"
+    },
+    {
+     "id": "newsletters/layout-dark-photo-scan-chip-cards-proof-band",
+     "name": "Dark · photo scan, chip cards, proof band",
+     "theme": "dark",
+     "layout": "Desktop 600 px, dark. Centred white logo; heading with the second part in green, subtitle, white button and the photo scan image; three translucent cards (about 9% fill, 24% border), each with a title and text on the left and a Leads to label with two chips (green translucent when on, dashed when off) on the right; a proof band on gradient/brand with eight faint vertical hairlines, a label, a big figure and a line; a 2 x 2 grid of translucent tiles with a green check circle; a brand-blue closing section with a heading and a white button; the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer); a plain footer.",
+     "thumbnail": "thumbnails/layout-dark-photo-scan-chip-cards-proof-band.png",
+     "thumbnail_size": [
+      297,
+      1024
+     ],
+     "figma_node": "3833:6529"
+    },
+    {
+     "id": "newsletters/layout-light-proof-tiles-photo-scan-quote-why-grid",
+     "name": "Light · proof tiles, photo scan, quote, why grid",
+     "theme": "light",
+     "layout": "Desktop 600 px, light. Centred blue logo; heading with a brand-blue part, subtitle and a brand button; a brand-subtle band with a 2 x 2 grid of white proof tiles (label, figure, unit, line) and a one-line takeaway; a section with the photo scan image and a caption; a quote card (brand-subtle fill, brand outline); a 2 x 2 grid of white cards with a check circle, title and line; a gradient/brand closing band with a white button; the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer); a plain footer.",
+     "thumbnail": "thumbnails/layout-light-proof-tiles-photo-scan-quote-why-grid.png",
+     "thumbnail_size": [
+      263,
+      1024
+     ],
+     "figma_node": "3834:106"
+    }
+   ]
+  },
+  {
+   "name": "Photo scan layouts, mobile (400 px, a stack of UI cards)",
+   "use": "These are reference layouts, not fixed end layouts. Take their structure, hierarchy, rhythm and the way sections are combined, then design new emails from them: reorder, merge, split or recompose the sections to fit the user's content. Never copy their text, numbers, claims or logos; content comes from the user. Build every value from the design system tokens, text roles, components and assets; the real email is table-based HTML with inline styles (the dot wave and any banner are image placeholders with a brand fallback colour).",
+   "templates": [
+    {
+     "id": "newsletters/layout-mobile-photo-scan-hero-bento-process-bands",
+     "name": "Mobile · Brand hero with photo scan · bento, process bands",
+     "theme": "brand",
+     "layout": "Mobile 400 px version. One column of stacked UI cards on a 352 px content width: gradient/brand hero with the photo scan image; the bento as a stack (white card, brand-subtle card, gradient card, stat bar with ticks); three process cards with the brand-blue band on the left; dark closing band; the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer); a plain footer.",
+     "thumbnail": "thumbnails/mobile-photo-scan-hero-bento-process-bands.png",
+     "thumbnail_size": [
+      200,
+      1024
+     ],
+     "figma_node": "3835:106"
+    },
+    {
+     "id": "newsletters/layout-mobile-dark-photo-scan-chip-cards-proof-band",
+     "name": "Mobile · Dark · photo scan, chip cards, proof band",
+     "theme": "dark",
+     "layout": "Mobile 400 px version. Stacked translucent cards: each card's Leads to chips drop under the text; the gradient proof band holds label, figure and line stacked; the 2 x 2 tiles become four one-line translucent rows with a check circle; brand-blue closing section with a heading and a white button; the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer); a plain footer.",
+     "thumbnail": "thumbnails/mobile-dark-photo-scan-chip-cards-proof-band.png",
+     "thumbnail_size": [
+      194,
+      1024
+     ],
+     "figma_node": "3835:6391"
+    },
+    {
+     "id": "newsletters/layout-mobile-light-proof-tiles-photo-scan-quote-why-grid",
+     "name": "Mobile · Light · proof tiles, photo scan, quote, why grid",
+     "theme": "light",
+     "layout": "Mobile 400 px version. The proof tiles become four stacked rows (figure left, label and line right) with the takeaway; the photo scan image full width with a caption; the quote card; the why grid as four stacked rows with a check circle; gradient/brand closing band; the dark dot wave, turned so the dots are densest at the bottom edge, inside the closing section (a gradient/brand band), under its button, at reduced opacity (about 40%) so it stays quiet (never in the footer); a plain footer.",
+     "thumbnail": "thumbnails/mobile-light-proof-tiles-photo-scan-quote-why-grid.png",
+     "thumbnail_size": [
+      178,
+      1024
+     ],
+     "figma_node": "3835:6614"
+    }
+   ]
+  }
+ ]
+}

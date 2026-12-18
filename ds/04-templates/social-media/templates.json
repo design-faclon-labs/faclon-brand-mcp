@@ -1,117 +1,591 @@
 {
-  "outcome": "social-media",
-  "format_profile": "social",
-  "use": "Templates show layout, composition, hierarchy and rhythm only. Never copy their text, numbers, claims, client names or logos: content comes from the user. Their colours, fonts and sizes need not match the design system; build every output with design-system tokens, text roles, components and assets. Pick the template whose structure fits the user's content, then adapt it.",
-  "source": "Figma Design MCP, the Template frame on the outcome's page",
-  "updated": "2026-10-27",
-  "sections": [
+ "outcome": "social-media",
+ "format_profile": "social",
+ "use": "Templates show layout, composition, hierarchy and rhythm only. Never copy their text, numbers, claims, client names or logos: content comes from the user. Their colours, fonts and sizes need not match the design system; build every output with design-system tokens, text roles, components and assets. Pick the template whose structure fits the user's content, then adapt it.",
+ "source": "Figma Design MCP, the Template frame on the outcome's page. The 18 exact replicas of the brand team's social references (figma_node 3804:…) are on the Figma Playground page; the originals are on the Social media page, sections reference and reference 2.",
+ "updated": "2026-12-16",
+ "sections": [
+  {
+   "name": "Posts",
+   "use": "Single posts, square and portrait together. For layout and feel only; every post uses the design system.",
+   "templates": [
     {
-      "name": "Posts",
-      "use": "Single posts, square and portrait together. For layout and feel only; every post uses the design system.",
-      "templates": [
-        {
-          "id": "social-media/case-study-cover-photo",
-          "name": "Case study cover · photo",
-          "theme": "dark",
-          "layout": "Portrait 4:5. A plant photo full bleed under a dark overlay; an eyebrow tag and logo at the top; a large headline with the second part in the accent colour; a translucent box with a one-line summary; a 'swipe' CTA pill bottom-right.",
-          "thumbnail": "thumbnails/case-study-cover-photo.png",
-          "thumbnail_size": [
-            768,
-            936
-          ],
-          "figma_node": "3210:11253"
-        },
-        {
-          "id": "social-media/step-big-stat-with-icon-flow",
-          "name": "Step · big stat with icon flow",
-          "theme": "brand",
-          "layout": "Portrait 4:5. Step eyebrow and logo at the top; a giant stat with a two-line label; a row of icons converging into one pill (the flow); a dark caption box at the bottom.",
-          "thumbnail": "thumbnails/step-big-stat-with-icon-flow.png",
-          "thumbnail_size": [
-            768,
-            936
-          ],
-          "figma_node": "3210:11281"
-        },
-        {
-          "id": "social-media/step-before-and-after-bars",
-          "name": "Step · before and after bars",
-          "theme": "brand",
-          "layout": "Portrait 4:5. Step eyebrow; a big stat with label; a before and after comparison as two labelled bars; a dark caption box at the bottom.",
-          "thumbnail": "thumbnails/step-before-and-after-bars.png",
-          "thumbnail_size": [
-            768,
-            936
-          ],
-          "figma_node": "3210:11436"
-        },
-        {
-          "id": "social-media/step-before-and-after-chart",
-          "name": "Step · before and after chart",
-          "theme": "brand",
-          "layout": "Portrait 4:5. Step eyebrow; a big stat with label; a before and after line chart (a wild line settling into a steady band); a caption box and a footnote.",
-          "thumbnail": "thumbnails/step-before-and-after-chart.png",
-          "thumbnail_size": [
-            768,
-            936
-          ],
-          "figma_node": "3210:11488"
-        },
-        {
-          "id": "social-media/results-stat-tiles",
-          "name": "Results · stat tiles",
-          "theme": "dark",
-          "layout": "Portrait 4:5. Logo and a results tag at the top; a 2x2 grid of stat tiles (one highlighted in brand blue); a closing line and a website pill at the bottom.",
-          "thumbnail": "thumbnails/results-stat-tiles.png",
-          "thumbnail_size": [
-            768,
-            936
-          ],
-          "figma_node": "3210:11604"
-        },
-        {
-          "id": "social-media/step-stat-with-gauge",
-          "name": "Step · stat with gauge",
-          "theme": "brand",
-          "layout": "Portrait 4:5. Logo; step eyebrow; a big stat with label and a short paragraph; a gauge dial chart showing the change; a footnote.",
-          "thumbnail": "thumbnails/step-stat-with-gauge.png",
-          "thumbnail_size": [
-            768,
-            960
-          ],
-          "figma_node": "3210:11798"
-        }
-      ]
+     "id": "social-media/case-study-cover-photo",
+     "name": "Case study cover · photo",
+     "theme": "dark",
+     "layout": "Portrait 4:5. A plant photo full bleed under a dark overlay; an eyebrow tag and logo at the top; a large headline with the second part in the accent colour; a translucent box with a one-line summary; a 'swipe' CTA pill bottom-right.",
+     "thumbnail": "thumbnails/case-study-cover-photo.png",
+     "thumbnail_size": [
+      768,
+      936
+     ],
+     "figma_node": "3210:11253"
     },
     {
-      "name": "Carousel (1:1)",
-      "use": "A square multi-slide post: cover slide, content slides and a closing slide.",
-      "templates": [
-        {
-          "id": "social-media/cover-bruce-ai-product-post",
-          "name": "Cover · Bruce AI product post",
-          "theme": "dark",
-          "layout": "Square 1:1. Bruce AI posts only: the headline uses gradient/bruce-ai; a short subline; an outlined CTA; a product visual at the bottom right; website bottom-left. Glow is approved on Bruce AI posts: keep the glowing product visual.",
-          "thumbnail": "thumbnails/cover-bruce-ai-product-post.png",
-          "thumbnail_size": [
-            768,
-            768
-          ],
-          "figma_node": "3210:12061"
-        },
-        {
-          "id": "social-media/content-quote-with-headshot",
-          "name": "Content · quote with headshot",
-          "theme": "light",
-          "layout": "Square 1:1. A plant photo background; a dark quote card with one highlighted phrase, the speaker's name and role, and a button; the speaker's round headshot overlapping the card bottom-right; logo top-left, website top-right.",
-          "thumbnail": "thumbnails/content-quote-with-headshot.png",
-          "thumbnail_size": [
-            768,
-            768
-          ],
-          "figma_node": "3210:12086"
-        }
-      ]
+     "id": "social-media/step-big-stat-with-icon-flow",
+     "name": "Step · big stat with icon flow",
+     "theme": "brand",
+     "layout": "Portrait 4:5. Step eyebrow and logo at the top; a giant stat with a two-line label; a row of icons converging into one pill (the flow); a dark caption box at the bottom.",
+     "thumbnail": "thumbnails/step-big-stat-with-icon-flow.png",
+     "thumbnail_size": [
+      768,
+      936
+     ],
+     "figma_node": "3210:11281"
+    },
+    {
+     "id": "social-media/step-before-and-after-bars",
+     "name": "Step · before and after bars",
+     "theme": "brand",
+     "layout": "Portrait 4:5. Step eyebrow; a big stat with label; a before and after comparison as two labelled bars; a dark caption box at the bottom.",
+     "thumbnail": "thumbnails/step-before-and-after-bars.png",
+     "thumbnail_size": [
+      768,
+      936
+     ],
+     "figma_node": "3210:11436"
+    },
+    {
+     "id": "social-media/step-before-and-after-chart",
+     "name": "Step · before and after chart",
+     "theme": "brand",
+     "layout": "Portrait 4:5. Step eyebrow; a big stat with label; a before and after line chart (a wild line settling into a steady band); a caption box and a footnote.",
+     "thumbnail": "thumbnails/step-before-and-after-chart.png",
+     "thumbnail_size": [
+      768,
+      936
+     ],
+     "figma_node": "3210:11488"
+    },
+    {
+     "id": "social-media/results-stat-tiles",
+     "name": "Results · stat tiles",
+     "theme": "dark",
+     "layout": "Portrait 4:5. Logo and a results tag at the top; a 2x2 grid of stat tiles (one highlighted in brand blue); a closing line and a website pill at the bottom.",
+     "thumbnail": "thumbnails/results-stat-tiles.png",
+     "thumbnail_size": [
+      768,
+      936
+     ],
+     "figma_node": "3210:11604"
+    },
+    {
+     "id": "social-media/step-stat-with-gauge",
+     "name": "Step · stat with gauge",
+     "theme": "brand",
+     "layout": "Portrait 4:5. Logo; step eyebrow; a big stat with label and a short paragraph; a gauge dial chart showing the change; a footnote.",
+     "thumbnail": "thumbnails/step-stat-with-gauge.png",
+     "thumbnail_size": [
+      768,
+      960
+     ],
+     "figma_node": "3210:11798"
     }
-  ]
+   ]
+  },
+  {
+   "name": "Carousel (1:1)",
+   "use": "A square multi-slide post: cover slide, content slides and a closing slide.",
+   "templates": [
+    {
+     "id": "social-media/cover-bruce-ai-product-post",
+     "name": "Cover · Bruce AI product post",
+     "theme": "dark",
+     "layout": "Square 1:1. Bruce AI posts only: the headline uses gradient/bruce-ai; a short subline; an outlined CTA; a product visual at the bottom right; website bottom-left. Glow is approved on Bruce AI posts: keep the glowing product visual.",
+     "thumbnail": "thumbnails/cover-bruce-ai-product-post.png",
+     "thumbnail_size": [
+      768,
+      768
+     ],
+     "figma_node": "3210:12061"
+    },
+    {
+     "id": "social-media/content-quote-with-headshot",
+     "name": "Content · quote with headshot",
+     "theme": "light",
+     "layout": "Square 1:1. A plant photo background; a dark quote card with one highlighted phrase, the speaker's name and role, and a button; the speaker's round headshot overlapping the card bottom-right; logo top-left, website top-right.",
+     "thumbnail": "thumbnails/content-quote-with-headshot.png",
+     "thumbnail_size": [
+      768,
+      768
+     ],
+     "figma_node": "3210:12086"
+    }
+   ]
+  },
+  {
+   "name": "Reference layouts (build new layouts from these)",
+   "use": "These are reference layouts, not fixed end layouts. Take their structure, hierarchy, rhythm, spacing and the way blocks are combined, then design new layouts from them: swap, merge, split, resize or recompose the blocks to fit the user's content. Never copy their text, numbers, claims, client names or logos; content comes from the user. Build every value from the design system tokens, text roles, components and assets. Each is a 1080 x 1350 px slide (4:5). Use them for single posts and carousel slides in any order.",
+   "templates": [
+    {
+     "id": "social-media/layout-table-rows-with-status-chips",
+     "name": "Table · rows with status chips",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. Logo left and web address right; a two-colour headline; one bordered table card with a tinted header row and six rows, each a bold label on the left and a small grey chip with an icon on the right; one closing sentence below the card.",
+     "thumbnail": "thumbnails/layout-table-rows-with-status-chips.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:26429"
+    },
+    {
+     "id": "social-media/layout-chart-two-series-bands-and-how-it-works",
+     "name": "Chart card · two series in bands + how it works",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. Two-colour headline; a shadowed chart card with a small caps title, a caption top-right and two rows of bars (before in grey, after in blue) inside a pale band on a time axis; below it a grey card with a title, a 'how it works' tag, three lines and a tick line that carries the result.",
+     "thumbnail": "thumbnails/layout-chart-two-series-bands-and-how-it-works.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:26551"
+    },
+    {
+     "id": "social-media/layout-chart-line-with-limit-and-markers",
+     "name": "Chart card · line with limit and markers + how it works",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. Two-colour headline; a chart card with a dotted curve, a dashed limit line, square markers for slow readings, one ringed point with a callout, and a time axis; below it the grey 'how it works' card with three lines and a tick result.",
+     "thumbnail": "thumbnails/layout-chart-line-with-limit-and-markers.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:26694"
+    },
+    {
+     "id": "social-media/layout-chart-line-with-zone-and-ranking",
+     "name": "Chart card · line with shaded zone and ranking panel",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. Three-line two-colour headline; a chart card holding a line chart with a dashed trip level and a shaded zone, plus a side panel of three ranked white items; below it the grey 'how it works' card.",
+     "thumbnail": "thumbnails/layout-chart-line-with-zone-and-ranking.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:26826"
+    },
+    {
+     "id": "social-media/layout-chat-card-and-step-chips",
+     "name": "Chat card + step chips",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. Two-colour headline; a large UI card with a product header, a right-aligned user bubble, a left-aligned reply and a tinted recommendation box with arrow items; a row of five grey chips joined by arrows at the bottom.",
+     "thumbnail": "thumbnails/layout-chat-card-and-step-chips.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:26931"
+    },
+    {
+     "id": "social-media/layout-timeline-card-and-icon-tiles",
+     "name": "Timeline card + icon tiles",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. Two-colour headline; a card with a four-step horizontal timeline (filled dots for done, outlined for next) with a title, a note and a small tag above each step; below it a 2x2 grid of tiles, each an icon square above one line of text.",
+     "thumbnail": "thumbnails/layout-timeline-card-and-icon-tiles.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27049"
+    },
+    {
+     "id": "social-media/layout-cover-dark-photo-six-tiles",
+     "name": "Cover · dark photo with six tiles",
+     "theme": "dark",
+     "layout": "Portrait 4:5, dark. Full-bleed dark industrial photo with thin grid lines and a blue gradient rising from the bottom; logo with a partner logo at the top; a three-line headline with the last part in green; six translucent numbered tiles in 3x2; a white CTA button; a green pixel square marker bottom-right and the web address bottom-left.",
+     "thumbnail": "thumbnails/layout-cover-dark-photo-six-tiles.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27160"
+    },
+    {
+     "id": "social-media/layout-chart-curve-with-alarm-zone",
+     "name": "Chart card · curve with alarm zone + how it works",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. Two-colour headline; a chart card with a rising curve, a dashed limit line, two ringed points joined to a shaded 'earlier' zone and a footnote; below it the grey 'how it works' card with three lines (one bold) and a tick result.",
+     "thumbnail": "thumbnails/layout-chart-curve-with-alarm-zone.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27224"
+    },
+    {
+     "id": "social-media/layout-chart-horizontal-bars-vs-target",
+     "name": "Chart card · horizontal bars against a target line",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. Two-colour headline; a chart card with two long horizontal bars (grey and blue) measured against a vertical target line, a dashed margin box on the grey bar and small captions; the grey 'how it works' card below.",
+     "thumbnail": "thumbnails/layout-chart-horizontal-bars-vs-target.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27326"
+    },
+    {
+     "id": "social-media/layout-chart-tree-trace",
+     "name": "Chart card · trace through four columns",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. Three-line two-colour headline; a card with four labelled columns of boxes joined by an elbow line, the traced path in blue and the rest faded, a dark box at the start and a blue note at the end; the grey 'how it works' card below.",
+     "thumbnail": "thumbnails/layout-chart-tree-trace.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27422"
+    },
+    {
+     "id": "social-media/layout-cover-dark-photo-bold-lines",
+     "name": "Cover · dark photo with bold lines",
+     "theme": "dark",
+     "layout": "Portrait 4:5, dark. Full-bleed dark industrial photo with a blue gradient at the bottom and thin grid lines; logo with a partner logo; a very large white headline whose last lines are green; two short bold lines; a small swipe prompt with an arrow; a green pixel square marker and the web address at the bottom.",
+     "thumbnail": "thumbnails/layout-cover-dark-photo-bold-lines.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27533"
+    },
+    {
+     "id": "social-media/layout-closing-gradient-with-cta-box",
+     "name": "Closing · gradient with translucent CTA box",
+     "theme": "dark",
+     "layout": "Portrait 4:5, dark to brand. Black background with a brand-blue glow from the lower right and thin grid lines with corner dots; small caps label top-left and logo top-right; a large headline with the second half in green; a short intro; a green pixel square; a translucent box at the bottom with two lines, a bold sign-off and a blue CTA pill.",
+     "thumbnail": "thumbnails/layout-closing-gradient-with-cta-box.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27580"
+    },
+    {
+     "id": "social-media/layout-cover-photo-big-stat",
+     "name": "Cover · photo with big stat",
+     "theme": "dark",
+     "layout": "Portrait 4:5, dark. Full-bleed factory photo under a dark overlay with a blue glow at the bottom right; label top-left and logo top-right; a huge green stat, a large white line under it, a smaller subtitle; a green pixel square marker.",
+     "thumbnail": "thumbnails/layout-cover-photo-big-stat.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27629"
+    },
+    {
+     "id": "social-media/layout-big-number-with-problem-list",
+     "name": "Big number + problem list",
+     "theme": "light",
+     "layout": "Portrait 4:5, light with a red accent for a problem. Small coloured label and logo on top; a giant number with a unit in the accent colour; a grey caption; a tinted container holding four icon rows (bold title, grey line) and a notched caption at the bottom.",
+     "thumbnail": "thumbnails/layout-big-number-with-problem-list.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27673"
+    },
+    {
+     "id": "social-media/layout-brand-before-and-now-bars",
+     "name": "Brand · before and now bars",
+     "theme": "brand",
+     "layout": "Portrait 4:5, brand blue. A label with progress dashes and logo on top; two-tone white headline; ruled rows: one wide translucent bar for 'before' and four white bars of different lengths for 'now' with the longest in green; a dark caption box at the bottom.",
+     "thumbnail": "thumbnails/layout-brand-before-and-now-bars.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27739"
+    },
+    {
+     "id": "social-media/layout-brand-converging-diagram",
+     "name": "Brand · three nodes converging on one",
+     "theme": "brand",
+     "layout": "Portrait 4:5, brand blue. A label with progress dashes and logo; two-line headline with the second half in green; a short intro; three round icon nodes with labels connected by curved lines to one white card with an icon, a title and a green tag.",
+     "thumbnail": "thumbnails/layout-brand-converging-diagram.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27789"
+    },
+    {
+     "id": "social-media/layout-line-chart-with-flag-light",
+     "name": "Chart · wave with flagged deviation",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. A label with progress dashes and logo; two-colour headline; a free chart (no card) of a wave over a dashed baseline with a pale area, a flagged red peak with a pill label and two ring markers with dotted leaders; a rule and a short caption with one bold phrase.",
+     "thumbnail": "thumbnails/layout-line-chart-with-flag-light.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27858"
+    },
+    {
+     "id": "social-media/layout-network-diagram-and-stat-tiles",
+     "name": "Network diagram + stat tiles",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. A label with progress dashes and logo; two-colour headline and a short intro; a hub diagram: a white central card with an icon and label joined by solid and dashed lines to five square icon nodes with number badges; three stat tiles at the bottom, the first filled brand blue.",
+     "thumbnail": "thumbnails/layout-network-diagram-and-stat-tiles.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3804:27901"
+    },
+    {
+     "id": "social-media/layout-ref2-problem-list-panel-with-dot-wave",
+     "name": "Problem list panel + dot wave",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. A small label top-left and logo top-right; a very large three-line headline with the last line in brand blue; one pale panel holding four rows, each an icon square and one line of text; the dot wave from the design elements rising from the bottom right edge, bleeding off the edge, with no text on the dots.",
+     "thumbnail": "thumbnails/layout-ref2-problem-list-panel-with-dot-wave.png",
+     "thumbnail_size": [
+      560,
+      700
+     ],
+     "figma_node": "3807:43709"
+    },
+    {
+     "id": "social-media/layout-ref2-tag-flow-single-line-diagram",
+     "name": "Step label + flow diagram with branching tags",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. A step label with progress dashes and logo; a two-tone short headline and a three-line intro; a white card with a line diagram of icon squares (one highlighted red, one green) joined to a row of six icon tags by thin curved connectors; two of the tags use the red negative state.",
+     "thumbnail": "thumbnails/layout-ref2-tag-flow-single-line-diagram.png",
+     "thumbnail_size": [
+      560,
+      700
+     ],
+     "figma_node": "3807:49802"
+    },
+    {
+     "id": "social-media/layout-ref2-hub-with-branching-icon-tiles",
+     "name": "Hub box + branching icon tiles",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. A step label with progress dashes and logo; a two-line headline with the second line in brand blue; a three-line grey intro; a dark rounded hub box with an icon and a label, joined by thin curved connectors to a row of five icon tiles, each an icon square above a two-line label.",
+     "thumbnail": "thumbnails/layout-ref2-hub-with-branching-icon-tiles.png",
+     "thumbnail_size": [
+      560,
+      700
+     ],
+     "figma_node": "3807:49899"
+    },
+    {
+     "id": "social-media/layout-ref2-typographic-stack-with-mini-visuals",
+     "name": "Typographic stack + mini visuals + three-step flow",
+     "theme": "light",
+     "layout": "Portrait 4:5, light. A step label with progress dashes and logo; three big words stacked (the last in brand blue), each with a small visual on the right (a tick scale, four dots on a line, a filled icon square at the end of a line); an intro paragraph with one underlined highlighted phrase; a row of three icon cards joined by arrows.",
+     "thumbnail": "thumbnails/layout-ref2-typographic-stack-with-mini-visuals.png",
+     "thumbnail_size": [
+      560,
+      700
+     ],
+     "figma_node": "3807:49984"
+    },
+    {
+     "id": "social-media/layout-ref2-dark-before-after-table-with-dot-wave",
+     "name": "Dark before and after table + closing line + dot wave",
+     "theme": "dark",
+     "layout": "Portrait 4:5, dark navy. A small label and white logo; a large rounded translucent card holding a table with a label column and two columns (before marked with red crosses, after with green ticks and the header in green); below it a closing headline with the last part in green and a blue pill CTA; the dot wave rises from the bottom edge behind the lower part, with no text on the dots.",
+     "thumbnail": "thumbnails/layout-ref2-dark-before-after-table-with-dot-wave.png",
+     "thumbnail_size": [
+      560,
+      700
+     ],
+     "figma_node": "3807:50093"
+    }
+   ]
+  },
+  {
+   "name": "Designed layouts (portrait 4:5, built from the references)",
+   "use": "These are reference layouts, not fixed end layouts. Take their structure, hierarchy, rhythm, spacing and the way blocks are combined, then design new layouts from them: swap, merge, split, resize or recompose the blocks to fit the user's content. Never copy their text, numbers, claims, client names or logos; content comes from the user. Build every value from the design system tokens, text roles, components and assets. Designed by Claude from the brand team's references: use them as starting points and recombine.",
+   "templates": [
+    {
+     "id": "social-media/layout-stat-tiles-and-bars-on-grey-band",
+     "name": "Stat tiles + before and now bars on a grey band",
+     "theme": "light",
+     "layout": "Portrait 4:5 (1080 x 1350), light. Logo and web address on top; a two-colour headline; a grey band behind the content holding three stat tiles (the first brand blue, the second dark with a green figure, the third white) and a white card with two horizontal bars, before in grey and now in brand blue; a closing sentence on the band.",
+     "thumbnail": "thumbnails/layout-stat-tiles-and-bars-on-grey-band.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3807:42626"
+    },
+    {
+     "id": "social-media/layout-vertical-steps-with-result-tiles",
+     "name": "Vertical steps + result tiles",
+     "theme": "light",
+     "layout": "Portrait 4:5 (1080 x 1350), light. A two-colour headline; on a grey band four numbered steps joined by a thin line (green number squares, bold title, one line) on the left and two tall result tiles on the right, one brand blue and one dark with a green figure; a closing line.",
+     "thumbnail": "thumbnails/layout-vertical-steps-with-result-tiles.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3807:42768"
+    },
+    {
+     "id": "social-media/layout-numbered-grid-on-grey-band",
+     "name": "Numbered 2 x 3 grid on a grey band",
+     "theme": "light",
+     "layout": "Portrait 4:5 (1080 x 1350), light. A two-colour headline; on a grey band a 2 x 3 grid of white cards, each a green number square, a bold title and one line; a closing line under the grid.",
+     "thumbnail": "thumbnails/layout-numbered-grid-on-grey-band.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3807:42916"
+    },
+    {
+     "id": "social-media/layout-brand-translucent-cards-and-cta",
+     "name": "Brand blue with translucent cards and CTA",
+     "theme": "brand",
+     "layout": "Portrait 4:5 (1080 x 1350), brand blue. A label with progress dashes and logo on top; a white headline with the second part in green; three stacked translucent cards (about 9% fill, 24% border) each a green number, a title and a line; a white pill call to action.",
+     "thumbnail": "thumbnails/layout-brand-translucent-cards-and-cta.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3807:43070"
+    },
+    {
+     "id": "social-media/layout-dark-cover-with-translucent-chips",
+     "name": "Dark cover with translucent chips",
+     "theme": "dark",
+     "layout": "Portrait 4:5 (1080 x 1350), dark. Full-bleed dark industrial photo with a bloom from the lower right and thin grid lines; logo top-left; a large white headline with the second part in green; a row of translucent topic chips; a white pill call to action; a green pixel marker and the web address at the bottom.",
+     "thumbnail": "thumbnails/layout-dark-cover-with-translucent-chips.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3807:43187"
+    },
+    {
+     "id": "social-media/layout-gradient-hero-card-and-stat-tiles",
+     "name": "Gradient hero card + stat tiles",
+     "theme": "light",
+     "layout": "Portrait 4:5 (1080 x 1350), light with a grey band. A two-colour headline; one large gradient/brand card holding a title, a big figure, a label and two translucent mini cards; three white stat tiles below it; a pill call to action filled with gradient/accent.",
+     "thumbnail": "thumbnails/layout-gradient-hero-card-and-stat-tiles.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3807:43590"
+    },
+    {
+     "id": "social-media/layout-ref2-stat-rows-panel-with-dot-wave",
+     "name": "Stat rows panel + dot wave",
+     "theme": "light",
+     "layout": "Portrait 4:5 (1080 x 1350), light. Label and logo on top; a two-colour headline; one pale panel with three rows, each a big figure on the left and a label on the right; the dot wave rising from the bottom right edge, no text on the dots.",
+     "thumbnail": "thumbnails/layout-ref2-stat-rows-panel-with-dot-wave.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3807:50180"
+    },
+    {
+     "id": "social-media/layout-ref2-typographic-stack-with-bars",
+     "name": "Typographic stack with bars",
+     "theme": "light",
+     "layout": "Portrait 4:5 (1080 x 1350), light. A step label with progress dashes and logo; three big words stacked (the last in brand blue), each with a progress bar on the right; an intro; two white stat cards; a closing line.",
+     "thumbnail": "thumbnails/layout-ref2-typographic-stack-with-bars.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3807:56283"
+    },
+    {
+     "id": "social-media/layout-ref2-dark-translucent-cards-with-dot-wave",
+     "name": "Dark translucent cards + dot wave",
+     "theme": "dark",
+     "layout": "Portrait 4:5 (1080 x 1350), dark navy. Label and white logo; a white headline with the second part in green; three stacked translucent cards (green number, title, line); a white pill call to action; the dot wave at the bottom edge with no text on the dots.",
+     "thumbnail": "thumbnails/layout-ref2-dark-translucent-cards-with-dot-wave.png",
+     "thumbnail_size": [
+      648,
+      810
+     ],
+     "figma_node": "3807:56409"
+    }
+   ]
+  },
+  {
+   "name": "Square layouts (1:1, 1080 x 1080)",
+   "use": "These are reference layouts, not fixed end layouts. Take their structure, hierarchy, rhythm, spacing and the way blocks are combined, then design new layouts from them: swap, merge, split, resize or recompose the blocks to fit the user's content. Never copy their text, numbers, claims, client names or logos; content comes from the user. Build every value from the design system tokens, text roles, components and assets. Square posts, 1080 x 1080 (540 x 540 design size).",
+   "templates": [
+    {
+     "id": "social-media/layout-square-two-stat-tiles-and-bars",
+     "name": "Square · two stat tiles + bars",
+     "theme": "light",
+     "layout": "Square 1:1 (1080 x 1080), light. Logo and web address; a two-colour headline; on a grey band two stat tiles (brand blue and dark with a green figure) and a white card with before and now bars.",
+     "thumbnail": "thumbnails/layout-square-two-stat-tiles-and-bars.png",
+     "thumbnail_size": [
+      720,
+      720
+     ],
+     "figma_node": "3807:43253"
+    },
+    {
+     "id": "social-media/layout-square-before-and-now-columns",
+     "name": "Square · before and now columns",
+     "theme": "light",
+     "layout": "Square 1:1, light. A two-colour headline; on a grey band two tall columns, before as a dark card with a green figure and lines, now as a white card with a brand-blue outline and figure.",
+     "thumbnail": "thumbnails/layout-square-before-and-now-columns.png",
+     "thumbnail_size": [
+      720,
+      720
+     ],
+     "figma_node": "3807:43351"
+    },
+    {
+     "id": "social-media/layout-square-brand-big-number-with-cards",
+     "name": "Square · brand big number with cards",
+     "theme": "brand",
+     "layout": "Square 1:1, brand blue. A label with dashes and logo; a white headline with a green second part; a big figure with its label; two translucent cards; a white pill call to action.",
+     "thumbnail": "thumbnails/layout-square-brand-big-number-with-cards.png",
+     "thumbnail_size": [
+      720,
+      720
+     ],
+     "figma_node": "3807:43450"
+    },
+    {
+     "id": "social-media/layout-square-dark-cover-with-chips",
+     "name": "Square · dark cover with chips",
+     "theme": "dark",
+     "layout": "Square 1:1, dark. Dark industrial photo with a bloom from the lower right and grid lines; a white headline with a green second part; translucent topic chips; a white pill call to action.",
+     "thumbnail": "thumbnails/layout-square-dark-cover-with-chips.png",
+     "thumbnail_size": [
+      720,
+      720
+     ],
+     "figma_node": "3807:43506"
+    },
+    {
+     "id": "social-media/layout-square-ref2-stat-rows-with-dot-wave",
+     "name": "Square · stat rows panel + dot wave",
+     "theme": "light",
+     "layout": "Square 1:1, light. Label and logo; a two-colour headline; a pale panel with three figure and label rows; the dot wave along the bottom right edge, no text on the dots.",
+     "thumbnail": "thumbnails/layout-square-ref2-stat-rows-with-dot-wave.png",
+     "thumbnail_size": [
+      720,
+      720
+     ],
+     "figma_node": "3809:71"
+    },
+    {
+     "id": "social-media/layout-square-ref2-dark-cards-with-dot-wave",
+     "name": "Square · dark translucent cards + dot wave",
+     "theme": "dark",
+     "layout": "Square 1:1, dark navy. A white headline with a green second part; two translucent cards; a white pill call to action; the dot wave along the bottom edge, no text on the dots.",
+     "thumbnail": "thumbnails/layout-square-ref2-dark-cards-with-dot-wave.png",
+     "thumbnail_size": [
+      720,
+      720
+     ],
+     "figma_node": "3809:6153"
+    }
+   ]
+  }
+ ]
 }

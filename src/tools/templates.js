@@ -37,7 +37,7 @@ export function getTemplates({ format_profile } = {}) {
     return {
       about: "Templates per outcome: layout references from the Figma Template frames. Pass format_profile to get one outcome's templates with thumbnails and layout notes.",
       outcomes: Object.entries(byFormat).map(([id, { data }]) => ({ format_profile: id, outcome: data.outcome, count: data.sections.reduce((n, s) => n + s.templates.length, 0), sections: data.sections.map((s) => s.name) })),
-      not_yet: "A4 documents, newsletters, images, unique A4 and case studies have no templates yet.",
+      not_yet: "Images and unique A4 forms are out of scope for now; case studies are an A4 document variant.",
     };
   }
   const hit = byFormat[format_profile];

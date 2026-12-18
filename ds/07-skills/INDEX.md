@@ -8,8 +8,8 @@ One skill per outcome. Pick the outcome from the request; its folder holds `rule
 | Images | images | none | not written | not written |
 | Decks | decks | deck | approved | written |
 | A4 documents | a4-documents | document | approved | written |
-| Unique A4 (forms) | unique-a4 | none | not written | not written |
-| Case studies | case-studies | none | not written | not written |
+| Unique A4 (forms) | unique-a4 | none | out of scope for now | out of scope for now |
+| Case studies | case-studies | none | part of A4 documents (a variant) | part of A4 documents |
 | Newsletters | newsletters | newsletter | approved | written |
 | Architectures | architectures | architecture | approved | written |
 

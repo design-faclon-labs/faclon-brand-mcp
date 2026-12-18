@@ -161,23 +161,25 @@ test("uploaded token files agree with the server on every primitive", async () =
   const up = JSON.parse(fs.readFileSync(new URL("../sources/uploaded-2026-10-09/colors.json", import.meta.url)));
   const { primitive } = getTokens({ category: "color", mode: "light" }).tokens;
   for (const [k, v] of Object.entries(up.brand)) assert.equal(primitive.brand[k], v);
-  for (const [k, v] of Object.entries(up.neutralLight)) assert.equal(primitive["neutral-light"][k], v);
+  // The uploaded neutral-light scale was blue-tinted slate. On 2026-12-16 it was replaced by true neutral greys of the same luminance
+  // (decision neutral-greys), so only the scale's shape is compared here, not its values.
+  for (const k of Object.keys(up.neutralLight)) assert.ok(k in primitive["neutral-light"], k);
   // neutralDark in the uploaded file is retired: the neutral-dark scale was removed on 2026-10-27.
 });
 
 test("brand decisions 2026-10-09 are now in Figma itself: colours and weights 400–700", () => {
   const light = getTokens({ category: "color", mode: "light" }).tokens;
   const dark = getTokens({ category: "color", mode: "dark" }).tokens;
-  assert.equal(light.primitive["neutral-light"]["1300"], "#0C1927");
-  assert.equal(light.semantic.text.heading.value, "#0C1927");
-  assert.equal(dark.semantic.text.heading.value, "#F1F5FA");
-  assert.equal(dark.semantic.text.body.value, "#CBD5E2");
+  assert.equal(light.primitive["neutral-light"]["1300"], "#181818");
+  assert.equal(light.semantic.text.heading.value, "#181818");
+  assert.equal(dark.semantic.text.heading.value, "#F5F5F5");
+  assert.equal(dark.semantic.text.body.value, "#D4D4D4");
   assert.equal(dark.semantic.text.primary.value, dark.semantic.text.body.value);
-  assert.equal(light.semantic.text.secondary.value, "#40566D");
-  assert.equal(light.semantic.text.tertiary.value, "#768EA7");
-  assert.equal(dark.semantic.background.secondary.value, "#0C1927");
+  assert.equal(light.semantic.text.secondary.value, "#545454");
+  assert.equal(light.semantic.text.tertiary.value, "#8B8B8B");
+  assert.equal(dark.semantic.background.secondary.value, "#181818");
   const css = getTokens({ category: "color", as: "css" }).code;
-  assert.match(css, /--color-neutral-light-1300: #0C1927;/);
+  assert.match(css, /--color-neutral-light-1300: #181818;/);
   assert.match(css, /--color-text-heading: var\(--color-neutral-light-1300\);/);
   const ty = getTokens({ category: "typography" }).tokens;
   assert.equal(Math.max(...Object.values(ty.weights.heading)), 700);
@@ -631,11 +633,11 @@ test("social media spec: 540 px design size, tokens and styles only", () => {
 
 test("no-ai-slop names its only exceptions: design elements, illustration styles and the Bruce AI gradient", () => {
   const rule = readData(P.rules).rules.find((r) => r.id === "design.no-ai-slop");
-  assert.equal(rule.check.exceptions.length, 6);
+  assert.equal(rule.check.exceptions.length, 7);
   assert.match(rule.check.exceptions[5], /pixel and line visual system .* in every format/);
   assert.match(rule.check.exceptions[4], /gradient\/brand on backgrounds and cards and gradient\/accent/);
-  assert.match(rule.rule, /Glow is allowed only on Bruce AI content/);
-  assert.match(rule.check.exceptions[2], /glow on Bruce AI content only/);
+  assert.match(rule.rule, /A glow is allowed in any format only as one of the defined design-system gradient styles/);
+  assert.match(rule.check.exceptions[2], /shadow or blur glow on Bruce AI content only/);
   assert.match(rule.check.exceptions[3], /gradient\/deepsense on DeepSense content only/);
 });
 

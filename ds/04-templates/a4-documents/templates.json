@@ -1,0 +1,255 @@
+{
+ "outcome": "a4-documents",
+ "format_profile": "document",
+ "use": "These are reference layouts, not fixed end layouts. Take their structure, hierarchy, rhythm, spacing and the way blocks are combined, then design new layouts from them: swap, merge, split, resize or recompose the blocks to fit the user's content. Never copy their text, numbers, claims, client names or logos; content comes from the user. Build every value from the design system tokens, text roles, components and assets.",
+ "source": "Figma Design MCP, section 'Layouts · A4' on the A4 page (reference pages V2, the brochure frames, and layouts built in the V2 language). The exact replicas of the V2 and brochure references (figma_node 3804:…) are on the Figma Playground page; the originals are on the A4 documents page. The designed pages (3804:373…, 3809:…) are in the A4 page's Layouts section.",
+ "updated": "2026-12-16",
+ "sections": [
+  {
+   "name": "Reference layouts (build new layouts from these)",
+   "use": "These are reference layouts, not fixed end layouts. Take their structure, hierarchy, rhythm, spacing and the way blocks are combined, then design new layouts from them: swap, merge, split, resize or recompose the blocks to fit the user's content. Never copy their text, numbers, claims, client names or logos; content comes from the user. Build every value from the design system tokens, text roles, components and assets. Pages are A4 portrait, 794 x 1123 px in the document profile; the V2 reference pages were drawn at 595 x 842 pt (scale 1.334) and the brochure frames at 842 x 595 pt landscape. The cover can be used for the first page of any document.",
+   "templates": [
+    {
+     "id": "a4-documents/layout-v2-3-stats-and-six-levers",
+     "name": "Stats row + six numbered levers + result band",
+     "theme": "light",
+     "layout": "A4 portrait. Two-colour headline and an intro; a four-cell stat row with the first cell tinted; a section title with six numbered items in two columns, each with a title, a short text and a big result on the right; a dark band at the bottom with a highlighted figure and three figures.",
+     "thumbnail": "thumbnails/layout-v2-3-stats-and-six-levers.png",
+     "thumbnail_size": [
+      447,
+      632
+     ],
+     "figma_node": "3804:27994"
+    },
+    {
+     "id": "a4-documents/layout-v2-4-diagram-with-numbered-legend",
+     "name": "Large diagram with numbered legend + loop",
+     "theme": "light",
+     "layout": "A4 portrait. Headline and intro; a large isometric diagram on the left with numbered points and a legend of grouped numbered items on the right; a colour key row; a section title and a numbered loop of five steps in a two-column grid.",
+     "thumbnail": "thumbnails/layout-v2-4-diagram-with-numbered-legend.png",
+     "thumbnail_size": [
+      447,
+      632
+     ],
+     "figma_node": "3804:28125"
+    },
+    {
+     "id": "a4-documents/layout-v2-6-dark-hero-and-product-screens",
+     "name": "Dark hero with stats + product screen + cards",
+     "theme": "light",
+     "layout": "A4 portrait. A dark hero band with a headline (last part in green), an image on the right and three figures; a numbered section title with an intro; three highlighted cells; a wide product screen with numbered markers and a caption; four figures; a 'how it works' title with four text cards.",
+     "thumbnail": "thumbnails/layout-v2-6-dark-hero-and-product-screens.png",
+     "thumbnail_size": [
+      447,
+      632
+     ],
+     "figma_node": "3804:30643"
+    },
+    {
+     "id": "a4-documents/layout-v2-7-two-sections-and-dark-card-band",
+     "name": "Two light sections + dark photo band with three cards",
+     "theme": "light",
+     "layout": "A4 portrait. Headline; a first section with a product screen on the right, three stat boxes and a result line; a second section with a curve timeline of four numbered steps and a note; a dark photo band with three translucent cards (image, title, text, result) and a green summary line.",
+     "thumbnail": "thumbnails/layout-v2-7-two-sections-and-dark-card-band.png",
+     "thumbnail_size": [
+      447,
+      632
+     ],
+     "figma_node": "3804:30812"
+    },
+    {
+     "id": "a4-documents/layout-v2-8-dark-hero-and-product-cards",
+     "name": "Dark hero with render + stat cards + product cards",
+     "theme": "light",
+     "layout": "A4 portrait. A dark hero with a headline, a 3D render on the right and three figures; a row of four label-and-value cards; a numbered section with a chart and a numbered side explainer; a row of three figures; three product cards each with a screenshot, a number badge, a text and a result.",
+     "thumbnail": "thumbnails/layout-v2-8-dark-hero-and-product-cards.png",
+     "thumbnail_size": [
+      447,
+      632
+     ],
+     "figma_node": "3804:30937"
+    },
+    {
+     "id": "a4-documents/layout-v2-9-dark-hero-alert-and-dark-card-grid",
+     "name": "Dark hero + alert panel + dark card grid",
+     "theme": "light",
+     "layout": "A4 portrait. A dark hero with a photo, headline and three figure boxes; a numbered section with three short columns with rules; a screenshot on the left and an alert panel on the right; three figures; a dark band with a grid of five outlined cards with a number badge, text and a result.",
+     "thumbnail": "thumbnails/layout-v2-9-dark-hero-alert-and-dark-card-grid.png",
+     "thumbnail_size": [
+      447,
+      632
+     ],
+     "figma_node": "3804:31425"
+    },
+    {
+     "id": "a4-documents/layout-v2-10-system-diagram-and-dark-stack",
+     "name": "System diagram + dark stack panel + three notes",
+     "theme": "light",
+     "layout": "A4 portrait. Headline and a large system diagram of boxed groups joined by lines; below it a dark band with an icon title, a description and a layered 3D stack beside a list of five named layers; a row of three notes.",
+     "thumbnail": "thumbnails/layout-v2-10-system-diagram-and-dark-stack.png",
+     "thumbnail_size": [
+      447,
+      632
+     ],
+     "figma_node": "3804:31600"
+    },
+    {
+     "id": "a4-documents/layout-v2-5-two-screens-and-text",
+     "name": "Dark hero + two stacked product screens",
+     "theme": "light",
+     "layout": "A4 portrait. A hero with image on a dark band, headline and three chips; a section title, a short intro and a wide product screenshot; a second titled block with a text and a second screenshot that runs to the bottom edge.",
+     "thumbnail": "thumbnails/layout-v2-5-two-screens-and-text.png",
+     "thumbnail_size": [
+      447,
+      632
+     ],
+     "figma_node": "3804:32069"
+    },
+    {
+     "id": "a4-documents/layout-v2-2-quote-page",
+     "name": "Quote page",
+     "theme": "light",
+     "layout": "A4 portrait, mostly empty on purpose. Logo top-right, a large blue quote mark and a big quote set in light text at the bottom left, with the footer under it.",
+     "thumbnail": "thumbnails/layout-v2-2-quote-page.png",
+     "thumbnail_size": [
+      447,
+      632
+     ],
+     "figma_node": "3804:32304"
+    },
+    {
+     "id": "a4-documents/layout-v2-1-cover-photo-and-black",
+     "name": "Cover · photo top, black bottom",
+     "theme": "dark",
+     "layout": "A4 portrait. Black-and-white photo filling the top half with a green overlay on one part and the logo top-right; below it black: a headline (last part in green), a bold subtitle, a grey intro, grouped topic chips, a blue glow from the bottom right, the web address and an arrow button.",
+     "thumbnail": "thumbnails/layout-v2-1-cover-photo-and-black.png",
+     "thumbnail_size": [
+      447,
+      632
+     ],
+     "figma_node": "3804:32325"
+    },
+    {
+     "id": "a4-documents/layout-v2-12-logo-wall-and-contact-band",
+     "name": "Headline + logo wall + contact band",
+     "theme": "light",
+     "layout": "A4 portrait. A two-line blue headline and an intro; a wall of client logos in rows of cards, some rows highlighted; a black band at the bottom with a blue glow holding contact lines with icons and a QR code card.",
+     "thumbnail": "thumbnails/layout-v2-12-logo-wall-and-contact-band.png",
+     "thumbnail_size": [
+      447,
+      632
+     ],
+     "figma_node": "3804:32371"
+    },
+    {
+     "id": "a4-documents/layout-brochure-outside-three-panels",
+     "name": "Brochure outside · three panels",
+     "theme": "light",
+     "layout": "A4 landscape, three folded panels. Left: a dark panel with a headline and stats, then white text, two sections and four result cells. Middle: headline, intro, a logo wall and a blue contact panel with a QR code. Right: a black cover with a photo, headline, topic chips and a web address.",
+     "thumbnail": "thumbnails/layout-brochure-outside-three-panels.png",
+     "thumbnail_size": [
+      632,
+      447
+     ],
+     "figma_node": "3804:33109"
+    },
+    {
+     "id": "a4-documents/layout-brochure-inside-three-panels",
+     "name": "Brochure inside · three panels",
+     "theme": "light",
+     "layout": "A4 landscape, three folded panels. Left: a grey list of six numbered levers with results and a dark result block. Middle: a diagram with a numbered legend. Right: a flow of steps in a bordered column and a dark panel with a layered stack and a list.",
+     "thumbnail": "thumbnails/layout-brochure-inside-three-panels.png",
+     "thumbnail_size": [
+      632,
+      447
+     ],
+     "figma_node": "3804:33860"
+    },
+    {
+     "id": "a4-documents/layout-cover-photo-top-black-bottom",
+     "name": "Cover · photo top, black bottom (placeholder text)",
+     "theme": "dark",
+     "layout": "A4 portrait. The V2/1 cover with placeholder text: a black-and-white photo in the top third with a green overlay band and the logo; below on black a headline, a bold subtitle, a grey intro, wrapped topic chips, a blue glow and an arrow button.",
+     "thumbnail": "thumbnails/layout-cover-photo-top-black-bottom.png",
+     "thumbnail_size": [
+      596,
+      843
+     ],
+     "figma_node": "3804:37636"
+    },
+    {
+     "id": "a4-documents/layout-stats-six-levers-result-band",
+     "name": "Stats row + six levers + brand result band",
+     "theme": "light",
+     "layout": "A4 portrait. Two-line headline with the second line in brand blue and an intro; a four-cell stat row (the first cell tinted); a grey band with a section title and six hairline-divided items in two columns, each with a number, title, text and a result; a brand-blue band with four translucent cells.",
+     "thumbnail": "thumbnails/layout-stats-six-levers-result-band.png",
+     "thumbnail_size": [
+      596,
+      843
+     ],
+     "figma_node": "3804:37321"
+    },
+    {
+     "id": "a4-documents/layout-process-steps-banner-result-band",
+     "name": "Process steps with banner + result band",
+     "theme": "light",
+     "layout": "A4 portrait. A black banner with a right-side blue render, the logo and a headline; an intro; six rows each with a number badge, a title, a text and a large result on the right, divided by hairlines; a grey band at the bottom with three white cells.",
+     "thumbnail": "thumbnails/layout-process-steps-banner-result-band.png",
+     "thumbnail_size": [
+      596,
+      843
+     ],
+     "figma_node": "3804:37682"
+    },
+    {
+     "id": "a4-documents/layout-comparison-table-and-message",
+     "name": "Comparison table + callouts + message",
+     "theme": "light",
+     "layout": "A4 portrait. Two-line headline and an intro; a three-column table with a grey header and eight hairline-divided rows (the third column in brand blue); a grey band with two white callout cards; a dark band with one translucent message box.",
+     "thumbnail": "thumbnails/layout-comparison-table-and-message.png",
+     "thumbnail_size": [
+      596,
+      843
+     ],
+     "figma_node": "3804:37501"
+    },
+    {
+     "id": "a4-documents/layout-case-study-hero",
+     "name": "Case study with hero image",
+     "theme": "light",
+     "layout": "A4 portrait. A grey photo hero with the logo, a two-colour headline (accent line in green) and a subtitle; a three-cell stat row with the first tinted; two text columns; five hairline rows of a bold title and one line; a larger-type quote with a name and role; a brand-blue band with contact and footer.",
+     "thumbnail": "thumbnails/layout-case-study-hero.png",
+     "thumbnail_size": [
+      596,
+      843
+     ],
+     "figma_node": "3804:37568"
+    },
+    {
+     "id": "a4-documents/layout-wave-stats-and-text-columns",
+     "name": "Stats panel + text columns + dot wave",
+     "theme": "light",
+     "layout": "A4 portrait, light. A 24px two-colour headline and an intro; a pale panel with three figure and label cells; two text columns with headings; a hairline list of three rows; the light dot wave rising from the bottom right with the footer below it, no text on the dots.",
+     "thumbnail": "thumbnails/layout-wave-stats-and-text-columns.png",
+     "thumbnail_size": [
+      596,
+      842
+     ],
+     "figma_node": "3809:6199"
+    },
+    {
+     "id": "a4-documents/layout-wave-dark-translucent-cards",
+     "name": "Dark page with translucent cards + dot wave",
+     "theme": "dark",
+     "layout": "A4 portrait, dark. A white logo and a 24px headline with the second part in green; an intro; three stacked translucent cards (green number, title, text); the dark dot wave across the bottom with the footer below it, no text on the dots.",
+     "thumbnail": "thumbnails/layout-wave-dark-translucent-cards.png",
+     "thumbnail_size": [
+      596,
+      842
+     ],
+     "figma_node": "3809:12328"
+    }
+   ]
+  }
+ ]
+}

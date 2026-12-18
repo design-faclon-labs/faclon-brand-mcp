@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { checkDesign } from "../src/tools/check.js";
 
 const good = `<style>h1{font-family:"TASA Orbiter",Inter;font-size:40px;font-weight:700;color:var(--color-text-heading);border-radius:var(--radius-default)}
-p{font-family:Inter;font-size:18px;color:#243547;border:1px solid var(--color-border-container);box-shadow:var(--shadow-low-raised)}</style>
+p{font-family:Inter;font-size:18px;color:#343434;border:1px solid var(--color-border-container);box-shadow:var(--shadow-low-raised)}</style>
 <img alt="Faclon Labs" src="faclon.png"><h1>Title</h1><p>Body</p>`;
 
 const rules = (r) => r.findings.map((f) => `${f.rule}:${f.severity}`);
@@ -68,7 +68,7 @@ test("check_design for architecture: the outcome stays within a quarter of the w
 
 test("check_design for architecture: brand blue only in the placed outcome, light blues elsewhere", () => {
   const base = (css) => `<style>body{font-family:Inter} .tag{font-size:14px;${css}}</style><div class="tag">Hart Gateway</div><img src="https://faclon-brand-mcp.vercel.app/assets/architecture-outcomes/faclon-scope.png" alt="I/O Sense outcome, Faclon Labs">`;
-  const ok = checkDesign({ html: base("background:#DCE8FE;color:#0C1927;border-color:#8AB1FB"), format_profile: "architecture" });
+  const ok = checkDesign({ html: base("background:#DCE8FE;color:#181818;border-color:#8AB1FB"), format_profile: "architecture" });
   assert.ok(!rules(ok).includes("architecture.brand-on-outcome:error"), JSON.stringify(ok.findings));
   for (const bad of ["background:#1655F2;color:#FFFFFF", "background:var(--color-container-brand)", "color:var(--color-text-brand)", "border-color:#0E3FAA"]) {
     assert.ok(rules(checkDesign({ html: base(bad), format_profile: "architecture" })).includes("architecture.brand-on-outcome:error"), bad);
@@ -126,4 +126,34 @@ test("check_design: Lucide icons in an architecture diagram are not from the ico
 test("check_design allows the brand and accent gradients on any content", () => {
   const html = `<style>h1{font-family:Inter;font-size:40px} .a{background:var(--gradient-brand)} .b{background:var(--gradient-accent)}</style><h1>Faclon Labs</h1><div class="a"></div><div class="b"></div>`;
   assert.ok(!rules(checkDesign({ html })).some((r) => r.startsWith("design.no-ai-slop")));
+});
+
+test("check_design rejects dot textures, notched cards and small deck text", () => {
+  const logo = `<img alt="Faclon Labs" src="faclon-labs-logo-blue.svg">`;
+  const run = (html, fp) => rules(checkDesign({ html: logo + html, format_profile: fp }));
+  assert.ok(run(`<style>.a{background-image:radial-gradient(circle,#000 1px,transparent 1px);background-size:12px 12px}</style><div class="a"></div>`, "social").includes("design.no-dot-texture:error"));
+  assert.ok(run(`<style>.a{background:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 8px)}</style><div class="a"></div>`, "document").includes("design.no-dot-texture:error"));
+  assert.ok(!run(`<style>.a{background:var(--gradient-brand)}</style><div class="a"></div>`, "document").includes("design.no-dot-texture:error"));
+  assert.ok(run(`<div class="card notch-card"></div>`, "social").includes("design.no-notched-cards:error"));
+  assert.ok(run(`<style>.t{font-size:11px}</style><p class="t">x</p>`, "deck").includes("deck.min-text-size:error"));
+  assert.ok(!run(`<style>.t{font-size:11px}</style><p class="t">x</p>`, "document").includes("deck.min-text-size:error"));
+  assert.ok(!run(`<style>.ref-fixed .t{font-size:9px}</style><p class="t">x</p>`, "deck").includes("deck.min-text-size:error"));
+});
+
+test("check_design: newsletter layout, pill buttons and the wave in the footer", () => {
+  const logo = `<img alt="Faclon Labs" src="faclon-labs-logo-blue.svg">`;
+  const found = (html) => rules(checkDesign({ html: logo + html, format_profile: "newsletter" }));
+  assert.ok(found(`<div style="display:flex">x</div>`).includes("newsletter.table-layout:error"));
+  assert.ok(found(`<a style="border-radius:999px">Go</a>`).includes("radius.buttons:warning"));
+  assert.ok(found(`<p>{{ unsubscribe }}</p><img alt="" src="https://x/assets/design-elements/dot-wave.png">`).includes("newsletter.dot-wave-footer:error"));
+  assert.ok(!found(`<img alt="" src="https://x/assets/design-elements/dot-wave.png"><p>{{ unsubscribe }}</p>`).includes("newsletter.dot-wave-footer:error"));
+});
+
+test("the strong-check rules are all in validator-rules.json", async () => {
+  const { readFileSync } = await import("node:fs");
+  const ids = new Set(JSON.parse(readFileSync(new URL("../ds/09-brand-validator/validator-rules.json", import.meta.url))).rules.map((r) => r.id));
+  const src = readFileSync(new URL("../src/tools/check.js", import.meta.url), "utf8") + readFileSync(new URL("../src/tools/check-icons.js", import.meta.url), "utf8");
+  const used = [...src.matchAll(/add\(\s*"([a-z]+\.[a-z0-9-]+)"/g)].map((m) => m[1]);
+  const mine = ["design.no-dot-texture", "design.no-notched-cards", "design.pixels-impact-only", "deck.min-text-size", "newsletter.table-layout", "newsletter.dot-wave-footer"];
+  assert.deepEqual(mine.filter((u) => !used.includes(u) || !ids.has(u)), []);
 });
