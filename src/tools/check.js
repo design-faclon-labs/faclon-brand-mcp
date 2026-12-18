@@ -267,6 +267,22 @@ export function checkDesign({ html, format_profile } = {}) {
       "Build a UI card (component Card base): its tone's fill, a 1px border, rounded corners, no notch.");
   }
 
+  // Every card the same: one card style repeated four or more times and no other card style.
+  {
+    const cardClasses = [];
+    for (const m of styleText.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (!/background(-color)?\s*:\s*var\(--color-container-/i.test(m[2]) || !/border-radius/i.test(m[2])) continue;
+      for (const c of m[1].matchAll(/\.([a-z0-9_-]+)\s*(?:,|$)/gi)) cardClasses.push(c[1]);
+    }
+    const used = [...new Set(cardClasses)].map((c) => [c, [...html.matchAll(new RegExp(`class\\s*=\\s*["'][^"']*\\b${c}\\b`, "g"))].length]).filter(([, n]) => n > 0);
+    const total = used.reduce((a, [, n]) => a + n, 0);
+    const top = used.sort((a, b) => b[1] - a[1])[0];
+    if (top && top[1] >= 4 && top[1] / total >= 0.9) {
+      add("design.card-variety", "warning", `${top[1]} cards share one identical style (.${top[0]}): every card looks the same.`, [`.${top[0]} x ${top[1]}`],
+        "Design each section's cards for its content: vary tone (container/primary, secondary, brand-subtle, translucent on dark or brand), size and arrangement; show numbers as stat tiles, steps as a flow, a system as a diagram. A grid of identical grey text cards is not a design.");
+    }
+  }
+
   // Deck: pixel squares only on impact slides.
   if (profile?.id === "deck") {
     const bad = [];
@@ -285,6 +301,16 @@ export function checkDesign({ html, format_profile } = {}) {
     add("design.pixels-impact-only", "error", "Pixel squares on a slide that is not made to make an impact.", bad,
       "Pixel squares only on the cover, a section break, the closing, or a slide that is one big statement or number (add px-content--impact). Remove them from content, data, screenshot and diagram slides.");
 
+    {
+      const all = slidesOf(html);
+      if (all.length >= 3) {
+        const rich = all.filter((sl) => /gradient-(brand|accent|bruce|deepsense)|background-image\s*:|<img\b[^>]*(backdrop|background|glow|dot-wave|photo)|\bgrid-section\b|\bpx-(operating|title|green|squares|black|blue|world|skyline|closing|dashboard)\b/i.test(sl.inner)).length;
+        if (rich / all.length < 0.5) {
+          add("design.gradient-presence", "warning", `Only ${rich} of ${all.length} slides carry a gradient, glow or backdrop picture.`, [`${rich}/${all.length}`],
+            "Give pages the brand gradient or a glow backdrop: use the ready slides, a gradient/brand band or fill, translucent cards on it, and the dot wave at the bottom edge. Plain flat slides do not follow the visual language.");
+        }
+      }
+    }
     // Deck minimum text size: 12px (fixed-picture slides are exempt).
     const small = [];
     const sizeOf = (decl) => {
@@ -323,6 +349,10 @@ export function checkDesign({ html, format_profile } = {}) {
   const iconCount = checkIcons(html, profile, add);
 
   // Images and logo.
+  // Images must load: an absolute https URL or a data URI. A relative path or an unfilled %PLACEHOLDER% shows as a broken image.
+  const brokenSrc = doc.imgs.filter((i) => { const m = i.match(/\ssrc\s*=\s*["']([^"']*)["']/i); return !m || !/^(https:\/\/|data:image\/)/i.test(m[1].trim()); }).map((i) => i.slice(0, 90));
+  add("assets.image-url", "error", "Images with a missing, relative or unfilled source will show as broken pictures.", brokenSrc,
+    "Use the full https url from get_brand_guidelines section assets or grid-style (every ready slide's images are already absolute urls). The glow, gradient and photo layers of the ready slides are pictures: if they do not load the slide turns flat black.");
   const noAlt = doc.imgs.filter((i) => !/\salt\s*=\s*["'][^"']+["']/i.test(i)).map((i) => i.slice(0, 80));
   const altSeverity = ["document", "newsletter"].includes(profile?.id) ? "error" : "warning";
   add(profile?.id === "newsletter" ? "newsletter.images" : "images.alt-text", altSeverity, "Images without alt text.", noAlt,
@@ -361,7 +391,7 @@ export function checkDesign({ html, format_profile } = {}) {
     verdict: errors ? "fail" : "pass",
     summary: { errors, warnings },
     findings,
-    checked: "Colours, fonts, radius, borders, shadows, gradients and effects, dot textures, notched cards" + (profile?.id === "deck" ? ", pixel squares on non-impact slides, the 12px text minimum" : "") + (profile?.id === "newsletter" ? ", table layout, pill buttons, the dot wave in the footer" : "") + ", image alt text, the logo, " + (iconCount ? `${iconCount} icon${iconCount > 1 ? "s" : ""} (stroke, size, square, border, corners, contrast), ` : "icons (none found), ") + "voice (dashes, exclamation marks)" + (profile?.id === "newsletter" ? ", and Brevo tags, quotes and emoji" : "") + ".",
+    checked: "Colours, fonts, radius, borders, shadows, gradients and effects, dot textures, notched cards, broken image urls" + (profile?.id === "deck" ? ", pixel squares on non-impact slides, the 12px text minimum" : "") + (profile?.id === "newsletter" ? ", table layout, pill buttons, the dot wave in the footer" : "") + ", image alt text, the logo, " + (iconCount ? `${iconCount} icon${iconCount > 1 ? "s" : ""} (stroke, size, square, border, corners, contrast), ` : "icons (none found), ") + "voice (dashes, exclamation marks)" + (profile?.id === "newsletter" ? ", and Brevo tags, quotes and emoji" : "") + ".",
     not_checked: "Layout, spacing, hierarchy, overflow, content changes and the format's design direction; whether each card icon is at the step for its card's width, and whether an icon names its item. Review those against the format's skill checklist.",
   };
 }
